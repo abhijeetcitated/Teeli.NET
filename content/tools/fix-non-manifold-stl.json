@@ -210,37 +210,25 @@
   ],
   "verificationTable": [
     {
-      "metric": "Non-Manifold Edges",
-      "before": "148 detected",
-      "after": "0",
-      "impact": "Slicer warning icons and error dialogs completely eliminated"
+      "metric": "Sample file: holes.stl (engine test fixture, check run 27 Sep 2026)",
+      "before": "Health 75 · watertight FAIL (1 open hole) · normals all outward · no duplicate vertices · no degenerate triangles",
+      "after": "Health 100 · watertight PASS",
+      "impact": "The one open hole is closed; the repair was a production job on the same file"
     },
     {
-      "metric": "Open Boundary Holes",
-      "before": "12 unclosed loops",
-      "after": "0 (Airtight Stitching)",
-      "impact": "Continuous 2D perimeter loops generated on every sliced layer"
-    },
-    {
-      "metric": "Inverted Face Normals",
-      "before": "34 inward-facing facets",
-      "after": "0 (Outward Oriented)",
-      "impact": "Prevents hollow shell inversion and solid infill leaking outside"
-    },
-    {
-      "metric": "Watertight Topological Status",
-      "before": "❌ Leaking (Non-Solid)",
-      "after": "✅ Watertight",
-      "impact": "Satisfies Euler-Poincaré identity 3F = 2E for reliable toolpath generation"
-    },
-    {
-      "metric": "Dimensional Tolerances",
-      "before": "±0.000 mm deviation",
-      "after": "±0.000 mm deviation",
-      "impact": "Preserves critical mechanical snap-fits, screw holes, and bearing seats"
+      "metric": "Sample file: pinched_boundary.glb (cut from a real customer asset)",
+      "before": "44 boundary rings · 36 open holes",
+      "after": "0 open holes · 0 non-manifold edges · watertight",
+      "impact": "A naive fill closes the holes but creates 52 non-manifold edges, so this file is now a permanent regression test in the engine"
     }
   ],
-  "verificationCaption": "Example run on a sample file — your own report shows your own numbers",
+  "verificationCaption": "Real engine results on two sample files, not your file — your own report shows your own numbers",
+  "verificationColumns": [
+    "Sample file",
+    "Before",
+    "After repair",
+    "Impact"
+  ],
   "comparisonMatrix": [
     {
       "tool": "TEELI Online Repair",
@@ -417,7 +405,7 @@
     },
     {
       "question": "Is TEELI's STL repair tool free to use?",
-      "answer": "Checking is free with no account: STL, GLB or zipped-OBJ files up to 200 MB, checked on our servers. Repairing uses credits.",
+      "answer": "Checking is free with no account: STL, GLB or zipped-OBJ files up to 200 MB, checked on our servers. Repairing uses credits. Guest files are deleted after 24 hours.",
       "bulletPoints": [
         "Free check and defect report.",
         "No account or payment details needed to check."

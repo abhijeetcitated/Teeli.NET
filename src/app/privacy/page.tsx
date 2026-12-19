@@ -4,7 +4,7 @@ import { textLink } from '@/components/homepage/styles';
 
 const TITLE = 'Privacy Policy';
 const DESCRIPTION =
-  'How Teeli.NET collects, uses, and protects your data when you use the TEELI 3D file check and repair service.';
+  'What Teeli.NET collects when you visit teeli.net or upload a 3D file, how that data is used and protected, how long it is kept and how to request deletion.';
 
 export const metadata: Metadata = {
   title: TITLE,

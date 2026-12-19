@@ -3,7 +3,8 @@ import ProsePage, { LegalSections, RelatedLinks, type LegalSection } from '@/com
 import { textLink } from '@/components/homepage/styles';
 
 const TITLE = 'Terms of Service';
-const DESCRIPTION = 'The terms that govern your use of teeli.net and the TEELI 3D file check and repair app at app.teeli.net.';
+const DESCRIPTION =
+  'The rules for using teeli.net and the TEELI 3D file check and repair app: accounts, your uploaded files, credits and billing, acceptable use and liability.';
 
 export const metadata: Metadata = {
   title: TITLE,
