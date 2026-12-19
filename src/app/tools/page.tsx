@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Footer from '@/components/FooterOptimized';
+import { textLink } from '@/components/homepage/styles';
 import { getAllTools } from '@/lib/tools';
 
+const TITLE = 'STL, GLB and OBJ Check and Repair Tools';
+const DESCRIPTION =
+  'Check STL, GLB and zipped OBJ files free with no account, then repair a copy with credits: non-manifold edges, open holes and flipped normals.';
+
 export const metadata: Metadata = {
-  title: 'Free 3D Mesh Repair & Slicer Verification Tools',
-  description:
-    'Web-based utilities to fix non-manifold edges, seal boundary holes, verify watertight 3D models, and prepare files for 3D printing without manual cleanup.',
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: 'https://teeli.net/tools',
   },
@@ -15,66 +20,47 @@ export default function ToolsIndexPage() {
   const tools = getAllTools();
 
   return (
-    <main className="min-h-screen bg-black text-zinc-100 pt-24 pb-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs md:text-sm text-zinc-400 mb-8"
-        >
-          <Link href="/" className="hover:text-emerald-400 transition-colors">
-            Home
-          </Link>
-          <span>/</span>
-          <span className="text-zinc-200 font-medium">Tools</span>
-        </nav>
+    <>
+      <main className="min-h-screen bg-white pt-16 text-zinc-700">
+        <div className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-zinc-600">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link href="/" className="transition-colors duration-150 hover:text-orange-800">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="font-medium text-zinc-900">
+                Tools
+              </li>
+            </ol>
+          </nav>
 
-        {/* Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-4 tracking-wide uppercase">
-            Online Utilities &amp; Diagnostics
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Free 3D Mesh Repair Tools
+          <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-5xl">
+            3D file check and repair tools
           </h1>
-          <p className="text-lg text-zinc-300 leading-relaxed">
-            Check and repair broken 3D models on TEELI servers, from your browser. Eliminate non-manifold edges, inverted normals, and unprintable defects before slicing.
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-700">
+            Check an STL, GLB or zipped OBJ file up to 200 MB for free with no account; it is checked on TEELI
+            servers. Repairing a file uses credits.
           </p>
-        </div>
 
-        {/* Tools Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tools.map((tool) => (
-            <Link
-              key={tool.slug}
-              href={`/tools/${tool.slug}`}
-              className="group p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/50 hover:bg-zinc-900 transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                    {tool.format.toUpperCase()} Tool
-                  </span>
-                  <span className="text-xs text-zinc-400">Browser Check</span>
-                </div>
-                <h2 className="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors mb-2">
-                  {tool.name}
+          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+            {tools.map((tool) => (
+              <li key={tool.slug} className="rounded-xl border border-zinc-200 bg-zinc-50 p-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-zinc-600">{tool.format.toUpperCase()}</p>
+                <h2 className="mt-1 text-xl font-bold text-zinc-900">
+                  <Link href={`/tools/${tool.slug}`} className={textLink}>
+                    {tool.name}
+                  </Link>
                 </h2>
-                <p className="text-zinc-300 text-sm line-clamp-3 leading-relaxed mb-4">
-                  {tool.metaDescription}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs font-semibold text-emerald-400">
-                <span>Launch Tool</span>
-                <span className="group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
-              </div>
-            </Link>
-          ))}
+                <p className="mt-2 text-sm leading-relaxed text-zinc-700">{tool.metaDescription}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }

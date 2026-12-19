@@ -88,8 +88,6 @@ ${blogLines}
 
 ## Resources
 - [Blog Home](${SITE}/blog): All articles.
-- [Topics](${SITE}/blog/topics): Browse guides by subject area.
-- [Resources & Guides](${SITE}/blog/resources): How-tos, downloads, and reference docs.
 
 ## Optional
 - [Full-text export for LLMs](${SITE}/llms-full.txt): Complete Markdown text of every blog guide, concatenated for deep ingestion.

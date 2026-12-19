@@ -1,6 +1,6 @@
 # TEELI.NET — Robots Configuration
 # Canonical host: https://teeli.net (non-www). www.teeli.net 301-redirects here.
-# Last reviewed: 2026-09
+# Last reviewed: 2026-12-19
 
 # ─────────────────────────────────────────────────────────────
 # Default policy — all standard crawlers
@@ -16,8 +16,6 @@ Disallow: /api/
 Disallow: /_next/
 Disallow: /.next/
 Disallow: /admin/
-Disallow: /login
-Disallow: /signup
 
 # Static assets that are SEO-critical (images, fonts, logos)
 Allow: /blog/*.webp$

@@ -24,6 +24,7 @@ export interface BlogPost {
   metaDescription?: string;
   category: string;
   date: string;
+  dateModified?: string; // YYYY-MM-DD, set only when the body text changed after `date`
   author: string;
   authorRole?: string;
   excerpt: string;

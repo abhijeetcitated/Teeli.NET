@@ -1,104 +1,33 @@
-"use client";
-
 import Link from 'next/link';
-import { ChevronRight, Home } from 'lucide-react';
-import { useBlogTheme } from '@/components/BlogThemeProvider';
 
 interface BreadcrumbItem {
   label: string;
   href?: string;
-  current?: boolean;
 }
 
-interface BreadcrumbProps {
-  items: BreadcrumbItem[];
-  className?: string;
-}
-
-// Utility function to truncate text for display
-function truncateText(text: string, maxLength: number = 30): string {
-  if (text.length <= maxLength) return text;
-  return text.slice(0, maxLength) + '...';
-}
-
-export default function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
-  const { theme } = useBlogTheme();
-  
+// Visible breadcrumb (server component). The BreadcrumbList structured data is emitted once as JSON-LD by the
+// post page, so this carries no microdata.
+export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav 
-      aria-label="Breadcrumb" 
-      className={`mb-6 sm:mb-8 ${className}`}
-    >
-      <ol 
-        className="flex items-center flex-wrap gap-2 text-sm"
-        itemScope 
-        itemType="https://schema.org/BreadcrumbList"
-      >
-        {items.map((item, index) => {
-          const isLast = index === items.length - 1;
-          const position = index + 1;
-          
-          // Truncate long titles on mobile/tablet, but keep full text for SEO
-          const displayLabel = isLast ? truncateText(item.label, 40) : item.label;
-          
+    <nav aria-label="Breadcrumb">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-600">
+        {items.map((item, i) => {
+          const last = i === items.length - 1;
           return (
-            <li 
-              key={index}
-              className="flex items-center gap-2"
-              itemProp="itemListElement" 
-              itemScope 
-              itemType="https://schema.org/ListItem"
-            >
-              {/* Breadcrumb Link or Text */}
-              {!isLast && item.href ? (
+            <li key={i} className="flex min-w-0 items-center gap-x-2">
+              {!last && item.href ? (
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-1.5 transition-colors hover:underline ${
-                    theme === 'dark' 
-                      ? 'text-gray-400 hover:text-white' 
-                      : 'text-gray-600 hover:text-gray-900'
-                  }`}
-                  itemProp="item"
+                  className="underline-offset-4 transition-colors duration-150 hover:text-zinc-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
                 >
-                  {index === 0 && <Home className="w-3.5 h-3.5" />}
-                  <span itemProp="name">{item.label}</span>
+                  {item.label}
                 </Link>
               ) : (
-                <>
-                  {/* Visible truncated text */}
-                  <span 
-                    className={`flex items-center gap-1.5 ${
-                      isLast 
-                        ? theme === 'dark' ? 'text-white font-semibold' : 'text-gray-900 font-semibold'
-                        : theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
-                    }`}
-                    {...(isLast && { 'aria-current': 'page' })}
-                    title={item.label} // Show full text on hover
-                  >
-                    {index === 0 && <Home className="w-3.5 h-3.5" />}
-                    {/* Show truncated on mobile/tablet, full on desktop */}
-                    <span className="block sm:hidden">{truncateText(item.label, 25)}</span>
-                    <span className="hidden sm:block md:hidden">{truncateText(item.label, 35)}</span>
-                    <span className="hidden md:block">{displayLabel}</span>
-                  </span>
-                  
-                  {/* Hidden full text for SEO schema */}
-                  <span itemProp="name" className="sr-only">{item.label}</span>
-                </>
+                <span aria-current={last ? 'page' : undefined} className="line-clamp-1 text-zinc-700">
+                  {item.label}
+                </span>
               )}
-              
-              {/* Hidden position for schema */}
-              <meta itemProp="position" content={position.toString()} />
-              
-              {/* Separator */}
-              {!isLast && (
-                <ChevronRight 
-                  className={`w-3.5 h-3.5 ${
-                    theme === 'dark' ? 'text-gray-600' : 'text-gray-400'
-                  }`}
-                  aria-hidden="true"
-                />
-              )}
+              {!last && <span aria-hidden="true">/</span>}
             </li>
           );
         })}

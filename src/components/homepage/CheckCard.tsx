@@ -3,12 +3,20 @@
 import { useState, type DragEvent } from 'react';
 
 const EMBED_URL = 'https://app.teeli.net/embed/check?source=home';
+const IFRAME_TITLE = 'Free 3D file check - TEELI';
 const FORMATS = ['.STL', '.GLB', '.OBJ (zip)'];
 
 // Click-to-load free check. The app's iframe is not in the initial HTML; it mounts only after the visitor
 // clicks the card or drops a file on it. teeli.net never reads the file: after a drop the visitor drops it
-// again inside the checker.
-export default function CheckCard() {
+// again inside the checker. Other pages pass their own embed URL (e.g. `?source=tools:<slug>`) and iframe title;
+// with no props the output is the homepage card.
+export default function CheckCard({
+  embedUrl = EMBED_URL,
+  iframeTitle = IFRAME_TITLE,
+}: {
+  embedUrl?: string;
+  iframeTitle?: string;
+}) {
   const [state, setState] = useState<'idle' | 'clicked' | 'dropped'>('idle');
   const [dragging, setDragging] = useState(false);
 
@@ -21,8 +29,8 @@ export default function CheckCard() {
           </p>
         )}
         <iframe
-          src={EMBED_URL}
-          title="Free 3D file check - TEELI"
+          src={embedUrl}
+          title={iframeTitle}
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
           className="block h-[560px] w-full rounded-xl border border-zinc-200 bg-white"
         />

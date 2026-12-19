@@ -1,67 +1,31 @@
-'use client';
-
-import { useBlogTheme } from '@/components/BlogThemeProvider';
+import type { ReactNode } from 'react';
 
 interface SmartTableProps {
-  rows: string[];
+  headers: ReactNode[];
+  rows: ReactNode[][];
 }
 
-export default function SmartTable({ rows }: SmartTableProps) {
-  const { theme } = useBlogTheme();
-
-  if (rows.length < 2) return null;
-
-  const parseRow = (row: string) => {
-    return row
-      .split('|')
-      .map(cell => cell.trim())
-      .filter(cell => cell.length > 0);
-  };
-
-  const headerRow = parseRow(rows[0]);
-  const dataRows = rows.slice(2).map(parseRow); // Skip separator row
+// Light data table for markdown tables in posts. Server component; cells arrive already rendered.
+export default function SmartTable({ headers, rows }: SmartTableProps) {
+  if (headers.length === 0) return null;
 
   return (
-    <div className={`overflow-x-auto my-8 rounded-xl sm:rounded-2xl transition-all ${
-      theme === "dark"
-        ? "bg-gray-900/60 border border-cyan-500/30 shadow-lg shadow-cyan-500/10"
-        : "bg-white border border-gray-300 shadow-lg shadow-blue-500/10"
-    }`}>
-      <table className="w-full border-collapse text-base md:text-[18px]">
-        <thead className={`${
-          theme === "dark" 
-            ? "bg-cyan-500/10 border-b-2 border-cyan-500/30" 
-            : "bg-blue-50 border-b-2 border-gray-300"
-        }`}>
+    <div className="my-8 overflow-x-auto rounded-xl border border-zinc-200">
+      <table className="w-full border-collapse bg-white text-left text-[15px] sm:text-base">
+        <thead className="bg-zinc-50">
           <tr>
-            {headerRow.map((header, index) => (
-              <th
-                key={index}
-                className={`px-4 sm:px-5 md:px-6 py-3 sm:py-4 text-left font-semibold ${
-                  theme === 'dark' ? 'text-cyan-300' : 'text-blue-900'
-                }`}
-              >
+            {headers.map((header, i) => (
+              <th key={i} scope="col" className="border-b border-zinc-200 px-4 py-3 font-semibold text-zinc-900">
                 {header}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {dataRows.map((row, rowIndex) => (
-            <tr
-              key={rowIndex}
-              className={rowIndex % 2 === 0 
-                ? "bg-transparent" 
-                : theme === "dark" ? "bg-cyan-500/5" : "bg-gray-50"
-              }
-            >
-              {row.map((cell, cellIndex) => (
-                <td
-                  key={cellIndex}
-                  className={`px-4 sm:px-5 md:px-6 py-3 sm:py-4 ${
-                    theme === 'dark' ? 'text-neutral-200' : 'text-neutral-800'
-                  }`}
-                >
+          {rows.map((row, r) => (
+            <tr key={r} className="border-b border-zinc-200 last:border-b-0">
+              {row.map((cell, c) => (
+                <td key={c} className="px-4 py-3 align-top leading-relaxed text-zinc-700">
                   {cell}
                 </td>
               ))}

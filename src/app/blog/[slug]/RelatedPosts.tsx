@@ -1,69 +1,34 @@
-"use client";
-
 import Link from 'next/link';
-import { BlogPost } from '@/lib/blog';
-import { useBlogTheme } from '@/components/BlogThemeProvider';
+import type { BlogPost } from '@/lib/blog';
+import { isoDate } from '@/components/blog/dates';
 
-interface RelatedPostsProps {
-  posts: BlogPost[];
-}
-
-export default function RelatedPosts({ posts }: RelatedPostsProps) {
-  const { theme } = useBlogTheme();
+// Related posts (server component): light cards with title, excerpt and date.
+export default function RelatedPosts({ posts }: { posts: BlogPost[] }) {
   if (posts.length === 0) return null;
 
   return (
-    <div className={`mt-20 pt-12 border-t ${
-      theme === 'dark' ? 'border-white/20' : 'border-gray-300'
-    }`}>
-      <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-8 text-center ${
-        theme === 'dark' ? 'text-white' : 'text-gray-900'
-      }`}>
-        Continue Reading
+    <section aria-labelledby="related-title" className="mt-16 border-t border-zinc-200 pt-10">
+      <h2 id="related-title" className="text-2xl font-bold tracking-tight text-zinc-900">
+        Related articles
       </h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <ul className="mt-6 grid gap-4 md:grid-cols-3">
         {posts.map((post) => (
-          <div
-            key={post.slug}
-            className="group"
-          >
-            <Link href={`/blog/${post.slug}`}>
-              <div className={`relative rounded-3xl border-2 p-6 md:p-8 transition-all md:hover:scale-105 overflow-hidden h-full ${
-                theme === 'dark'
-                  ? 'border-cyan-500/30 bg-gradient-to-br from-black/60 via-cyan-950/40 to-black/60 hover:border-cyan-500/70 hover:shadow-[0_0_50px_rgba(6,182,212,0.4)]'
-                  : 'border-cyan-500/50 bg-white shadow-lg hover:border-cyan-600 hover:shadow-xl'
-              }`}>
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-50"></div>
-                
-                <div className="relative z-10">
-                  <div className="text-cyan-400 text-xs font-semibold mb-3">{post.category}</div>
-                  <h3 className={`font-heading text-xl md:text-2xl font-bold mb-3 group-hover:text-cyan-600 transition-colors line-clamp-2 ${
-                    theme === 'dark' ? 'text-white' : 'text-gray-900'
-                  }`}>
-                    {post.title}
-                  </h3>
-                  <p className={`text-sm mb-6 leading-relaxed line-clamp-3 ${
-                    theme === 'dark' ? 'text-zinc-400' : 'text-gray-600'
-                  }`}>
-                    {post.excerpt}
-                  </p>
-                  <div className={`flex items-center justify-between text-sm mb-4 ${
-                    theme === 'dark' ? 'text-zinc-500' : 'text-gray-500'
-                  }`}>
-                    <span>{post.date}</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                  <div className="flex items-center text-cyan-400 text-sm font-semibold group-hover:text-cyan-600 transition-colors">
-                    Read more <span className="ml-2 group-hover:translate-x-2 transition-transform">→</span>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          </div>
+          <li key={post.slug} className="rounded-xl border border-zinc-200 bg-zinc-50 p-5">
+            <p className="text-sm text-zinc-600">
+              <time dateTime={isoDate(post.date)}>{post.date}</time>
+            </p>
+            <h3 className="mt-2 text-base font-bold leading-snug text-zinc-900">
+              <Link
+                href={`/blog/${post.slug}`}
+                className="transition-colors duration-150 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
+              >
+                {post.title}
+              </Link>
+            </h3>
+            {post.excerpt ? <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-700">{post.excerpt}</p> : null}
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }
-
-

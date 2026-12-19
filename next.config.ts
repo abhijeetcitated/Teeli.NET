@@ -75,6 +75,25 @@ const nextConfig: NextConfig = {
         destination: 'https://teeli.net/:path*',
         permanent: true,
       },
+      // L2: retired routes (render-farm, placeholder and blog list pages). permanent → 308.
+      { source: '/login', destination: 'https://app.teeli.net/login', permanent: true },
+      { source: '/signup', destination: 'https://app.teeli.net/signup', permanent: true },
+      ...['/blog/popular', '/blog/archive', '/blog/tags', '/blog/topics', '/blog/topics/:slug*', '/blog/resources', '/blog/resources/:slug*'].map(
+        (source) => ({ source, destination: '/blog', permanent: true }),
+      ),
+      { source: '/blog/about', destination: '/company/about', permanent: true },
+      ...[
+        '/solutions/ai-rendering',
+        '/solutions/cloud-gpu',
+        '/solutions/sustainability',
+        '/technology/rendering-engine',
+        '/insights/press',
+        '/insights/reports',
+        '/projects/case-studies',
+        '/projects/showreel',
+        '/projects/viewer',
+        '/logo-concepts',
+      ].map((source) => ({ source, destination: '/', permanent: true })),
     ];
   },
 
@@ -82,7 +101,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/blog/:path*',
+        source: '/blog/:file*.(webp|avif|jpg|jpeg|png|svg|gif)',
         headers: [
           {
             key: 'Cache-Control',
@@ -114,7 +133,6 @@ const nextConfig: NextConfig = {
   // Performance: Optimize package imports and code splitting
   experimental: {
     optimizePackageImports: [
-      'lucide-react', 
       'framer-motion',
       'react',
       'react-dom',
@@ -139,10 +157,6 @@ const nextConfig: NextConfig = {
   // Turbopack configuration (Next.js 16 default)
   turbopack: {
     root: process.cwd(), // Fix for Next.js 16 inferred workspace root error
-    resolveAlias: {
-      // Optimize Three.js imports for Turbopack
-      'three': 'three/build/three.module.js',
-    },
   },
   
   basePath: '',

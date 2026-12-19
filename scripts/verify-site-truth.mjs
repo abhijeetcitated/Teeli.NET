@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// S1 "site truth" checks (a)–(d), S1.1 fixup checks (e)–(j), S1.1b checks (k)–(m), S4a checks (n)–(q) and L1
-// homepage checks (r) against
-// a running server (`npm run build && npm run start`). (f), (g), (i), (k), (l), (n), (p) and (q) also read this
-// checkout's content/ and src/.
+// S1 "site truth" checks (a)–(d), S1.1 fixup checks (e)–(j), S1.1b checks (k)–(m), S4a checks (n)–(q), S4b
+// checks (r)–(t), L1 homepage checks (u) and L2 site-wide checks (v) against a running server (`npm run build && npm run start`). (f), (g),
+// (i), (k), (l), (n), (p), (q), (r), (s) and (u) also read this checkout's content/, src/ and git history.
 // Usage: node scripts/verify-site-truth.mjs [baseUrl]      (default http://localhost:3000)
 //        TODAY=YYYY-MM-DD overrides the local calendar day used for the lastmod checks.
 // Node 22+ built-ins only. Exits 1 when any check fails.
 
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -47,6 +47,41 @@ const REPAIR_PAGE = '/tools/repair-stl-online';
 const REPAIR_EMBED = 'https://app.teeli.net/embed/check?source=tools:repair-stl-online';
 // Must not appear in the repair page's visible text or JSON-LD. "AMS" is case-sensitive and whole-word.
 const REPAIR_PAGE_BANNED = [/WebAssembly/i, /100MB/i, /in your browser/i, /certified/i, /guaranteed/i, /100%/, /\bAMS\b/, /Cloud Ray/i, /print-ready/i];
+const BAMBU_POST = '/blog/bambu-studio-non-manifold-edges-troubleshooting-2026';
+// L2: retired routes → permanent (308) redirect target.
+const RETIRED = {
+  '/login': 'https://app.teeli.net/login',
+  '/signup': 'https://app.teeli.net/signup',
+  '/blog/popular': '/blog',
+  '/blog/archive': '/blog',
+  '/blog/tags': '/blog',
+  '/blog/topics': '/blog',
+  '/blog/topics/3d-rendering': '/blog',
+  '/blog/resources': '/blog',
+  '/blog/resources/guides': '/blog',
+  '/blog/resources/tools': '/blog',
+  '/blog/resources/downloads': '/blog',
+  '/blog/resources/docs': '/blog',
+  '/blog/about': '/company/about',
+  '/solutions/ai-rendering': '/',
+  '/solutions/cloud-gpu': '/',
+  '/solutions/sustainability': '/',
+  '/technology/rendering-engine': '/',
+  '/insights/press': '/',
+  '/insights/reports': '/',
+  '/projects/case-studies': '/',
+  '/projects/showreel': '/',
+  '/projects/viewer': '/',
+  '/logo-concepts': '/',
+};
+// Site-wide banned words (visible text + JSON-LD, URLs stripped: one legacy slug contains "photoreal").
+// "photoreal" is the bare word; "photorealistic" / "photorealism" stay allowed as ordinary archviz vocabulary.
+const SITE_BANNED = [/certified/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /\bphotoreal\b/i];
+const FORBIDDEN_LD = ['FAQPage', 'HowTo', 'SpeakableSpecification', 'Dataset', 'DataDownload'];
+const NME_TERM = '/glossary/non-manifold-edges';
+const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
+// Hosts that answer scripts with a bot wall instead of the page: listed as unverifiable, not as broken.
+const BOT_WALLS = { 'in.linkedin.com': 999, 'www.linkedin.com': 999 };
 // "BLEND" hits in src/ that are code identifiers, not copy: { file: 'src/…', pattern: /\bNAME\b/ }
 const ALLOWED_BLEND_IDENTIFIERS = [];
 // List pages take the lastmod of the newest item they list (src/app/sitemap.ts) → prefix of those items.
@@ -65,8 +100,8 @@ const STATIC_UNDER_LISTS = new Set(
 const isListedItem = (url, prefix) => url.startsWith(prefix) && !url.slice(prefix.length).includes('/') && !STATIC_UNDER_LISTS.has(url);
 // "in your browser" hits that are true statements about browser storage, not product claims.
 const ALLOWED_IN_YOUR_BROWSER = [
-  { file: 'src/app/cookies/page.tsx', text: 'Cookies are small files stored in your browser.' },
-  { file: 'src/app/cookies/page.tsx', text: "saved in your browser's localStorage" },
+  { file: 'src/app/cookies/page.tsx', text: 'files stored in your browser. Similar technologies include localStorage' },
+  { file: 'src/app/cookies/page.tsx', text: 'saved in your browser&apos;s localStorage' },
 ];
 // "AMS" lines allowed in the tool JSON: Bambu's own Fix model limitation (line 115) and the FAQ
 // question + answer prescribed in S1.1b 1(b) (the answer itself says "re-apply the AMS painting"). Whole lines.
@@ -153,7 +188,11 @@ const pageText = (html) =>
     .replace(/\s+/g, ' ')
     .trim();
 const mainText = (html) =>
-  decodeHtml((html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '').replace(/<[^>]+>/g, ' '))
+  decodeHtml(
+    (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '')
+      .replace(/<(style|script)\b[\s\S]*?<\/\1>/g, ' ') // inline CSS/JS is not page text
+      .replace(/<[^>]+>/g, ' '),
+  )
     .replace(/\s+/g, ' ')
     .trim();
 const wordCount = (text) => text.split(' ').filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
@@ -177,6 +216,72 @@ async function brokenInternalHrefs(pages) {
   return { total: sources.size, broken };
 }
 
+// Status of every external <a href> (any host but teeli.net), fetched like a browser and following redirects.
+async function externalStatuses(html) {
+  // The #fragment never reaches the server, so each distinct URL is fetched once.
+  const urls = [...new Set([...html.matchAll(/<a\b[^>]*\shref="(https?:\/\/[^"]+)"/g)].map(([, raw]) => decodeHtml(raw).split('#')[0]))].filter(
+    (url) => !/^https:\/\/teeli\.net(\/|$)/.test(url),
+  );
+  const results = [];
+  for (const url of urls) {
+    let status;
+    for (let attempt = 1; attempt <= 3 && (status === undefined || status === 429); attempt += 1) {
+      if (status === 429) await new Promise((resolve) => setTimeout(resolve, 3000 * attempt)); // rate limit: back off
+      try {
+        const res = await fetch(url, { redirect: 'follow', headers: { 'user-agent': BROWSER_UA }, signal: AbortSignal.timeout(20000) });
+        status = res.status;
+        await res.body?.cancel();
+      } catch (err) {
+        if (attempt === 3) status = `ERR ${err.cause?.code ?? err.name}`;
+      }
+    }
+    results.push({ url, status, walled: BOT_WALLS[new URL(url).hostname] === status });
+  }
+  return results;
+}
+
+const git = (args) =>
+  execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }) // git's CRLF warnings are noise here
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+// What changed today: everything since the newest commit made before today's local midnight (committed or not,
+// merged or not), so a same-day merge and a post-merge run on main are judged the same way as this branch.
+function changedToday() {
+  const [base] = git(['log', '-1', '--format=%H', `--before=${TODAY} 00:00`]);
+  const files = [...git(['diff', '--name-only', base, '--', 'content/']), ...git(['ls-files', '--others', '--exclude-standard', '--', 'content/'])];
+  const urls = new Set();
+  for (const file of new Set(files)) {
+    const kind = file.match(/^content\/(blog|glossary|tools|compare)\//)?.[1];
+    if (!kind || !file.endsWith('.json') || !existsSync(join(ROOT, file))) continue;
+    urls.add(`https://teeli.net/${kind}/${JSON.parse(readFileSync(join(ROOT, file), 'utf8').trimStart()).slug}`);
+  }
+  const sitemapDiff = execFileSync('git', ['-C', ROOT, 'diff', base, '--', 'src/app/sitemap.ts'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  if (/^\+\s*\{ url: baseUrl, lastModified:/m.test(sitemapDiff)) urls.add('https://teeli.net');
+  return { base: base.slice(0, 7), urls };
+}
+
+// Content URL → the day its own JSON says it last changed (what the sitemap must carry).
+function toDay(value) {
+  if (!value) return undefined;
+  if (/^\d{4}-\d{2}-\d{2}/.test(value)) return value.slice(0, 10);
+  const parsed = new Date(value);
+  return isNaN(parsed.getTime()) ? undefined : localDay(parsed);
+}
+function contentDays() {
+  const days = new Map();
+  for (const [kind, field] of [['blog', (j) => j.dateModified ?? j.date], ['glossary', (j) => j.updatedDate], ['tools', (j) => j.lastUpdated], ['compare', (j) => j.updatedDate]]) {
+    const dir = join(ROOT, 'content', kind);
+    for (const entry of readdirSync(dir, { withFileTypes: true, recursive: true })) {
+      if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+      const json = JSON.parse(readFileSync(join(entry.parentPath ?? entry.path, entry.name), 'utf8').trimStart());
+      days.set(`https://teeli.net/${kind}/${json.slug}`, toDay(field(json)));
+    }
+  }
+  return days;
+}
+
 function findImageObjects(node, found = []) {
   if (Array.isArray(node)) node.forEach((child) => findImageObjects(child, found));
   else if (node && typeof node === 'object') {
@@ -189,8 +294,7 @@ function findImageObjects(node, found = []) {
 async function main() {
   console.log(`verify-site-truth  base=${BASE}  today=${TODAY}`);
 
-  // (a) sitemap: at most 3 URLs dated today (list pages that follow a same-day item aside), none in the
-  // future, no priority/changefreq
+  // (a) sitemap: well-formed dates, none in the future, no priority/changefreq (today's dates are judged in (s))
   const sitemap = await get('/sitemap.xml');
   check(sitemap.status === 200, 'GET /sitemap.xml', `HTTP ${sitemap.status}`);
   const urls = [...sitemap.body.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, block]) => ({
@@ -208,19 +312,23 @@ async function main() {
   const malformed = dated.filter((u) => !/^\d{4}-\d{2}-\d{2}$/.test(u.day));
   check(urls.length > 0, '(a) sitemap lists URLs', String(urls.length));
   check(malformed.length === 0, '(a) every lastmod is a YYYY-MM-DD date', malformed.map((u) => u.loc).join(', '));
-  // S1.1b edited 3 content files on one day, so the limit is 3. List pages are not counted: their lastmod is
-  // the newest item they list, so each one dated today must list an item dated today instead.
+  // (s) every content URL carries its own JSON date (a title/description-only edit keeps the old date; a body edit
+  // sets dateModified/updatedDate). A content URL dated today must have changed since the last commit before today.
+  // Static pages are dated in src/app/sitemap.ts by hand; list pages take the newest item's date.
   const todayLists = today.filter((u) => LIST_PAGES.has(u.loc));
   const todayOthers = today.filter((u) => !LIST_PAGES.has(u.loc));
   const unbacked = todayLists.filter((list) => !todayOthers.some((u) => isListedItem(u.loc, LIST_PAGES.get(list.loc))));
-  check(
-    todayOthers.length <= 3,
-    "(a) at most 3 URLs carry today's lastmod (list pages not counted)",
-    `${todayOthers.length}: ${todayOthers.map((u) => u.loc).join(', ') || '-'}`,
-  );
+  const changed = changedToday();
+  const days = contentDays();
+  const wrongDay = urls.filter((u) => days.has(u.loc) && days.get(u.loc) !== u.day).map((u) => `${u.loc} sitemap ${u.day} json ${days.get(u.loc)}`);
+  const unchanged = todayOthers.filter((u) => days.has(u.loc) && !changed.urls.has(u.loc)).map((u) => u.loc);
+  console.log(`      changed since ${changed.base} (last commit before ${TODAY}): ${[...changed.urls].join(', ') || 'none'}`);
+  console.log(`      static pages dated today: ${todayOthers.filter((u) => !days.has(u.loc)).map((u) => u.loc).join(', ') || 'none'}`);
+  check(wrongDay.length === 0, `(s) all ${days.size} content URLs carry their JSON date in the sitemap`, wrongDay.join('; '));
+  check(unchanged.length === 0, '(s) no content URL is dated today without a content change', unchanged.join(', '));
   check(
     unbacked.length === 0,
-    '(a) every list page dated today lists an item dated today',
+    '(s) every list page dated today lists an item dated today',
     `list pages dated today: ${todayLists.map((u) => u.loc).join(', ') || '-'}${unbacked.length ? `; unbacked: ${unbacked.map((u) => u.loc).join(', ')}` : ''}`,
   );
   check(future.length === 0, '(a) no lastmod in the future', future.map((u) => `${u.loc} ${u.day}`).join(', '));
@@ -263,7 +371,7 @@ async function main() {
   // (e) glossary term title carries the brand once; the ad slot is gone
   const term = pages['/glossary/watertight-mesh'];
   const termTitle = decodeHtml(term.body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
-  check(termTitle.split('TEELI.NET').length - 1 === 1, '(e) /glossary/watertight-mesh title has "TEELI.NET" exactly once', termTitle);
+  check((termTitle.match(/TEELI/g) ?? []).length === 1, '(e) /glossary/watertight-mesh title has "TEELI" exactly once', termTitle);
   check(!term.body.includes('Reserved for'), '(e) /glossary/watertight-mesh has no "Reserved for" ad slot');
 
   // (f) mesh-repair post: og:image and hero image resolve
@@ -289,7 +397,8 @@ async function main() {
   const tool = await get('/tools/fix-non-manifold-stl');
   check(tool.status === 200, 'GET /tools/fix-non-manifold-stl', `HTTP ${tool.status}`);
   const iframeSrcs = [...tool.body.matchAll(/<iframe\b[^>]*>/g)].map(([tag]) => attr(tag, 'src') ?? '');
-  check(iframeSrcs.some((src) => src.startsWith(TOOL_EMBED)), `(h) tool page has an iframe starting with ${TOOL_EMBED}`, iframeSrcs.join(', ') || 'no iframe');
+  check(iframeSrcs.length === 0 && /<button[^>]*data-check-card/.test(tool.body), '(h) tool page has the click-to-load check card and no <iframe> in the initial HTML', iframeSrcs.join(', '));
+  check(tool.body.includes(`href="${TOOL_EMBED.replace('/embed/check', '/check')}"`), '(h) tool page links to the checker for visitors without JavaScript');
   const banned = ['.3MF', 'Cloud Ray-Cast', 'AMS multi-color', 'WebAssembly'].filter((text) => tool.body.includes(text));
   check(banned.length === 0, '(h) tool page has none of .3MF / Cloud Ray-Cast / AMS multi-color / WebAssembly', banned.join(', '));
 
@@ -344,7 +453,7 @@ async function main() {
   const repair = await get(REPAIR_PAGE);
   check(repair.status === 200, `(n) GET ${REPAIR_PAGE}`, `HTTP ${repair.status}`);
   const repairIframes = [...repair.body.matchAll(/<iframe\b[^>]*>/g)].map(([tag]) => attr(tag, 'src') ?? '');
-  check(repairIframes.some((src) => src.startsWith(REPAIR_EMBED)), `(n) iframe src starts with ${REPAIR_EMBED}`, repairIframes.join(', ') || 'no iframe');
+  check(repairIframes.length === 0 && /<button[^>]*data-check-card/.test(repair.body), '(n) click-to-load check card, no <iframe> in the initial HTML', repairIframes.join(', '));
   const repairJson = JSON.parse(readFileSync(join(ROOT, 'content/tools/repair-stl-online.json'), 'utf8').trimStart());
   const firstSentence = repairJson.answerParagraph.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? repairJson.answerParagraph;
   const main = mainText(repair.body);
@@ -371,7 +480,7 @@ async function main() {
   const repairTypes = jsonLdNodes(repair.body).map((node) => node['@type']);
   check(['Article', 'BreadcrumbList'].every((type) => repairTypes.includes(type)), '(n) JSON-LD has Article and BreadcrumbList', repairTypes.join(', '));
   const repairTitle = decodeHtml(repair.body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
-  check(repairTitle.split('TEELI.NET').length - 1 === 1, '(n) <title> has "TEELI.NET" exactly once', repairTitle);
+  check((repairTitle.match(/TEELI/g) ?? []).length === 1, '(n) <title> has "TEELI" exactly once', repairTitle);
   const repairLinks = await brokenInternalHrefs({ [REPAIR_PAGE]: repair });
   check(repairLinks.broken.length === 0, `(n) all ${repairLinks.total} internal hrefs on ${REPAIR_PAGE} return 200`, repairLinks.broken.join('; '));
 
@@ -390,42 +499,153 @@ async function main() {
   check(zipCallouts.length === 0, '(q) grep "OBJ, GLB or a ZIP" content/ has 0 hits', zipCallouts.map((h) => `${h.file}:${h.line}`).join(', '));
   check(new RegExp(`href="${escapeRegExp(REPAIR_PAGE)}"`).test(home.body), `(q) / has an href to ${REPAIR_PAGE}`);
 
-  // (r) L1 homepage: server-rendered, no iframe until the visitor asks, no prices, no banned words, honest metadata
+  // (r) the two pages that already rank: quotable sentence first, question H2s, tool link, honest copy, live links
+  const ranked = [
+    {
+      path: BAMBU_POST,
+      file: 'content/blog/3d-rendering/bambu-studio-non-manifold-edges-troubleshooting-2026.json',
+      words: [1300, 1700],
+      h2: ['non-manifold edge error', '1 non-manifold edge', 'Fix Model', 'crashes when I click Repair'],
+      quote: (json) => json.content.match(/:::ai-answer\s*\n([\s\S]*?)\n:::/)?.[1].trim() ?? '(no ai-answer block)',
+    },
+    {
+      path: NME_TERM,
+      file: 'content/glossary/non-manifold-edges.json',
+      words: [900, 1100],
+      h2: ['Is one non-manifold edge enough'],
+      quote: (json) => json.shortDefinition.trim(),
+    },
+  ];
+  const rankedPages = {};
+  for (const page of ranked) {
+    const res = (rankedPages[page.path] = await get(page.path));
+    const json = JSON.parse(readFileSync(join(ROOT, page.file), 'utf8').trimStart());
+    const quote = page.quote(json);
+    const text = mainText(res.body);
+    const pos = text.indexOf(quote);
+    check(pos >= 0 && pos + quote.length <= 600, `(r) ${page.path}: quotable sentence within the first 600 chars of <main>`, pos >= 0 ? `chars ${pos}–${pos + quote.length}` : `not found: ${quote.slice(0, 60)}`);
+    const h2s = [...res.body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(([, inner]) => decodeHtml(inner.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim());
+    const missingH2 = page.h2.filter((needle) => !h2s.some((h2) => h2.includes(needle)));
+    check(missingH2.length === 0, `(r) ${page.path}: H2s contain ${page.h2.map((s) => `"${s}"`).join(', ')}`, missingH2.length ? `missing: ${missingH2.join(', ')}` : `${h2s.length} H2s`);
+    check(new RegExp(`href="(https://teeli\\.net)?${escapeRegExp(REPAIR_PAGE)}"`).test(res.body), `(r) ${page.path}: links to ${REPAIR_PAGE}`);
+    const bannedHits = REPAIR_PAGE_BANNED.filter((re) => re.test(pageText(res.body))).map((re) => re.source);
+    check(bannedHits.length === 0, `(r) ${page.path}: none of the banned words from (n)`, bannedHits.join(', '));
+    const external = await externalStatuses(res.body);
+    for (const link of external) console.log(`      ${link.status} ${link.url}${link.walled ? '  (bot wall: unverifiable by script, not broken)' : ''}`);
+    const brokenExternal = external.filter((link) => link.status !== 200 && !link.walled);
+    check(brokenExternal.length === 0, `(r) ${page.path}: all ${external.length} external links return 200 (bot walls listed above)`, brokenExternal.map((link) => `${link.status} ${link.url}`).join('; '));
+    const words = json.content.split(/\s+/).filter(Boolean).length;
+    check(words >= page.words[0] && words <= page.words[1], `(r) ${page.path}: content is ${page.words[0]}–${page.words[1]} words`, `${words} (rendered <main>: ${wordCount(text)})`);
+  }
+
+  // (t) both pages answer 200 and carry today's date in the sitemap
+  for (const page of ranked) {
+    const entry = urls.find((u) => u.loc === `https://teeli.net${page.path}`);
+    const want = days.get(`https://teeli.net${page.path}`);
+    check(rankedPages[page.path].status === 200 && entry?.day === want, `(t) ${page.path} returns 200 and its sitemap lastmod is its JSON date`, `HTTP ${rankedPages[page.path].status}, lastmod ${entry?.day ?? 'missing'}, json ${want}`);
+  }
+
+  // (u) L1 homepage: server-rendered, no iframe until the visitor asks, no prices, no banned words, honest metadata
   const homeText = pageText(home.body);
   const missingText = HOME_BLOCK_TEXT.filter((text) => !homeText.includes(text));
-  check(missingText.length === 0, `(r) all ${HOME_BLOCK_TEXT.length} block texts are in the raw HTML of /`, missingText.join(' | '));
+  check(missingText.length === 0, `(u) all ${HOME_BLOCK_TEXT.length} block texts are in the raw HTML of /`, missingText.join(' | '));
   const ssrFalse = ['src/app/page.tsx', 'src/components/homepage'].flatMap((target) => grepTree(target, 'ssr: false'));
-  check(ssrFalse.length === 0, '(r) no "ssr: false" in src/app/page.tsx or src/components/homepage', ssrFalse.map((h) => `${h.file}:${h.line}`).join(', '));
-  check(!/<iframe\b/i.test(home.body), '(r) / has no <iframe> in the initial HTML');
+  check(ssrFalse.length === 0, '(u) no "ssr: false" in src/app/page.tsx or src/components/homepage', ssrFalse.map((h) => `${h.file}:${h.line}`).join(', '));
+  check(!/<iframe\b/i.test(home.body), '(u) / has no <iframe> in the initial HTML');
   const priceHits = [/[$€£₹]\s?\d/, /\bUSD\b/, /\bper month\b/i, /\bpricing\b/i, /"price"/, /"Offer"/].filter((re) => re.test(homeText)).map((re) => re.source);
-  check(priceHits.length === 0, '(r) / has no price text and no Offer in JSON-LD', priceHits.join(', '));
+  check(priceHits.length === 0, '(u) / has no price text and no Offer in JSON-LD', priceHits.join(', '));
   const missingLinks = HOME_LINKS.filter((href) => !new RegExp(`href="(https://teeli\\.net)?${escapeRegExp(href)}"`).test(home.body));
-  check(missingLinks.length === 0, `(r) / has hrefs to all ${HOME_LINKS.length} internal guide links`, missingLinks.join(', '));
+  check(missingLinks.length === 0, `(u) / has hrefs to all ${HOME_LINKS.length} internal guide links`, missingLinks.join(', '));
   const homeBanned = HOME_BANNED.filter((re) => re.test(homeText)).map((re) => re.source);
-  check(homeBanned.length === 0, '(r) / has none of the banned words', homeBanned.join(', '));
+  check(homeBanned.length === 0, '(u) / has none of the banned words', homeBanned.join(', '));
   const homeTitle = decodeHtml(home.body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
   const meta = (key) => attr(home.body.match(new RegExp(`<meta[^>]*(?:name|property)="${escapeRegExp(key)}"[^>]*>`))?.[0] ?? '', 'content') ?? '';
   const homeDescription = meta('description');
-  check(homeTitle.length > 0 && homeTitle.length <= 60, '(r) <title> is 1–60 chars', `${homeTitle.length}: ${homeTitle}`);
-  check(homeDescription.length > 0 && homeDescription.length <= 155, '(r) meta description is 1–155 chars', `${homeDescription.length}: ${homeDescription}`);
+  check(homeTitle.length > 0 && homeTitle.length <= 60, '(u) <title> is 1–60 chars', `${homeTitle.length}: ${homeTitle}`);
+  check(homeDescription.length > 0 && homeDescription.length <= 155, '(u) meta description is 1–155 chars', `${homeDescription.length}: ${homeDescription}`);
   const h1s = [...home.body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(([, inner]) => decodeHtml(inner.replace(/<[^>]+>/g, '')).trim());
-  check(h1s.length === 1, '(r) / has exactly one <h1>', h1s.join(' | '));
+  check(h1s.length === 1, '(u) / has exactly one <h1>', h1s.join(' | '));
   const canonical = attr(home.body.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0] ?? '', 'href');
-  check(canonical === 'https://teeli.net' || canonical === 'https://teeli.net/', '(r) canonical is https://teeli.net', canonical ?? 'none');
+  check(canonical === 'https://teeli.net' || canonical === 'https://teeli.net/', '(u) canonical is https://teeli.net', canonical ?? 'none');
   const social = { 'og:title': meta('og:title'), 'twitter:title': meta('twitter:title'), 'og:description': meta('og:description'), 'twitter:description': meta('twitter:description') };
   check(
     social['og:title'] === homeTitle && social['twitter:title'] === homeTitle && social['og:description'] === homeDescription && social['twitter:description'] === homeDescription,
-    '(r) og/twitter title and description match <title> and meta description',
+    '(u) og/twitter title and description match <title> and meta description',
     JSON.stringify(social),
   );
   const app = jsonLdNodes(home.body).find((node) => node['@type'] === 'SoftwareApplication');
   const renderIn = Object.entries({ title: homeTitle, description: homeDescription, h1: h1s.join(' '), 'app name': app?.name ?? '', 'app description': app?.description ?? '' })
     .filter(([, text]) => /render/i.test(text))
     .map(([where]) => where);
-  check(app !== undefined && renderIn.length === 0, '(r) no "render" in title, description, H1 or SoftwareApplication name/description', renderIn.join(', ') || (app ? '' : 'no SoftwareApplication node'));
-  check(app !== undefined && /repair/i.test(app.applicationSubCategory ?? '') && !app.offers, '(r) SoftwareApplication is a 3D file repair app with no offers', app ? `${app.applicationCategory} / ${app.applicationSubCategory}` : '');
+  check(app !== undefined && renderIn.length === 0, '(u) no "render" in title, description, H1 or SoftwareApplication name/description', renderIn.join(', ') || (app ? '' : 'no SoftwareApplication node'));
+  check(app !== undefined && /repair/i.test(app.applicationSubCategory ?? '') && !app.offers, '(u) SoftwareApplication is a 3D file repair app with no offers', app ? `${app.applicationCategory} / ${app.applicationSubCategory}` : '');
   const renderSentences = (homeText.match(/[^.]*render[^.]*\./gi) ?? []).filter((sentence) => !sentence.includes('application/ld+json'));
-  check(renderSentences.length <= 1, '(r) at most one sentence on / mentions rendering', renderSentences.map((x) => x.trim()).join(' | '));
+  check(renderSentences.length <= 1, '(u) at most one sentence on / mentions rendering', renderSentences.map((x) => x.trim()).join(' | '));
+
+  // (v) L2 site-wide: every sitemap URL is live and honest; every retired route is a 308 to the right place
+  const textNoUrls = (html) => pageText(html).replace(/https?:\/\/\S+/g, ' ');
+  const ldTypes = (node, found = new Set()) => {
+    if (Array.isArray(node)) node.forEach((child) => ldTypes(child, found));
+    else if (node && typeof node === 'object') {
+      [node['@type']].flat().filter(Boolean).forEach((type) => found.add(type));
+      if (node.speakable) found.add('SpeakableSpecification');
+      Object.values(node).forEach((child) => ldTypes(child, found));
+    }
+    return found;
+  };
+  const retiredHrefs = new RegExp(`href="(?:https://teeli\\.net)?(?:${Object.keys(RETIRED).map(escapeRegExp).join('|')})(?:[/?#"])`);
+  const problems = { status: [], title: [], description: [], h1: [], canonical: [], banned: [], ld: [], offer: [], iframe: [], retiredLink: [], price: [] };
+  for (const { loc } of urls) {
+    const path = toPath(loc);
+    const res = await get(path);
+    if (res.status !== 200) { problems.status.push(`${path} HTTP ${res.status}`); continue; }
+    const title = decodeHtml(res.body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+    if (!title || title.length > 60 || (path !== '/' && !title.endsWith(' | TEELI'))) problems.title.push(`${path} (${title.length}) ${title}`);
+    const description = attr(res.body.match(/<meta[^>]*name="description"[^>]*>/)?.[0] ?? '', 'content') ?? '';
+    if (!description || description.length > 155) problems.description.push(`${path} (${description.length})`);
+    const h1Count = (res.body.match(/<h1\b/g) ?? []).length;
+    if (h1Count !== 1) problems.h1.push(`${path} x${h1Count}`);
+    const canonical = attr(res.body.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0] ?? '', 'href') ?? '';
+    if (!/^https:\/\/teeli\.net(\/|$)/.test(canonical) || canonical.replace(/\/$/, '') !== loc.replace(/\/$/, '')) problems.canonical.push(`${path} -> ${canonical || 'none'}`);
+    const text = textNoUrls(res.body);
+    const hits = SITE_BANNED.filter((re) => re.test(text)).map((re) => `${re.source} "${text.match(re)?.[0]}"`);
+    if (hits.length) problems.banned.push(`${path}: ${hits.join(', ')}`);
+    const types = ldTypes(jsonLdNodes(res.body));
+    const bad = FORBIDDEN_LD.filter((type) => types.has(type));
+    if (bad.length) problems.ld.push(`${path}: ${bad.join(', ')}`);
+    if (types.has('Offer') || /"price"\s*:/.test(res.body)) problems.offer.push(path);
+    if ((path === '/' || path.startsWith('/tools')) && /<iframe\b/i.test(res.body)) problems.iframe.push(path);
+    if (retiredHrefs.test(res.body)) problems.retiredLink.push(`${path}: ${res.body.match(retiredHrefs)[0]}`);
+    // TEELI prices: no credit amounts, and no table that has a Cost/Price column and a TEELI row
+    const creditAmount = text.match(/\b\d+\s+credits?\b|\b\d+\s*CR\b/i)?.[0];
+    const priceTable = [...res.body.matchAll(/<table\b[\s\S]*?<\/table>/g)].some(([table]) => /<th\b[^>]*>\s*(?:Cost|Price|Pricing)\s*</i.test(table) && /TEELI/i.test(table));
+    if (creditAmount || priceTable) problems.price.push(`${path}: ${creditAmount ?? 'Cost/Price column in a table with a TEELI row'}`);
+  }
+  const n = urls.length;
+  check(problems.status.length === 0, `(v) all ${n} sitemap URLs return 200`, problems.status.join(', '));
+  check(problems.title.length === 0, `(v) every sitemap URL has a <title> of 1–60 chars ending "| TEELI" (homepage excepted)`, problems.title.join(' | '));
+  check(problems.description.length === 0, `(v) every sitemap URL has a meta description of 1–155 chars`, problems.description.join(', '));
+  check(problems.h1.length === 0, `(v) every sitemap URL has exactly one <h1>`, problems.h1.join(', '));
+  check(problems.canonical.length === 0, `(v) every sitemap URL has an absolute https://teeli.net canonical equal to its sitemap URL`, problems.canonical.join(', '));
+  check(problems.banned.length === 0, '(v) no banned word on any sitemap URL (certified, guarantee, 100%, zero UV, mathematically, 10x, unlimited, photoreal)', problems.banned.join(' | '));
+  check(problems.ld.length === 0, `(v) no ${FORBIDDEN_LD.join(' / ')} JSON-LD on any sitemap URL`, problems.ld.join(' | '));
+  check(problems.offer.length === 0, '(v) no Offer / price in JSON-LD on any sitemap URL', problems.offer.join(', '));
+  check(problems.price.length === 0, '(v) no TEELI credit amounts or price tables on any sitemap URL', problems.price.join(' | '));
+  check(problems.iframe.length === 0, '(v) no <iframe> in the initial HTML of / and the tool pages', problems.iframe.join(', '));
+  check(problems.retiredLink.length === 0, '(v) no sitemap URL links to a retired route', problems.retiredLink.join(' | '));
+  const retiredInSitemap = urls.filter((u) => Object.keys(RETIRED).includes(toPath(u.loc)));
+  check(retiredInSitemap.length === 0, '(v) no retired route in the sitemap', retiredInSitemap.map((u) => u.loc).join(', '));
+  const wrongRedirects = [];
+  for (const [from, to] of Object.entries(RETIRED)) {
+    const res = await fetch(`${BASE}${from}`, { redirect: 'manual' });
+    const location = res.headers.get('location') ?? '';
+    const target = location.startsWith(BASE) ? location.slice(BASE.length) || '/' : location;
+    if (res.status !== 308 || target !== to) wrongRedirects.push(`${from} -> HTTP ${res.status} ${location || '(no location)'}`);
+  }
+  check(wrongRedirects.length === 0, `(v) all ${Object.keys(RETIRED).length} retired routes answer 308 to their target`, wrongRedirects.join('; '));
+  const llms = (await get('/llms.txt')).body + (await get('/llms-full.txt')).body + (await get('/robots.txt')).body;
+  const retiredMentions = Object.keys(RETIRED).filter((path) => new RegExp(`teeli\\.net${escapeRegExp(path)}(?![\\w-])|^(?:Allow|Disallow): ${escapeRegExp(path)}$`, 'm').test(llms));
+  check(retiredMentions.length === 0, '(v) llms.txt, llms-full.txt and robots.txt name no retired route', retiredMentions.join(', '));
 
   console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll checks passed');
   // exitCode, not process.exit(): exiting while fetch sockets close aborts Node on Windows (libuv assert).

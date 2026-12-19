@@ -1,116 +1,59 @@
 import { notFound } from 'next/navigation';
-import { getBlogPostBySlug, getAllBlogPosts, getRelatedBlogPosts } from '@/lib/blog';
 import type { Metadata } from 'next';
-import BlogPostClient from './BlogPostClient';
+import { getBlogPostBySlug, getAllBlogPosts, getRelatedBlogPosts } from '@/lib/blog';
 import { parseMarkdownToAST } from '@/lib/markdown-parser';
-import { imageMimeType } from '@/lib/seo-schema';
-import fs from 'fs';
-import path from 'path';
+import { generateArticleSchema, generateBreadcrumbSchema, imageMimeType } from '@/lib/seo-schema';
+import Breadcrumb from '@/components/blog/Breadcrumb';
+import PostBody from '@/components/blog/PostBody';
+import PostFAQ from '@/components/blog/PostFAQ';
+import { isoDate } from '@/components/blog/dates';
+import ResponsiveImage from '@/components/blog-ui/ResponsiveImage';
+import CTASection from '@/components/blog-ui/CTASection';
+import RelatedPosts from './RelatedPosts';
 
-// Generate static params for all blog posts
+// Fully server-rendered post page. The blog layout provides the page's single <main>; this renders inside it.
+
 export async function generateStaticParams() {
-  const posts = getAllBlogPosts();
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  return getAllBlogPosts().map((post) => ({ slug: post.slug }));
 }
 
-// Generate metadata for SEO
+// Site OG images (next/og routes) are 1200 × 630; post heroes are 1200 × 900.
+function heroHeight(src: string): number {
+  return src.split(/[?#]/)[0].endsWith('/opengraph-image') ? 630 : 900;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
 
   if (!post) {
-    return {
-      title: 'Post Not Found',
-      description: 'The requested blog post could not be found.',
-    };
+    return { title: 'Post not found', robots: { index: false } };
   }
 
-  const description = post.excerpt || post.metaDescription || (post.content ? post.content.substring(0, 160) + '...' : 'Read the full article on TEELI.NET Blog');
-  
-  // Use thumbnail for OG/Twitter (optimized for social media 1200x630)
-  // Falls back to main image if thumbnail not available
+  // <title> is the post's metaTitle (falls back to title), used as-is: no " | TEELI" suffix from the root template.
+  const title = post.metaTitle || post.title;
+  const description = post.metaDescription || post.excerpt;
+  const url = `https://teeli.net/blog/${slug}`;
   const socialImage = post.thumbnail || post.image;
-  const socialImageUrl = socialImage ? `https://teeli.net${socialImage}` : 'https://teeli.net/teeli-logo.svg';
-  
-  // Use thumbnailAlt or imageAlt for social image alt text (SEO critical)
-  const socialImageAlt = post.thumbnailAlt || post.imageAlt || `${post.title} - TEELI.NET Blog`;
-  
-  // Format publish date to ISO 8601 (required for Google)
-  const publishDate = new Date(post.date).toISOString();
-  
-  // Extract first H2 heading as additional keyword context
-  const firstHeading = post.content?.match(/## (.*)/)?.[1] || '';
-  
-  // Generate comprehensive keywords from category, title, and content
-  const categoryKeywords = post.category.toLowerCase().split(' ');
-  const titleKeywords = post.title.toLowerCase().split(' ').filter(w => w.length > 3);
-  const contentKeywords = firstHeading.toLowerCase().split(' ').filter(w => w.length > 3);
-  
-  const keywords = [
-    // Core platform keywords
-    'TEELI',
-    'AI rendering',
-    '3D visualization',
-    'cloud rendering',
-    'architectural visualization',
-    'image to 3D',
-    'digital twins',
-    'AEC industry',
-    // Category-specific
-    ...categoryKeywords,
-    // Title-derived
-    ...titleKeywords.slice(0, 3),
-    // Content-derived
-    ...contentKeywords.slice(0, 2),
-    // Post-specific
-    post.keywordCategory || '3d-render',
-    '2025'
-  ];
-  
-  // Remove duplicates and filter empty strings
-  const uniqueKeywords = [...new Set(keywords)].filter(k => k && k.length > 2).slice(0, 15);
-  
+  const socialImageUrl = socialImage ? `https://teeli.net${socialImage}` : 'https://teeli.net/opengraph-image';
+  const socialImageAlt = post.thumbnailAlt || post.imageAlt || post.title;
+  const published = isoDate(post.date);
+
   return {
-    // Primary SEO tags
-    title: post.metaTitle || `${post.title} | TEELI.NET Blog`,
+    title, // root template adds " | TEELI"; metaTitle is kept <= 52 chars in content JSON
     description,
-    keywords: uniqueKeywords.join(', '),
-    
-    // Author metadata
     authors: [{ name: post.author, url: 'https://teeli.net/company/about' }],
-    creator: post.author,
-    publisher: 'TEELI.NET',
-    
-    // Robots directives (SEO critical)
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    
-    // OpenGraph (Facebook, LinkedIn, WhatsApp, Telegram)
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       type: 'article',
-      locale: 'en_US',
-      url: `https://teeli.net/blog/${slug}`,
-      title: post.metaTitle || post.title,
+      url,
+      title,
       description,
-      siteName: 'TEELI.NET',
-      publishedTime: publishDate,
-      modifiedTime: publishDate,
+      siteName: 'TEELI',
+      publishedTime: published,
+      modifiedTime: published,
       authors: [post.author],
       section: post.category,
-      tags: uniqueKeywords,
-      
-      // Image metadata (critical for social sharing)
       images: [
         {
           url: socialImageUrl,
@@ -121,39 +64,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         },
       ],
     },
-    
-    // Twitter Card (optimized for X/Twitter)
     twitter: {
       card: 'summary_large_image',
-      site: '@teeli_net',
-      creator: '@teeli_net',
-      title: post.metaTitle || post.title,
+      title,
       description,
-      images: {
-        url: socialImageUrl,
-        alt: socialImageAlt,
-      },
-    },
-    
-    // Canonical URL (prevent duplicate content)
-    alternates: {
-      canonical: `https://teeli.net/blog/${slug}`,
-      languages: {
-        'en-US': `https://teeli.net/blog/${slug}`,
-      },
-    },
-    
-    // Additional metadata
-    category: post.category,
-    
-    // Verification and additional tags
-    other: {
-      'article:published_time': publishDate,
-      'article:author': post.author,
-      'article:section': post.category,
-      'article:tag': uniqueKeywords.join(', '),
+      images: { url: socialImageUrl, alt: socialImageAlt },
     },
   };
+}
+
+// JSON-LD: Article + BreadcrumbList only (generateAllSchemas() also adds image/video objects and is not used).
+// Any speakable / backstory property on the Article is dropped.
+function postSchemas(post: NonNullable<ReturnType<typeof getBlogPostBySlug>>) {
+  const canonicalUrl = `https://teeli.net/blog/${post.slug}`;
+  const article: Record<string, unknown> = { ...generateArticleSchema(post, canonicalUrl) };
+  delete article.speakable;
+  delete article.backstory;
+  return [article, generateBreadcrumbSchema(post)];
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -164,37 +91,61 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound();
   }
 
-  // Get related blog posts
+  const nodes = parseMarkdownToAST(post.content);
   const relatedPosts = getRelatedBlogPosts(slug, 3);
-
-  // 🚀 RSC PERF: Parse markdown on the SERVER
-  // This eliminates ~30-50ms TBT from client-side regex parsing.
-  // The client receives structured AST nodes instead of raw markdown string.
-  const contentAST = parseMarkdownToAST(post.content);
-
-  // 🎯 FIX #2: Critical CSS Inlining - Read and minify at build time
-  const criticalCSS = fs.readFileSync(
-    path.join(process.cwd(), 'src/app/blog/critical-blog.css'),
-    'utf-8'
-  )
-  .replace(/\/\*[\s\S]*?\*\//g, '') // Remove comments
-  .replace(/\s+/g, ' ') // Collapse whitespace
-  .trim();
+  const published = isoDate(post.date);
 
   return (
-    <>
-      {/* 🎯 FIX #2: Critical CSS - Inline above-fold styles (eliminates 480ms render-blocking) */}
-      <style 
-        dangerouslySetInnerHTML={{__html: criticalCSS}}
-        data-critical="blog-above-fold"
-      />
-      
-      {/* 
-        LCP OPTIMIZATION: Next.js Image with priority={true} handles preloading automatically.
-        Do NOT add manual ReactDOM.preload() here — it preloads the raw image URL while
-        Next.js Image serves through /_next/image (different URL), causing DOUBLE download.
-      */}
-      <BlogPostClient post={post} relatedPosts={relatedPosts} contentAST={contentAST} />
-    </>
+    <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
+      <article className="max-w-3xl">
+        <Breadcrumb
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Blog', href: '/blog' },
+            { label: post.title },
+          ]}
+        />
+
+        <header className="mt-6">
+          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-4xl">
+            {post.title}
+          </h1>
+          <p className="mt-4 text-sm text-zinc-600">
+            By <span className="font-semibold text-zinc-700">{post.author}</span>
+            {' · '}
+            <time dateTime={published}>{post.date}</time>
+            {post.readTime ? <> · {post.readTime}</> : null}
+          </p>
+        </header>
+
+        {post.image ? (
+          <div className="mt-8">
+            <ResponsiveImage
+              src={post.image}
+              alt={post.imageAlt || post.title}
+              width={1200}
+              height={heroHeight(post.image)}
+              priority
+            />
+          </div>
+        ) : null}
+
+        <PostBody nodes={nodes} />
+
+        <PostFAQ faq={post.faq} />
+
+        <CTASection />
+      </article>
+
+      <RelatedPosts posts={relatedPosts} />
+
+      {postSchemas(post).map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+        />
+      ))}
+    </div>
   );
 }

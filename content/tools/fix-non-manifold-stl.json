@@ -5,13 +5,12 @@
   "action": "fix-non-manifold",
   "format": "stl",
   "headline": "Fix Non-Manifold Edges in STL Files Online (Free STL Repair Tool)",
-  "metaTitle": "Fix Non-Manifold STL Online Free (Watertight 3D Mesh Repair)",
-  "metaDescription": "Diagnose and repair non-manifold edges, open boundary holes, and inverted normals in STL files. Free online STL repair tool, Mac/Linux compatible, zero signup.",
-  "answerParagraph": "Need to fix a non-manifold STL file for 3D printing? A non-manifold STL contains edges shared by only one triangle (open holes) or three or more triangles (internal walls), preventing slicers from calculating solid volumes. TEELI is a free online STL repair tool that inspects your mesh against Euler-Poincaré boundary rules, stitches detached vertices, removes internal partition faces, and delivers a certified watertight STL ready to print in seconds.",
+  "metaTitle": "Fix Non-Manifold STL Online: Free Check + Repair",
+  "metaDescription": "Check an STL free for non-manifold edges, open holes and flipped normals, then repair it online. Works on Mac, Windows and Linux; no account to check.",
+  "answerParagraph": "Need to fix a non-manifold STL file for 3D printing? A non-manifold STL contains edges shared by only one triangle (open holes) or three or more triangles (internal walls), preventing slicers from calculating solid volumes. TEELI checks the STL free on its servers and reports every open edge, internal face and flipped normal; a repair, which uses credits, stitches open edges and removes internal partition faces.",
   "trustStrip": {
     "free": true,
     "noSignup": true,
-    "purgeHours": 24,
     "sizeCapMB": 200
   },
   "highlightIssue": "non-manifold",
@@ -185,7 +184,7 @@
       "bulletPoints": [
         "Traces unshared boundary edges into directed cyclic 3D polygon paths.",
         "Generates conforming Delaunay triangulation across open planar gaps.",
-        "Guarantees every stitched edge connects to exactly two faces (2-manifold condition)."
+        "Aims for every stitched edge to connect exactly two faces (the 2-manifold condition); the report shows any that remain."
       ]
     },
     {
@@ -195,13 +194,13 @@
       "bulletPoints": [
         "Identifies edges shared by 3 or more faces (internal partitions).",
         "Prunes interior geometric walls that have no contact with ambient air.",
-        "Leaves the exterior structural shell 100% intact with zero volume loss."
+        "Leaves the exterior shell in place."
       ]
     },
     {
       "step": "04",
       "name": "Normal Vector Coherence",
-      "desc": "Aligns facet normal vectors outward, guaranteeing valid solid volume calculation.",
+      "desc": "Aligns facet normal vectors outward, so the slicer can calculate a solid volume.",
       "bulletPoints": [
         "Traverses surface connectivity using breadth-first topological search.",
         "Flips inverted face normals outward to establish uniform winding order.",
@@ -213,7 +212,7 @@
     {
       "metric": "Non-Manifold Edges",
       "before": "148 detected",
-      "after": "0 (100% Manifold)",
+      "after": "0",
       "impact": "Slicer warning icons and error dialogs completely eliminated"
     },
     {
@@ -231,7 +230,7 @@
     {
       "metric": "Watertight Topological Status",
       "before": "❌ Leaking (Non-Solid)",
-      "after": "✅ Certified Watertight Solid",
+      "after": "✅ Watertight",
       "impact": "Satisfies Euler-Poincaré identity 3F = 2E for reliable toolpath generation"
     },
     {
@@ -246,7 +245,6 @@
     {
       "tool": "TEELI Online Repair",
       "type": "Cloud (server-side)",
-      "price": "Free Diagnosis / Credit Repair",
       "macLinuxSupport": "Any OS (browser)",
       "preservesPainting": "Keeps UV coordinates on textured GLB/OBJ; STL carries no colour",
       "status2026": "Active · 2026 Production Standard"
@@ -254,7 +252,6 @@
     {
       "tool": "Bambu Studio Fix",
       "type": "Desktop Slicer",
-      "price": "Free (Included with Slicer)",
       "macLinuxSupport": "Windows Only (No Mac/Linux)",
       "preservesPainting": "Partial (Voxel remesh wipes paint)",
       "status2026": "Active (Windows Only)"
@@ -262,7 +259,6 @@
     {
       "tool": "Autodesk Meshmixer",
       "type": "Desktop Software",
-      "price": "Free (Discontinued)",
       "macLinuxSupport": "Windows / Old macOS only",
       "preservesPainting": "No (Make Solid wipes vertex color)",
       "status2026": "Discontinued (No updates since 2021)"
@@ -270,7 +266,6 @@
     {
       "tool": "Windows 3D Builder",
       "type": "Windows Store App",
-      "price": "Free (Built-in Windows)",
       "macLinuxSupport": "Windows Only",
       "preservesPainting": "No (Strips UV coordinates)",
       "status2026": "Deprecated (No active development)"
@@ -278,8 +273,7 @@
     {
       "tool": "Blender 4.x (3D Print Toolbox)",
       "type": "Desktop Suite",
-      "price": "Free & Open Source",
-      "macLinuxSupport": "100% Native (Win/Mac/Linux)",
+      "macLinuxSupport": "Native (Win/Mac/Linux)",
       "preservesPainting": "Requires Manual UV Re-baking",
       "status2026": "Active · Industry Standard"
     }
@@ -423,11 +417,10 @@
     },
     {
       "question": "Is TEELI's STL repair tool free to use?",
-      "answer": "Checking is free with no account: STL, GLB or zipped-OBJ files up to 200 MB, checked on our servers in seconds. Repairing uses credits.",
+      "answer": "Checking is free with no account: STL, GLB or zipped-OBJ files up to 200 MB, checked on our servers. Repairing uses credits.",
       "bulletPoints": [
-        "100% free diagnosis and 3D defect visualization.",
-        "Zero account creation or payment information required.",
-        "All files automatically deleted from our servers within 24 hours."
+        "Free check and defect report.",
+        "No account or payment details needed to check."
       ]
     }
   ],
@@ -445,5 +438,5 @@
       "href": "/blog/mesh-repair"
     }
   ],
-  "lastUpdated": "2026-09-30"
+  "lastUpdated": "2026-12-19"
 }

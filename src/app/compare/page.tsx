@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Footer from '@/components/FooterOptimized';
+import { textLink } from '@/components/homepage/styles';
 import { getAllComparisons } from '@/lib/compare';
 
+const TITLE = '3D File Format Comparisons for 3D Printing';
+const DESCRIPTION =
+  'STL, OBJ and 3MF compared for 3D printing: what each format stores, which slicers open it and which one to export for your print.';
+
 export const metadata: Metadata = {
-  title: '3D Format & Slicer Benchmarks (2026)',
-  description:
-    'Independent technical comparisons of 3D file formats (STL, OBJ, 3MF, STEP, GLB) and slicer software (Bambu Studio, Cura, PrusaSlicer, Orca).',
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: 'https://teeli.net/compare',
   },
@@ -15,66 +20,49 @@ export default function CompareIndexPage() {
   const comparisons = getAllComparisons();
 
   return (
-    <main className="min-h-screen bg-black text-zinc-100 pt-24 pb-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs md:text-sm text-zinc-400 mb-8"
-        >
-          <Link href="/" className="hover:text-emerald-400 transition-colors">
-            Home
-          </Link>
-          <span>/</span>
-          <span className="text-zinc-200 font-medium">Compare</span>
-        </nav>
+    <>
+      <main className="min-h-screen bg-white pt-16 text-zinc-700">
+        <div className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-zinc-600">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link href="/" className="transition-colors duration-150 hover:text-orange-800">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="font-medium text-zinc-900">
+                Compare
+              </li>
+            </ol>
+          </nav>
 
-        {/* Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-4 tracking-wide uppercase">
-            Format &amp; Slicer Benchmarks
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            3D Format &amp; Slicer Comparisons
+          <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-5xl">
+            3D file format comparisons
           </h1>
-          <p className="text-lg text-zinc-300 leading-relaxed">
-            Side-by-side technical benchmarks evaluating file size, multi-color support, slicer repair reliability, and mesh topology integrity.
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-700">
+            Side-by-side comparisons of the file formats used for 3D printing: what each one stores, which slicers
+            open it and which one to export.
           </p>
-        </div>
 
-        {/* Comparison Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {comparisons.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/compare/${item.slug}`}
-              className="group p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/50 hover:bg-zinc-900 transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                    Direct Benchmark
-                  </span>
-                  <span className="text-xs text-zinc-400">{item.updatedDate}</span>
-                </div>
-                <h2 className="text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors mb-3">
-                  {item.title}
-                </h2>
-                <p className="text-zinc-300 text-sm line-clamp-3 leading-relaxed mb-6">
-                  {item.summary}
+          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+            {comparisons.map((item) => (
+              <li key={item.slug} className="rounded-xl border border-zinc-200 bg-zinc-50 p-5">
+                <p className="text-xs text-zinc-600">
+                  Updated <time dateTime={item.updatedDate}>{item.updatedDate}</time>
                 </p>
-              </div>
-
-              <div className="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs font-semibold text-emerald-400">
-                <span>View Complete Matrix &amp; Verdict</span>
-                <span className="group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
-              </div>
-            </Link>
-          ))}
+                <h2 className="mt-1 text-xl font-bold text-zinc-900">
+                  <Link href={`/compare/${item.slug}`} className={textLink}>
+                    {item.title}
+                  </Link>
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-700">{item.summary}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }

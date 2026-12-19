@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AnalyticsProvider } from "@/components/AnalyticsProvider";
-import SiteHeader from "@/components/SiteHeader";
 import FloatingNavbarOptimized from "@/components/FloatingNavbarOptimized";
 import Script from 'next/script';
 import { generateSiteSchemaGraph, HOME_TITLE, SITE_DESCRIPTION } from "@/lib/site-schema";
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: HOME_TITLE,
-    template: "%s | TEELI.NET 3D file repair",
+    template: "%s | TEELI",
   },
   description: SITE_DESCRIPTION,
   applicationName: "TEELI.NET",
@@ -105,7 +104,7 @@ export default function RootLayout({
         <style dangerouslySetInnerHTML={{__html: `
           *,::before,::after{box-sizing:border-box}
           html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
-          body{margin:0;background-color:#000;color:#fff;font-feature-settings:"kern"}
+          body{margin:0;background-color:#fff;color:#18181b;font-feature-settings:"kern"}
           img,svg,video{max-width:100%;height:auto;display:block}
           .group:hover *{will-change:auto}
         `}} />
@@ -165,9 +164,7 @@ export default function RootLayout({
 
         {/* Analytics Provider for automatic route tracking */}
         <AnalyticsProvider>
-          <SiteHeader>
-            <FloatingNavbarOptimized />
-          </SiteHeader>
+          <FloatingNavbarOptimized />
           {children}
         </AnalyticsProvider>
         

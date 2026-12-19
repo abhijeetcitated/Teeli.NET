@@ -1,4 +1,4 @@
-import { BlogPost, FAQItem } from './blog';
+import { BlogPost } from './blog';
 import { extractVideosFromContent, VideoInfo } from './extract-video';
 import { LINKEDIN_COMPANY_URL } from './social-links';
 
@@ -26,78 +26,6 @@ export function countWords(content: string): number {
   return content.split(/\s+/).filter(word => word.length > 0).length;
 }
 
-// Detect if table describes a process/workflow
-export function isProcessTable(tableContent: string): boolean {
-  const processKeywords = ['step', 'process', 'workflow', 'phase', 'stage', 'procedure'];
-  const lowerContent = tableContent.toLowerCase();
-  return processKeywords.some(keyword => lowerContent.includes(keyword));
-}
-
-// Extract table data from markdown content
-interface TableData {
-  headers: string[];
-  rows: string[][];
-  isProcess: boolean;
-}
-
-export function extractTables(content: string): TableData[] {
-  const tables: TableData[] = [];
-  const lines = content.split('\n');
-  let i = 0;
-  
-  while (i < lines.length) {
-    const line = lines[i].trim();
-    
-    // Detect table header (| Header1 | Header2 |)
-    if (line.startsWith('|') && line.endsWith('|')) {
-      const headers = line
-        .split('|')
-        .slice(1, -1)
-        .map(h => h.trim())
-        .filter(h => h.length > 0);
-      
-      i++;
-      
-      // Skip separator line (|---|---|)
-      if (i < lines.length && lines[i].includes('---')) {
-        i++;
-      }
-      
-      // Extract rows
-      const rows: string[][] = [];
-      while (i < lines.length) {
-        const rowLine = lines[i].trim();
-        if (!rowLine.startsWith('|')) break;
-        
-        const cells = rowLine
-          .split('|')
-          .slice(1, -1)
-          .map(c => c.trim())
-          .filter(c => c.length > 0);
-        
-        if (cells.length > 0) {
-          rows.push(cells);
-        }
-        i++;
-      }
-      
-      if (headers.length > 0 && rows.length > 0) {
-        const tableContent = headers.join(' ') + ' ' + rows.flat().join(' ');
-        tables.push({
-          headers,
-          rows,
-          isProcess: isProcessTable(tableContent)
-        });
-      }
-    } else {
-      i++;
-    }
-  }
-  
-  return tables;
-}
-
-// MIME type derived from the image path, so schema/OG never claim a format the URL does not serve.
 // Unknown extensions return undefined (the property is then omitted rather than guessed).
 export function imageMimeType(path: string): string | undefined {
   const clean = path.split(/[?#]/)[0].toLowerCase();
@@ -157,7 +85,7 @@ export function generateArticleSchema(post: BlogPost, canonicalUrl: string) {
     "description": post.excerpt || post.metaDescription,
     "image": images.length > 0 ? images : undefined,
     "datePublished": post.date,
-    "dateModified": post.date,
+    "dateModified": post.dateModified ?? post.date,
     "author": {
       "@type": "Person",
       "name": post.author,
@@ -189,73 +117,12 @@ export function generateArticleSchema(post: BlogPost, canonicalUrl: string) {
     "wordCount": wordCount,
     "inLanguage": "en-US",
     "isAccessibleForFree": true,
-    "backstory": post.excerpt,
-    "speakable": {
-      "@type": "SpeakableSpecification",
-      "cssSelector": [".blog-post-container h1", ".blog-post-container h2"]
-    }
+    "backstory": post.excerpt
   };
 }
 
-// Generate FAQPage schema
-export function generateFAQSchema(faqItems: FAQItem[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqItems.map(item => ({
-      "@type": "Question",
-      "name": item.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": item.answer
-      }
-    }))
-  };
-}
-
-// Generate HowTo schema for process tables
-export function generateHowToSchema(table: TableData, postTitle: string) {
-  const steps = table.rows.map((row, index) => {
-    const stepName = row[0] || `Step ${index + 1}`;
-    const stepDescription = row.slice(1).join(' ') || stepName;
-    
-    return {
-      "@type": "HowToStep",
-      "position": index + 1,
-      "name": stepName,
-      "text": stepDescription,
-      "url": `#step-${index + 1}`
-    };
-  });
-  
-  return {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": postTitle,
-    "step": steps,
-    "totalTime": "PT30M", // Default 30 minutes
-    "supply": [],
-    "tool": []
-  };
-}
-
-// Generate Dataset schema for data tables
-export function generateDatasetSchema(table: TableData, postTitle: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    "name": `${postTitle} - Data Table`,
-    "description": `Tabular data from ${postTitle}`,
-    "variableMeasured": table.headers.map(header => ({
-      "@type": "PropertyValue",
-      "name": header
-    })),
-    "distribution": {
-      "@type": "DataDownload",
-      "encodingFormat": "text/html"
-    }
-  };
-}
+// L2: no FAQPage, HowTo, SpeakableSpecification or Dataset/DataDownload JSON-LD anywhere on the site.
+// Posts emit Article, BreadcrumbList, VideoObject (only for real videos) and ImageObject.
 
 // Generate BreadcrumbList schema
 export function generateBreadcrumbSchema(post: BlogPost) {
@@ -499,23 +366,6 @@ export function generateAllSchemas(post: BlogPost) {
   if (post.content) {
     const contentVideoSchemas = generateContentVideoSchemas(post, canonicalUrl);
     schemas.push(...contentVideoSchemas);
-  }
-  
-  // 5. FAQ schema (if FAQ exists)
-  if (post.faq && post.faq.length > 0) {
-    schemas.push(generateFAQSchema(post.faq));
-  }
-  
-  // 6. Table schemas (HowTo or Dataset)
-  if (post.content) {
-    const tables = extractTables(post.content);
-    tables.forEach(table => {
-      if (table.isProcess) {
-        schemas.push(generateHowToSchema(table, post.title));
-      } else {
-        schemas.push(generateDatasetSchema(table, post.title));
-      }
-    });
   }
   
   // 7. ImageObject schema for hero image (Google Image Search)
