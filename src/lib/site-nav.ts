@@ -13,16 +13,15 @@ export const headerNavItems = ["Home", "Tools", "Glossary", "Compare", "Blog", "
 
 export type FloatingNavItem = {
   label: string;
-  href?: string;
+  href: string;
 };
 
-/** Top-level sections on the landing page floating navbar. */
+/** Top-level links on the site navbar (logo, these, then "Open app"). /compare and the old Pipeline pages stay
+ * live but are no longer in the navbar. */
 export const floatingNavItems: FloatingNavItem[] = [
   { label: "Tools", href: "/tools" },
   { label: "Glossary", href: "/glossary" },
-  { label: "Compare", href: "/compare" },
   { label: "Blog", href: "/blog" },
-  { label: "Pipeline" },
 ];
 
 export const dropdownItems: Record<string, NavDropdownItem[]> = {

@@ -9,7 +9,7 @@ import { ImageResponse } from 'next/og';
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = 'image/png';
-export const ogAlt = 'TEELI.NET — Fix & Render 3D Files Automatically';
+export const ogAlt = 'TEELI.NET - Check & repair broken 3D files (STL, GLB, zipped OBJ)';
 
 export function renderTeeliOG() {
   return new ImageResponse(
@@ -23,10 +23,8 @@ export function renderTeeliOG() {
           alignItems: 'flex-start',
           justifyContent: 'center',
           padding: '80px',
-          backgroundColor: '#05080f',
-          backgroundImage:
-            'linear-gradient(135deg, rgba(22,199,158,0.16) 0%, rgba(5,8,15,0) 40%), linear-gradient(315deg, rgba(139,92,246,0.18) 0%, rgba(5,8,15,0) 42%)',
-          color: '#ffffff',
+          backgroundColor: '#ffffff',
+          color: '#18181b',
           fontFamily: 'sans-serif',
         }}
       >
@@ -36,7 +34,7 @@ export function renderTeeliOG() {
             alignItems: 'center',
             fontSize: 32,
             letterSpacing: 8,
-            color: '#16c79e',
+            color: '#c2410c',
             fontWeight: 700,
           }}
         >
@@ -52,22 +50,22 @@ export function renderTeeliOG() {
             maxWidth: 960,
           }}
         >
-          Fix &amp; Render 3D Files Automatically
+          Check &amp; repair broken 3D files
         </div>
         <div
           style={{
             display: 'flex',
             marginTop: 30,
             fontSize: 30,
-            color: '#9fb3c8',
+            color: '#3f3f46',
             maxWidth: 880,
             lineHeight: 1.35,
           }}
         >
-          Upload a model — Teeli repairs the mesh, previews it in the browser, and
-          renders in the cloud with Blender Cycles.
+          Free check for STL, GLB and zipped OBJ files: open holes, non-manifold
+          edges and flipped normals, then repair the file for 3D printing.
         </div>
-        <div style={{ display: 'flex', marginTop: 'auto', fontSize: 26, color: '#5f7488' }}>
+        <div style={{ display: 'flex', marginTop: 'auto', fontSize: 26, color: '#52525b' }}>
           teeli.net
         </div>
       </div>

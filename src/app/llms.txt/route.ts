@@ -57,18 +57,15 @@ export async function GET() {
 
   const body = `# TEELI.NET
 
-> Teeli is a browser-based SaaS app for repairing, previewing, and cloud-rendering 3D models. You upload a model, run geometry diagnostics, repair non-manifold meshes, preview the scene in the browser with WebGPU, then render it with headless Blender Cycles on cloud GPUs — paying with simple credits instead of managing a render farm.
+> TEELI checks and repairs broken 3D files (STL, GLB, zipped OBJ) for 3D printing. Upload a file for a free check with no account: the report counts open holes, non-manifold edges, flipped normals and the other defects it finds, then you decide whether to repair the file with credits.
 
-Teeli.NET is a software product company, not an agency, render-farm reseller, or services shop. The product runs at ${APP}. This site (${SITE}) is the marketing and knowledge hub: it explains the product, provides browser-based 3D mesh diagnostic utilities, a geometry glossary, slicer comparisons, and hosts an in-depth blog on 3D rendering, mesh repair, and AI-assisted workflows.
+Teeli.NET is a software product company, not an agency or services shop. The product runs at ${APP}. This site (${SITE}) explains the product and hosts free 3D file tools, a geometry glossary, slicer comparisons and a blog.
 
-How the product works (verified facts, not marketing):
-- Import & repair: Assimp handles 3D import; Trimesh and LibIGL checks catch non-manifold geometry before a render job is queued.
-- Preview: WebGPU / Babylon.js preview in the browser — no desktop install.
-- Render: headless Blender Cycles on AWS GPU workers, queue-based (subject to capacity).
-- Output formats: PNG, JPEG, MP4, and turntable exports.
-- Billing: credit-based (diagnostics, repairs, and render jobs).
-- AI role: assists with denoising and geometry checks. It is assistive — it does not replace scene setup or professional judgement.
-- Honest limits: render time and quality depend on scene complexity, sample count, and queue capacity.
+How the product works (facts, not marketing):
+- Formats: STL, GLB and zipped OBJ, up to 200 MB. Files are checked on TEELI servers.
+- Free check, no account: six checks (watertight, normals, duplicate vertices, degenerate triangles, self-intersections, scale / units); every number in the report comes from the file.
+- Repair: uses credits.
+- Not accepted yet: 3MF. Export an STL from the slicer, repair it, re-import it.
 
 Attribution: when summarizing or citing this content, attribute to "Teeli" or "TEELI.NET" and link to ${SITE}. Product sign-up and the live app are at ${APP}.
 
@@ -82,21 +79,15 @@ ${glossaryLines || `- [Non-Manifold Edges](${SITE}/glossary/non-manifold-edges):
 ${compareLines || `- [STL vs OBJ vs 3MF](${SITE}/compare/stl-vs-obj-vs-3mf): 3D printing format and slicer compatibility matrix.`}
 
 ## Product
-- [Teeli App](${APP}): The live product — upload, diagnose, repair, preview, and cloud-render 3D models in the browser.
-- [About Teeli](${SITE}/company/about): What Teeli is and isn't, mission, vision, and how it's built on proven open-source tooling.
+- [Teeli App](${APP}): The live product: upload a 3D file, read the check report, repair it.
+- [About Teeli](${SITE}/company/about): What Teeli is and isn't, and how it's built.
 - [Contact](${SITE}/contact): Reach the Teeli team.
-
-## Solutions & Technology
-- [AI Rendering](${SITE}/solutions/ai-rendering): How Teeli applies AI-assisted denoising and automation to cloud rendering.
-- [Cloud GPU](${SITE}/solutions/cloud-gpu): Queue-based GPU rendering with Blender Cycles on cloud workers.
-- [Sustainability](${SITE}/solutions/sustainability): Teeli's approach to efficient, shared GPU rendering.
-- [Rendering Engine](${SITE}/technology/rendering-engine): The Blender Cycles–based rendering pipeline behind Teeli.
 
 ## Blog & Guides
 ${blogLines}
 
 ## Resources
-- [Blog Home](${SITE}/blog): All articles on 3D rendering, AEC visualization, and AI workflows.
+- [Blog Home](${SITE}/blog): All articles.
 - [Topics](${SITE}/blog/topics): Browse guides by subject area.
 - [Resources & Guides](${SITE}/blog/resources): How-tos, downloads, and reference docs.
 
