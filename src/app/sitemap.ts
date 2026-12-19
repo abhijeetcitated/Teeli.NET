@@ -11,8 +11,8 @@ import { getAllComparisons } from '@/lib/compare';
 // - List pages: the newest date among the items they list.
 // - Content pages: their own date field.
 
-// Last sitewide change (header nav links, PR #3) — pages untouched since then.
-const SITE_UPDATED = '2026-09-21';
+// L2 (light, honest rewrite of the info and legal pages).
+const SITE_UPDATED = '2026-12-19';
 
 // Content date → YYYY-MM-DD. "Sep 25, 2026" is read as the calendar day it names,
 // so the result does not shift with the build machine's timezone.
@@ -39,34 +39,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Base URLs
   const baseUrl = 'https://teeli.net';
 
-  const newestPost = newest(blogs.map((post) => toDay(post.date)));
+  const newestPost = newest(blogs.map((post) => toDay(post.dateModified ?? post.date)));
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: '2026-10-03' }, // hero panel links the STL repair tool (S4a)
+    { url: baseUrl, lastModified: '2026-12-19' }, // L1 repair-first homepage
     { url: `${baseUrl}/blog`, lastModified: newestPost },
-    { url: `${baseUrl}/blog/popular`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/blog/topics`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/blog/tags`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/blog/resources`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/blog/resources/guides`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/blog/resources/tools`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/blog/resources/downloads`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/blog/resources/docs`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/blog/about`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/blog/archive`, lastModified: newestPost },
     { url: `${baseUrl}/docs`, lastModified: SITE_UPDATED },
     { url: `${baseUrl}/company/about`, lastModified: SITE_UPDATED },
     { url: `${baseUrl}/contact`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/solutions/ai-rendering`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/solutions/cloud-gpu`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/solutions/sustainability`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/technology/rendering-engine`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/projects/case-studies`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/projects/showreel`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/projects/viewer`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/insights/press`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/insights/reports`, lastModified: SITE_UPDATED },
     { url: `${baseUrl}/privacy`, lastModified: SITE_UPDATED },
     { url: `${baseUrl}/terms`, lastModified: SITE_UPDATED },
     { url: `${baseUrl}/cookies`, lastModified: SITE_UPDATED },
@@ -85,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: toDay(post.date),
+      lastModified: toDay(post.dateModified ?? post.date),
       images: images.length > 0 ? images : undefined,
     };
   });

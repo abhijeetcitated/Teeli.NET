@@ -2,9 +2,9 @@
   "id": 8,
   "slug": "rendered-floor-plan-definition-benefits-workflow-2025",
   "keywordCategory": "3d-render",
-  "title": "Rendered Floor Plan – Definition, Benefits & Workflow (2025)",
-  "metaTitle": "Rendered Floor Plan – Definition, Benefits & Workflow for Architects (2025)",
-  "metaDescription": "Learn what a rendered floor plan is, why it's vital for architecture and real-estate, and how to create one step-by-step using modern 3D visualization tools.",
+  "title": "Rendered Floor Plan – Definition, Benefits & Workflow",
+  "metaTitle": "Rendered Floor Plan: Definition, Benefits & Workflow",
+  "metaDescription": "Learn what a rendered floor plan is, why it's vital for architecture and real-estate.",
   "category": "Architectural Visualization",
   "author": "TEELI Team",
   "authorRole": "3D Visualization Specialists",
@@ -34,7 +34,16 @@
       "answer": "Yes. With GLB/USDZ formats, floor plans can be viewed interactively in browsers or AR applications."
     }
   ],
-  "tags": ["Rendered Floor Plan", "Architectural Visualization", "3D Floor Plan", "Real Estate Marketing", "Interior Design", "Floor Plan Rendering", "3D Modeling", "Architecture"],
+  "tags": [
+    "Rendered Floor Plan",
+    "Architectural Visualization",
+    "3D Floor Plan",
+    "Real Estate Marketing",
+    "Interior Design",
+    "Floor Plan Rendering",
+    "3D Modeling",
+    "Architecture"
+  ],
   "relatedPosts": [
     "3d-rendering-of-a-house",
     "interior-rendering-mastery",

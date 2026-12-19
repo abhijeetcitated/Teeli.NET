@@ -10,21 +10,14 @@
     "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.6.1",
     "@react-three/gltfjsx": "^4.3.4",
-    "@react-three/postprocessing": "^3.0.4",
     "@sentry/nextjs": "^10.75.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
-    "lucide-react": "^1.14.0",
     "next": "^16.3.6",
     "react": "19.2.5",
-    "react-dom": "19.2.5",
-    "tailwind-merge": "^3.5.0",
-    "three": "^0.184.0"
+    "react-dom": "19.2.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
