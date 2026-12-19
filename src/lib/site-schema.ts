@@ -11,8 +11,13 @@ import { LINKEDIN_COMPANY_URL, TEELI_APP_URL } from './social-links';
 
 const SITE_URL = 'https://teeli.net';
 
+// One identity everywhere (title, description, OG/Twitter, JSON-LD, llms.txt): check and repair broken 3D files.
 export const SITE_DESCRIPTION =
-  'Browser-based 3D file check and mesh repair for 3D printing (STL, GLB, zipped OBJ): non-manifold edges, holes, flipped normals, watertightness, units.';
+  'Online check and repair for broken 3D files (STL, GLB, zipped OBJ): open holes, non-manifold edges, flipped normals, watertightness and units.';
+
+export const HOME_TITLE = 'TEELI - Check & Repair Broken 3D Files Online (STL, GLB)';
+export const HOME_DESCRIPTION =
+  'Free check for broken STL, GLB and zipped OBJ files: find open holes, non-manifold edges and flipped normals, then repair the file for 3D printing.';
 
 export function generateSiteSchemaGraph(): object {
   const organization = {
@@ -30,7 +35,7 @@ export function generateSiteSchemaGraph(): object {
       caption: 'TEELI.NET',
     },
     image: { '@id': `${SITE_URL}/#logo` },
-    description: 'Browser-based 3D file check and mesh repair for 3D printing (STL, GLB, OBJ)',
+    description: SITE_DESCRIPTION,
     sameAs: [LINKEDIN_COMPANY_URL, 'https://github.com/abhijeetcitated'],
   };
 
@@ -49,26 +54,19 @@ export function generateSiteSchemaGraph(): object {
     '@id': `${SITE_URL}/#app`,
     name: 'Teeli',
     url: TEELI_APP_URL,
-    applicationCategory: 'DesignApplication',
-    applicationSubCategory: '3D printing file check and repair',
+    applicationCategory: 'UtilitiesApplication',
+    applicationSubCategory: '3D file check and repair',
     operatingSystem: 'Web browser',
     description: SITE_DESCRIPTION,
     featureList: [
       'Checks STL, GLB and zipped OBJ files',
       'Non-manifold edge check and repair',
-      'Hole check and repair',
+      'Open hole check and repair',
       'Flipped normal check and repair',
       'Watertightness check',
       'Units check',
-      'Credit-based billing',
     ],
     publisher: { '@id': `${SITE_URL}/#organization` },
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      description: 'Free to sign up; usage billed with credits.',
-    },
   };
 
   return {

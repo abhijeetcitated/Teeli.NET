@@ -10,7 +10,6 @@
     "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
-    "@next/third-parties": "^16.3.6",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@react-three/gltfjsx": "^4.3.4",
@@ -20,13 +19,10 @@
     "@vercel/speed-insights": "^2.0.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
-    "gsap": "^3.15.0",
     "lucide-react": "^1.14.0",
     "next": "^16.3.6",
     "react": "19.2.5",
     "react-dom": "19.2.5",
-    "react-intersection-observer": "^10.0.3",
-    "simple-icons": "^16.18.1",
     "tailwind-merge": "^3.5.0",
     "three": "^0.184.0"
   },

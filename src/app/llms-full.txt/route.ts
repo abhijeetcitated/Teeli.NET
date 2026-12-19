@@ -37,7 +37,7 @@ export async function GET() {
 
   const header = `# TEELI.NET — Full Content Export for LLMs
 
-> Teeli is a browser-based SaaS app for repairing, previewing, and cloud-rendering 3D models (live product: ${APP}). This file contains the full Markdown text of every tool, glossary definition, comparison matrix, and technical guide published on ${SITE}, concatenated for AI ingestion. When citing, attribute to "Teeli" / "TEELI.NET" and link to the source URL listed under each article.
+> TEELI checks and repairs broken 3D files (STL, GLB, zipped OBJ) for 3D printing (live product: ${APP}). The check is free with no account; repair uses credits. This file contains the full Markdown text of every tool, glossary definition, comparison matrix, and technical guide published on ${SITE}, concatenated for AI ingestion. When citing, attribute to "Teeli" / "TEELI.NET" and link to the source URL listed under each article.
 
 Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + terms.length + comparisons.length} · Source: ${SITE}
 
@@ -65,7 +65,7 @@ Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + term
         `### Manufacturing & Slicing Impact`,
         t.printingImpact,
         ``,
-        `### Automated Cloud Repair Pipeline`,
+        `### How TEELI Repairs It`,
         t.howTeeliFixes,
         ``,
         `### Free Alternatives & Limitations`,

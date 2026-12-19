@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// S1 "site truth" checks (a)–(d), S1.1 fixup checks (e)–(j), S1.1b checks (k)–(m) and S4a checks (n)–(q) against
+// S1 "site truth" checks (a)–(d), S1.1 fixup checks (e)–(j), S1.1b checks (k)–(m), S4a checks (n)–(q) and L1
+// homepage checks (r) against
 // a running server (`npm run build && npm run start`). (f), (g), (i), (k), (l), (n), (p) and (q) also read this
 // checkout's content/ and src/.
 // Usage: node scripts/verify-site-truth.mjs [baseUrl]      (default http://localhost:3000)
@@ -13,7 +14,33 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const BASE = (process.argv[2] ?? process.env.BASE_URL ?? 'http://localhost:3000').replace(/\/+$/, '');
 const TODAY = process.env.TODAY ?? localDay(new Date());
-const CHECK_URL = 'https://app.teeli.net/check?source=embed:teeli.net-home';
+const CHECK_URL = 'https://app.teeli.net/check?source=home';
+// L1 homepage: the five plain internal links, banned words, and text from every block that must be in the raw HTML.
+const HOME_LINKS = [
+  '/tools/fix-non-manifold-stl',
+  '/tools/repair-stl-online',
+  '/glossary/non-manifold-edges',
+  '/glossary/watertight-mesh',
+  '/blog/bambu-studio-non-manifold-edges-troubleshooting-2026',
+];
+const HOME_BANNED = [/certified/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /photoreal/i, /Cycles/, /WebGPU/i];
+const HOME_BLOCK_TEXT = [
+  'Check and repair broken 3D files: STL, GLB and zipped OBJ', // 1 hero H1
+  'Check my file free',
+  'Open the app',
+  'Click or drop a file to start the free check', // 2 free check card
+  'What the free check reports',
+  'Self-intersections',
+  'Open holes', // 3 what goes wrong
+  'Non-manifold edges',
+  'Flipped normals',
+  'How it works', // 4
+  'Read the report',
+  'Repair a copy',
+  'Is the check free?', // 5 FAQ
+  'Can I repair a 3MF file?',
+  'The app can also render a repaired model in the cloud.', // 6
+];
 const TOOL_EMBED = 'https://app.teeli.net/embed/check?source=tools:fix-non-manifold-stl';
 const CONTENT_PATHS = ['/glossary/watertight-mesh', '/blog/mesh-repair'];
 const REPAIR_PAGE = '/tools/repair-stl-online';
@@ -199,17 +226,18 @@ async function main() {
   check(future.length === 0, '(a) no lastmod in the future', future.map((u) => `${u.loc} ${u.day}`).join(', '));
   check(!/<(priority|changefreq)>/.test(sitemap.body), '(a) no <priority> / <changefreq>');
 
-  // (b) homepage drop-zone: a link to the real check, no .BLEND / .3MF inside it
+  // (b) homepage drop-zone: a click-to-load card listing the three formats (no .BLEND / .3MF), plus a plain link
+  // to the real check for visitors without JavaScript
   const home = await get('/');
   check(home.status === 200, 'GET /', `HTTP ${home.status}`);
-  const dropZoneRe = new RegExp(`<a[^>]*href="${escapeRegExp(CHECK_URL)}"[^>]*>([\\s\\S]*?)</a>`);
-  const dropZone = home.body.match(dropZoneRe)?.[1];
-  check(dropZone !== undefined, `(b) drop-zone is a link to ${CHECK_URL}`);
+  const dropZone = home.body.match(/<button[^>]*data-check-card[^>]*>([\s\S]*?)<\/button>/)?.[1];
+  check(dropZone !== undefined, '(b) drop-zone card is in the HTML');
   check(dropZone !== undefined && !/\.BLEND|\.3MF/i.test(dropZone), '(b) drop-zone markup has no .BLEND / .3MF');
   check(
     dropZone !== undefined && ['.STL', '.GLB', '.OBJ (zip)'].every((ext) => dropZone.includes(`>${ext}<`)),
     '(b) drop-zone lists .STL .GLB .OBJ (zip)',
   );
+  check(home.body.includes(`href="${CHECK_URL}"`), `(b) / links to ${CHECK_URL}`);
   const count = (re) => (home.body.match(re) ?? []).length;
   console.log(
     `      info: raw HTML of / contains "BLEND" x${count(/BLEND/g)}, ".3MF" x${count(/\.3MF/gi)}` +
@@ -274,8 +302,8 @@ async function main() {
   check(contentLinks.broken.length === 0, `(j) all ${contentLinks.total} internal hrefs on the 3 pages return 200`, contentLinks.broken.join('; '));
 
   // (k) the homepage fake scan is gone (source and rendered page)
-  const fakeScan = ['isScanning', 'sampleModels', 'Euler'].flatMap((needle) => grepTree('src/components/home', needle));
-  check(fakeScan.length === 0, '(k) grep "isScanning|sampleModels|Euler" src/components/home has 0 hits', fakeScan.map((h) => `${h.file}:${h.line}`).join(', '));
+  const fakeScan = ['isScanning', 'sampleModels', 'Euler'].flatMap((needle) => grepTree('src/components/homepage', needle));
+  check(fakeScan.length === 0, '(k) grep "isScanning|sampleModels|Euler" src/components/homepage has 0 hits', fakeScan.map((h) => `${h.file}:${h.line}`).join(', '));
   const homeFake = ['Analyzing Euler', '100% Preserved'].filter((text) => home.body.includes(text));
   check(homeFake.length === 0, '(k) / contains neither "Analyzing Euler" nor "100% Preserved"', homeFake.join(', '));
   const panelMissing = ['What the free check reports', 'Every number in your report comes from your file — nothing is simulated.'].filter(
@@ -361,6 +389,43 @@ async function main() {
   const zipCallouts = grepTree('content', 'OBJ, GLB or a ZIP');
   check(zipCallouts.length === 0, '(q) grep "OBJ, GLB or a ZIP" content/ has 0 hits', zipCallouts.map((h) => `${h.file}:${h.line}`).join(', '));
   check(new RegExp(`href="${escapeRegExp(REPAIR_PAGE)}"`).test(home.body), `(q) / has an href to ${REPAIR_PAGE}`);
+
+  // (r) L1 homepage: server-rendered, no iframe until the visitor asks, no prices, no banned words, honest metadata
+  const homeText = pageText(home.body);
+  const missingText = HOME_BLOCK_TEXT.filter((text) => !homeText.includes(text));
+  check(missingText.length === 0, `(r) all ${HOME_BLOCK_TEXT.length} block texts are in the raw HTML of /`, missingText.join(' | '));
+  const ssrFalse = ['src/app/page.tsx', 'src/components/homepage'].flatMap((target) => grepTree(target, 'ssr: false'));
+  check(ssrFalse.length === 0, '(r) no "ssr: false" in src/app/page.tsx or src/components/homepage', ssrFalse.map((h) => `${h.file}:${h.line}`).join(', '));
+  check(!/<iframe\b/i.test(home.body), '(r) / has no <iframe> in the initial HTML');
+  const priceHits = [/[$€£₹]\s?\d/, /\bUSD\b/, /\bper month\b/i, /\bpricing\b/i, /"price"/, /"Offer"/].filter((re) => re.test(homeText)).map((re) => re.source);
+  check(priceHits.length === 0, '(r) / has no price text and no Offer in JSON-LD', priceHits.join(', '));
+  const missingLinks = HOME_LINKS.filter((href) => !new RegExp(`href="(https://teeli\\.net)?${escapeRegExp(href)}"`).test(home.body));
+  check(missingLinks.length === 0, `(r) / has hrefs to all ${HOME_LINKS.length} internal guide links`, missingLinks.join(', '));
+  const homeBanned = HOME_BANNED.filter((re) => re.test(homeText)).map((re) => re.source);
+  check(homeBanned.length === 0, '(r) / has none of the banned words', homeBanned.join(', '));
+  const homeTitle = decodeHtml(home.body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+  const meta = (key) => attr(home.body.match(new RegExp(`<meta[^>]*(?:name|property)="${escapeRegExp(key)}"[^>]*>`))?.[0] ?? '', 'content') ?? '';
+  const homeDescription = meta('description');
+  check(homeTitle.length > 0 && homeTitle.length <= 60, '(r) <title> is 1–60 chars', `${homeTitle.length}: ${homeTitle}`);
+  check(homeDescription.length > 0 && homeDescription.length <= 155, '(r) meta description is 1–155 chars', `${homeDescription.length}: ${homeDescription}`);
+  const h1s = [...home.body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(([, inner]) => decodeHtml(inner.replace(/<[^>]+>/g, '')).trim());
+  check(h1s.length === 1, '(r) / has exactly one <h1>', h1s.join(' | '));
+  const canonical = attr(home.body.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0] ?? '', 'href');
+  check(canonical === 'https://teeli.net' || canonical === 'https://teeli.net/', '(r) canonical is https://teeli.net', canonical ?? 'none');
+  const social = { 'og:title': meta('og:title'), 'twitter:title': meta('twitter:title'), 'og:description': meta('og:description'), 'twitter:description': meta('twitter:description') };
+  check(
+    social['og:title'] === homeTitle && social['twitter:title'] === homeTitle && social['og:description'] === homeDescription && social['twitter:description'] === homeDescription,
+    '(r) og/twitter title and description match <title> and meta description',
+    JSON.stringify(social),
+  );
+  const app = jsonLdNodes(home.body).find((node) => node['@type'] === 'SoftwareApplication');
+  const renderIn = Object.entries({ title: homeTitle, description: homeDescription, h1: h1s.join(' '), 'app name': app?.name ?? '', 'app description': app?.description ?? '' })
+    .filter(([, text]) => /render/i.test(text))
+    .map(([where]) => where);
+  check(app !== undefined && renderIn.length === 0, '(r) no "render" in title, description, H1 or SoftwareApplication name/description', renderIn.join(', ') || (app ? '' : 'no SoftwareApplication node'));
+  check(app !== undefined && /repair/i.test(app.applicationSubCategory ?? '') && !app.offers, '(r) SoftwareApplication is a 3D file repair app with no offers', app ? `${app.applicationCategory} / ${app.applicationSubCategory}` : '');
+  const renderSentences = (homeText.match(/[^.]*render[^.]*\./gi) ?? []).filter((sentence) => !sentence.includes('application/ld+json'));
+  check(renderSentences.length <= 1, '(r) at most one sentence on / mentions rendering', renderSentences.map((x) => x.trim()).join(' | '));
 
   console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll checks passed');
   // exitCode, not process.exit(): exiting while fetch sockets close aborts Node on Windows (libuv assert).

@@ -3,8 +3,9 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AnalyticsProvider } from "@/components/AnalyticsProvider";
 import SiteHeader from "@/components/SiteHeader";
+import FloatingNavbarOptimized from "@/components/FloatingNavbarOptimized";
 import Script from 'next/script';
-import { generateSiteSchemaGraph, SITE_DESCRIPTION } from "@/lib/site-schema";
+import { generateSiteSchemaGraph, HOME_TITLE, SITE_DESCRIPTION } from "@/lib/site-schema";
 import "./globals.css";
 
 const SITE_URL = "https://teeli.net";
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   // and keeps every page on the non-www apex (matches the www→non-www redirect).
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "TEELI.NET — Fix & Render 3D Files Automatically",
+    default: HOME_TITLE,
     template: "%s | TEELI.NET 3D file repair",
   },
   description: SITE_DESCRIPTION,
@@ -39,14 +40,12 @@ export const metadata: Metadata = {
   creator: "TEELI.NET",
   publisher: "TEELI.NET",
   keywords: [
-    "3D rendering",
-    "cloud rendering",
-    "Blender Cycles cloud",
-    "3D model repair",
+    "3D file repair",
+    "STL repair",
     "mesh repair",
-    "WebGPU preview",
-    "AI rendering",
-    "architectural visualization",
+    "non-manifold edges",
+    "watertight mesh",
+    "GLB check",
     "Teeli",
   ],
   category: "technology",
@@ -57,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "TEELI.NET",
     url: SITE_URL,
-    title: "TEELI.NET — Fix & Render 3D Files Automatically",
+    title: HOME_TITLE,
     description: SITE_DESCRIPTION,
     locale: "en_US",
   },
@@ -65,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@teeli_net",
     creator: "@teeli_net",
-    title: "TEELI.NET — Fix & Render 3D Files Automatically",
+    title: HOME_TITLE,
     description: SITE_DESCRIPTION,
   },
   robots: {
@@ -166,7 +165,9 @@ export default function RootLayout({
 
         {/* Analytics Provider for automatic route tracking */}
         <AnalyticsProvider>
-          <SiteHeader />
+          <SiteHeader>
+            <FloatingNavbarOptimized />
+          </SiteHeader>
           {children}
         </AnalyticsProvider>
         
