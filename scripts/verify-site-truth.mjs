@@ -594,7 +594,7 @@ async function main() {
     return found;
   };
   const retiredHrefs = new RegExp(`href="(?:https://teeli\\.net)?(?:${Object.keys(RETIRED).map(escapeRegExp).join('|')})(?:[/?#"])`);
-  const problems = { status: [], title: [], description: [], h1: [], canonical: [], banned: [], ld: [], offer: [], iframe: [], retiredLink: [] };
+  const problems = { status: [], title: [], description: [], h1: [], canonical: [], banned: [], ld: [], offer: [], iframe: [], retiredLink: [], price: [] };
   for (const { loc } of urls) {
     const path = toPath(loc);
     const res = await get(path);
@@ -616,6 +616,10 @@ async function main() {
     if (types.has('Offer') || /"price"\s*:/.test(res.body)) problems.offer.push(path);
     if ((path === '/' || path.startsWith('/tools')) && /<iframe\b/i.test(res.body)) problems.iframe.push(path);
     if (retiredHrefs.test(res.body)) problems.retiredLink.push(`${path}: ${res.body.match(retiredHrefs)[0]}`);
+    // TEELI prices: no credit amounts, and no table that has a Cost/Price column and a TEELI row
+    const creditAmount = text.match(/\b\d+\s+credits?\b|\b\d+\s*CR\b/i)?.[0];
+    const priceTable = [...res.body.matchAll(/<table\b[\s\S]*?<\/table>/g)].some(([table]) => /<th\b[^>]*>\s*(?:Cost|Price|Pricing)\s*</i.test(table) && /TEELI/i.test(table));
+    if (creditAmount || priceTable) problems.price.push(`${path}: ${creditAmount ?? 'Cost/Price column in a table with a TEELI row'}`);
   }
   const n = urls.length;
   check(problems.status.length === 0, `(v) all ${n} sitemap URLs return 200`, problems.status.join(', '));
@@ -626,6 +630,7 @@ async function main() {
   check(problems.banned.length === 0, '(v) no banned word on any sitemap URL (certified, guarantee, 100%, zero UV, mathematically, 10x, unlimited, photoreal)', problems.banned.join(' | '));
   check(problems.ld.length === 0, `(v) no ${FORBIDDEN_LD.join(' / ')} JSON-LD on any sitemap URL`, problems.ld.join(' | '));
   check(problems.offer.length === 0, '(v) no Offer / price in JSON-LD on any sitemap URL', problems.offer.join(', '));
+  check(problems.price.length === 0, '(v) no TEELI credit amounts or price tables on any sitemap URL', problems.price.join(' | '));
   check(problems.iframe.length === 0, '(v) no <iframe> in the initial HTML of / and the tool pages', problems.iframe.join(', '));
   check(problems.retiredLink.length === 0, '(v) no sitemap URL links to a retired route', problems.retiredLink.join(' | '));
   const retiredInSitemap = urls.filter((u) => Object.keys(RETIRED).includes(toPath(u.loc)));
