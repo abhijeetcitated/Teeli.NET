@@ -23,7 +23,7 @@ const HOME_LINKS = [
   '/glossary/watertight-mesh',
   '/blog/bambu-studio-non-manifold-edges-troubleshooting-2026',
 ];
-const HOME_BANNED = [/certified/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /photoreal/i, /Cycles/, /WebGPU/i];
+const HOME_BANNED = [/certif(ied|ies|y)/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /photoreal/i, /Cycles/, /WebGPU/i];
 const HOME_BLOCK_TEXT = [
   'Check and repair broken 3D files: STL, GLB and zipped OBJ', // 1 hero H1
   'Check my file free',
@@ -46,7 +46,7 @@ const CONTENT_PATHS = ['/glossary/watertight-mesh', '/blog/mesh-repair'];
 const REPAIR_PAGE = '/tools/repair-stl-online';
 const REPAIR_EMBED = 'https://app.teeli.net/embed/check?source=tools:repair-stl-online';
 // Must not appear in the repair page's visible text or JSON-LD. "AMS" is case-sensitive and whole-word.
-const REPAIR_PAGE_BANNED = [/WebAssembly/i, /100MB/i, /in your browser/i, /certified/i, /guaranteed/i, /100%/, /\bAMS\b/, /Cloud Ray/i, /print-ready/i];
+const REPAIR_PAGE_BANNED = [/WebAssembly/i, /100MB/i, /in your browser/i, /certif(ied|ies|y)/i, /guaranteed/i, /100%/, /\bAMS\b/, /Cloud Ray/i, /print-ready/i];
 const BAMBU_POST = '/blog/bambu-studio-non-manifold-edges-troubleshooting-2026';
 // L2: retired routes → permanent (308) redirect target.
 const RETIRED = {
@@ -76,7 +76,7 @@ const RETIRED = {
 };
 // Site-wide banned words (visible text + JSON-LD, URLs stripped: one legacy slug contains "photoreal").
 // "photoreal" is the bare word; "photorealistic" / "photorealism" stay allowed as ordinary archviz vocabulary.
-const SITE_BANNED = [/certified/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /\bphotoreal\b/i];
+const SITE_BANNED = [/certif(ied|ies|y)/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /\bphotoreal\b/i];
 const FORBIDDEN_LD = ['FAQPage', 'HowTo', 'SpeakableSpecification', 'Dataset', 'DataDownload'];
 const NME_TERM = '/glossary/non-manifold-edges';
 const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';

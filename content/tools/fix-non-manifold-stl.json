@@ -204,7 +204,7 @@
       "bulletPoints": [
         "Traverses surface connectivity using breadth-first topological search.",
         "Flips inverted face normals outward to establish uniform winding order.",
-        "Certifies the mesh as watertight solid (satisfies 3F = 2E Euler identity)."
+        "Re-checks that every edge is shared by exactly two faces after the repair."
       ]
     }
   ],
