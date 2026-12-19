@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // S1 "site truth" checks (a)–(d), S1.1 fixup checks (e)–(j), S1.1b checks (k)–(m), S4a checks (n)–(q), S4b
-// checks (r)–(t), L1 homepage checks (u) and L2 site-wide checks (v) against a running server (`npm run build && npm run start`). (f), (g),
+// checks (r)–(t), L1 homepage checks (u), L2 site-wide checks (v) and L4 checks (w) against a running server (`npm run build && npm run start`). (f), (g),
 // (i), (k), (l), (n), (p), (q), (r), (s) and (u) also read this checkout's content/, src/ and git history.
 // Usage: node scripts/verify-site-truth.mjs [baseUrl]      (default http://localhost:3000)
 //        TODAY=YYYY-MM-DD overrides the local calendar day used for the lastmod checks.
@@ -23,7 +23,7 @@ const HOME_LINKS = [
   '/glossary/watertight-mesh',
   '/blog/bambu-studio-non-manifold-edges-troubleshooting-2026',
 ];
-const HOME_BANNED = [/certified/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /photoreal/i, /Cycles/, /WebGPU/i];
+const HOME_BANNED = [/certif(ied|ies|y)/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /photoreal/i, /Cycles/, /WebGPU/i];
 const HOME_BLOCK_TEXT = [
   'Check and repair broken 3D files: STL, GLB and zipped OBJ', // 1 hero H1
   'Check my file free',
@@ -46,7 +46,7 @@ const CONTENT_PATHS = ['/glossary/watertight-mesh', '/blog/mesh-repair'];
 const REPAIR_PAGE = '/tools/repair-stl-online';
 const REPAIR_EMBED = 'https://app.teeli.net/embed/check?source=tools:repair-stl-online';
 // Must not appear in the repair page's visible text or JSON-LD. "AMS" is case-sensitive and whole-word.
-const REPAIR_PAGE_BANNED = [/WebAssembly/i, /100MB/i, /in your browser/i, /certified/i, /guaranteed/i, /100%/, /\bAMS\b/, /Cloud Ray/i, /print-ready/i];
+const REPAIR_PAGE_BANNED = [/WebAssembly/i, /100MB/i, /in your browser/i, /certif(ied|ies|y)/i, /guaranteed/i, /100%/, /\bAMS\b/, /Cloud Ray/i, /print-ready/i];
 const BAMBU_POST = '/blog/bambu-studio-non-manifold-edges-troubleshooting-2026';
 // L2: retired routes → permanent (308) redirect target.
 const RETIRED = {
@@ -76,7 +76,7 @@ const RETIRED = {
 };
 // Site-wide banned words (visible text + JSON-LD, URLs stripped: one legacy slug contains "photoreal").
 // "photoreal" is the bare word; "photorealistic" / "photorealism" stay allowed as ordinary archviz vocabulary.
-const SITE_BANNED = [/certified/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /\bphotoreal\b/i];
+const SITE_BANNED = [/certif(ied|ies|y)/i, /guarantee/i, /100%/, /zero UV/i, /mathematically/i, /\b10x\b/i, /unlimited/i, /\bphotoreal\b/i];
 const FORBIDDEN_LD = ['FAQPage', 'HowTo', 'SpeakableSpecification', 'Dataset', 'DataDownload'];
 const NME_TERM = '/glossary/non-manifold-edges';
 const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
@@ -594,7 +594,7 @@ async function main() {
     return found;
   };
   const retiredHrefs = new RegExp(`href="(?:https://teeli\\.net)?(?:${Object.keys(RETIRED).map(escapeRegExp).join('|')})(?:[/?#"])`);
-  const problems = { status: [], title: [], description: [], h1: [], canonical: [], banned: [], ld: [], offer: [], iframe: [], retiredLink: [], price: [] };
+  const problems = { status: [], title: [], description: [], descriptionRange: [], h1: [], canonical: [], banned: [], ld: [], offer: [], iframe: [], retiredLink: [], price: [] };
   for (const { loc } of urls) {
     const path = toPath(loc);
     const res = await get(path);
@@ -603,6 +603,7 @@ async function main() {
     if (!title || title.length > 60 || (path !== '/' && !title.endsWith(' | TEELI'))) problems.title.push(`${path} (${title.length}) ${title}`);
     const description = attr(res.body.match(/<meta[^>]*name="description"[^>]*>/)?.[0] ?? '', 'content') ?? '';
     if (!description || description.length > 155) problems.description.push(`${path} (${description.length})`);
+    if (description.length < 110 || description.length > 160) problems.descriptionRange.push(`${path} (${description.length})`);
     const h1Count = (res.body.match(/<h1\b/g) ?? []).length;
     if (h1Count !== 1) problems.h1.push(`${path} x${h1Count}`);
     const canonical = attr(res.body.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0] ?? '', 'href') ?? '';
@@ -625,6 +626,7 @@ async function main() {
   check(problems.status.length === 0, `(v) all ${n} sitemap URLs return 200`, problems.status.join(', '));
   check(problems.title.length === 0, `(v) every sitemap URL has a <title> of 1–60 chars ending "| TEELI" (homepage excepted)`, problems.title.join(' | '));
   check(problems.description.length === 0, `(v) every sitemap URL has a meta description of 1–155 chars`, problems.description.join(', '));
+  check(problems.descriptionRange.length === 0, `(w) every sitemap URL has a meta description of 110–160 chars`, problems.descriptionRange.join(', '));
   check(problems.h1.length === 0, `(v) every sitemap URL has exactly one <h1>`, problems.h1.join(', '));
   check(problems.canonical.length === 0, `(v) every sitemap URL has an absolute https://teeli.net canonical equal to its sitemap URL`, problems.canonical.join(', '));
   check(problems.banned.length === 0, '(v) no banned word on any sitemap URL (certified, guarantee, 100%, zero UV, mathematically, 10x, unlimited, photoreal)', problems.banned.join(' | '));
@@ -646,6 +648,29 @@ async function main() {
   const llms = (await get('/llms.txt')).body + (await get('/llms-full.txt')).body + (await get('/robots.txt')).body;
   const retiredMentions = Object.keys(RETIRED).filter((path) => new RegExp(`teeli\\.net${escapeRegExp(path)}(?![\\w-])|^(?:Allow|Disallow): ${escapeRegExp(path)}$`, 'm').test(llms));
   check(retiredMentions.length === 0, '(v) llms.txt, llms-full.txt and robots.txt name no retired route', retiredMentions.join(', '));
+
+  // (w) L4: Bambu post hero is the code-drawn edge diagram, tool table carries only real sample numbers,
+  // the guest-file deletion sentence is back, and the unused routes and framer-motion are gone
+  const bambu = await get(BAMBU_POST);
+  const bambuHeroTag = bambu.body.split(/<\/h1>/)[1]?.match(/<img\b[^>]*>/)?.[0] ?? '';
+  const bambuHero = attr(bambuHeroTag, 'src') ?? '';
+  const bambuOg = attr(bambu.body.match(/<meta[^>]*property="og:image"[^>]*>/)?.[0] ?? '', 'content') ?? '';
+  check(
+    decodeURIComponent(bambuHero).includes('/blog/edge-faces-diagram.webp') && /\bwidth="1200"/.test(bambuHeroTag) && /\bheight="900"/.test(bambuHeroTag) && bambuOg.endsWith('/blog/edge-faces-diagram-og.png'),
+    '(w) Bambu post hero (1200x900) and og:image are the edge diagram, not the stock photo',
+    `hero ${bambuHero || 'none'}, og:image ${bambuOg || 'none'}`,
+  );
+  const fakeRows = ['148 detected', '12 unclosed loops', '34 inward-facing', '±0.000 mm'].filter((text) => tool.body.includes(text));
+  check(fakeRows.length === 0 && tool.body.includes('Sample file: pinched_boundary.glb'), '(w) /tools/fix-non-manifold-stl table shows only the real sample-file results', fakeRows.join(', '));
+  const GUEST = 'Guest files are deleted after 24 hours.';
+  const noGuest = [['/', home], ['/tools/fix-non-manifold-stl', tool], [REPAIR_PAGE, repair]].filter(([, page]) => !pageText(page.body).includes(GUEST)).map(([path]) => path);
+  check(noGuest.length === 0, `(w) "${GUEST}" is on /, /tools/fix-non-manifold-stl and ${REPAIR_PAGE}`, noGuest.join(', '));
+  const gone = [];
+  for (const path of ['/api/likes/test', '/logo-preview']) gone.push(`${path} HTTP ${(await get(path)).status}`);
+  check(gone.every((line) => line.endsWith('404')), '(w) /api/likes and /logo-preview answer 404', gone.join(', '));
+  const motion = ['src'].flatMap((dir) => grepTree(dir, 'framer-motion'));
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  check(motion.length === 0 && !pkg.dependencies?.['framer-motion'], '(w) no framer-motion import in src/ and no framer-motion dependency', motion.map((h) => `${h.file}:${h.line}`).join(', '));
 
   console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll checks passed');
   // exitCode, not process.exit(): exiting while fetch sockets close aborts Node on Windows (libuv assert).

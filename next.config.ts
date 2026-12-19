@@ -133,7 +133,6 @@ const nextConfig: NextConfig = {
   // Performance: Optimize package imports and code splitting
   experimental: {
     optimizePackageImports: [
-      'framer-motion',
       'react',
       'react-dom',
       '@vercel/analytics'

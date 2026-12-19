@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import ProsePage, { ProseSection, RelatedLinks } from '@/components/site/ProsePage';
 
 const TITLE = 'Cookie Policy';
-const DESCRIPTION = 'How TEELI.NET uses cookies, local storage, analytics, and similar technologies.';
+const DESCRIPTION =
+  'Which cookies and browser storage teeli.net uses: essential session and security storage, cookieless Vercel analytics, optional GA4 and saved preferences.';
 
 export const metadata: Metadata = {
   title: TITLE,

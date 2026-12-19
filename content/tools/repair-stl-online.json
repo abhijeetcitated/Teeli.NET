@@ -203,7 +203,7 @@
     },
     {
       "question": "Where does my file go?",
-      "answer": "Checked on TEELI servers; the result link is visible only to whoever has it."
+      "answer": "Checked on TEELI servers; the result link is visible only to whoever has it. Guest files are deleted after 24 hours."
     },
     {
       "question": "Does it work on Mac and Linux?",

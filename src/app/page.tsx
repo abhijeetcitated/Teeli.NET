@@ -60,7 +60,7 @@ const FAQ = [
   },
   {
     q: 'Where is my file checked?',
-    a: 'On TEELI servers. The result link is visible only to whoever has it.',
+    a: 'On TEELI servers. The result link is visible only to whoever has it. Guest files are deleted after 24 hours.',
   },
   {
     q: 'Does it work on Mac and Linux?',
