@@ -23,7 +23,8 @@ export default function ResponsiveImage({
   className = 'h-auto w-full rounded-xl border border-zinc-200 bg-zinc-50',
 }: ResponsiveImageProps) {
   const path = src.split(/[?#]/)[0];
-  const optimisable = src.startsWith('/') && RASTER.test(path);
+  // Serve the prepared 1200 px lab captures directly to preserve thin mesh edges and small labels.
+  const optimisable = src.startsWith('/') && RASTER.test(path) && !path.startsWith('/blog/repair-lab/');
 
   if (!optimisable) {
     return (
