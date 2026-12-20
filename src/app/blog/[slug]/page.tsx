@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       siteName: 'TEELI',
       publishedTime: published,
-      modifiedTime: published,
+      modifiedTime: post.dateModified || published,
       authors: [post.author],
       section: post.category,
       images: [

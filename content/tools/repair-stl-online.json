@@ -14,7 +14,7 @@
     "sizeCapMB": 200
   },
   "highlightIssue": "broken-stl",
-  "issueExplanation": "An STL usually refuses to slice because the mesh is not a closed solid: an open hole, a non-manifold edge or a face pointing inward leaves the slicer unable to tell inside from outside. The free check runs the six tests below on your file and reports a pass, warning or fail for each one, with the count of every defect it finds.",
+  "issueExplanation": "An open edge or a face pointing inward can make it hard for the slicer to tell which side of a surface is solid. Read the six checks separately. On a completed test, a count of zero means it found no defects of that type. If the report says “not checked”, the result is unknown.",
   "printingImpact": "Look at the affected area in the layer preview. Follow a wall through several layers and check that every slot stays open. If material is missing or two parts have joined, correct the mesh before printing. The number of warnings alone cannot tell you whether a particular part will work.",
   "howTeeliFixes": "Repair can merge duplicate vertices, close gaps, correct inconsistent face orientation and remove zero-area faces. Compare the report before and after the repair. Check any cutouts, drainage holes and fitted surfaces against the original part.",
   "verificationTable": [
@@ -22,16 +22,10 @@
       "metric": "holes.stl (engine test fixture, check run 27 Sep 2026)",
       "before": "Health 75 · watertight FAIL (1 open hole) · normals all outward · no duplicate vertices · no degenerate triangles",
       "after": "Health 100 · watertight PASS",
-      "impact": "The one open hole is closed; the repair was a production job on the same file"
-    },
-    {
-      "metric": "pinched_boundary.glb (cut from a real customer asset)",
-      "before": "44 boundary rings · 36 open holes",
-      "after": "0 open holes · 0 non-manifold edges · watertight",
-      "impact": "A naive fill closes the holes but creates 52 non-manifold edges, so this file is now a permanent regression test in the engine"
+      "impact": "The repair closed the single hole in this file."
     }
   ],
-  "verificationCaption": "Real engine results on test files — your own report shows your own numbers",
+  "verificationCaption": "TEELI engine test on holes.stl, 27 September 2026. Your file may have other defects.",
   "verificationColumns": [
     "File",
     "Before",
@@ -43,7 +37,7 @@
       "tool": "TEELI online repair",
       "type": "Cloud (server-side)",
       "macLinuxSupport": "Any OS (browser)",
-      "report": "Report names every defect and its count"
+      "report": "Report shows findings and flags skipped tests"
     },
     {
       "tool": "Slicer Fix Model (Bambu Studio, PrusaSlicer, OrcaSlicer)",
@@ -115,8 +109,8 @@
           ],
           [
             "Self-intersections",
-            "Faces crossing each other (reported \"not checked\" above 200k triangles)",
-            "Pass / warn / fail"
+            "Faces crossing each other",
+            "Pass / warn / fail, or not checked above 200,000 triangles"
           ],
           [
             "Scale / units",
@@ -170,9 +164,9 @@
     {
       "id": "real-results",
       "eyebrow": "Proof",
-      "heading": "Real results on real files",
+      "heading": "What changed after repairing one open hole?",
       "paragraphs": [
-        "Both rows below come from TEELI's own geometry engine, not from a mock-up. holes.stl is a test file with one open hole; pinched_boundary.glb is geometry cut from a real customer asset that a naive hole fill makes worse."
+        "The original file passed the normals and duplicate checks. The watertight check failed. Compare that same row in the report for the repaired copy."
       ],
       "embed": "verificationTable"
     },
@@ -253,6 +247,10 @@
     {
       "title": "Glossary: Watertight Mesh",
       "href": "/glossary/watertight-mesh"
+    },
+    {
+      "title": "Compare the same layer in Bambu Studio",
+      "href": "/blog/bambu-studio-non-manifold-edges-troubleshooting-2026"
     },
     {
       "title": "How to Fix an STL File in 2026",
