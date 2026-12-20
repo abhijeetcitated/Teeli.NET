@@ -70,6 +70,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/blog/realistic-rooms-techniques-lighting-composition-realistic-renders-2025',
+        destination: '/blog/realistic-rooms-techniques-lighting-composition-photoreal-renders-2025',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.teeli.net' }],
         destination: 'https://teeli.net/:path*',

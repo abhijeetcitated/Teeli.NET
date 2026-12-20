@@ -4,11 +4,11 @@
   "metaTitle": "STL vs OBJ vs 3MF for 3D Printing: Which to Use?",
   "metaDescription": "STL vs OBJ vs 3MF compared for 3D printing: file size, multi-colour support, units, slicer support and how each format handles mesh repair.",
   "headline": "STL vs. OBJ vs. 3MF: Technical Comparison (2026)",
-  "summary": "3MF is the superior modern format for 3D printing because it natively encapsulates multi-color materials, printer settings, unit scales and object structure in a compressed XML container. STL remains the universal legacy standard but lacks color, units, and curvature tolerance. OBJ excels in VFX and game asset rendering with external MTL texture maps.",
+  "summary": "Choose STL for a simple surface mesh, OBJ when you need to send material and texture files, or 3MF when your slicer supports units and multiple parts in one package. Check that the receiving app supports any project settings you want to keep.",
   "itemA": {
     "name": "STL (.stl)",
     "badge": "Universal Legacy",
-    "description": "Standard Triangle Language (1987). Raw triangulated surface with no color, no units, and no scale metadata."
+    "description": "A triangulated surface without standard units, textures or slicer settings."
   },
   "itemB": {
     "name": "OBJ (.obj)",
@@ -18,7 +18,7 @@
   "itemC": {
     "name": "3MF (.3mf)",
     "badge": "Modern Slicer Standard",
-    "description": "3D Manufacturing Format consortium. Open-source, zip-compressed XML container storing geometry, colors, and slicer profiles."
+    "description": "The 3D Manufacturing Format packages geometry and units in a ZIP archive. Material and project support varies by application."
   },
   "matrix": [
     {
@@ -39,8 +39,8 @@
       "feature": "File Size & Compression",
       "itemA": "Large (Uncompressed binary/ASCII)",
       "itemB": "Very Large (Verbose text coordinates)",
-      "itemC": "Small (OPC Zip Compressed, 50-80% smaller)",
-      "winner": "3MF"
+      "itemC": "ZIP compression, size varies with geometry and embedded assets",
+      "winner": "Depends on the files"
     },
     {
       "feature": "Slicer Compatibility",
@@ -53,19 +53,19 @@
       "feature": "Manifold Integrity Enforcement",
       "itemA": "None (Frequently contains open holes)",
       "itemB": "None (Prone to non-manifold vertices)",
-      "itemC": "Strict (Spec requires valid topology)",
+      "itemC": "The specification defines mesh requirements for solid models. Check the exported file.",
       "winner": "3MF"
     }
   ],
   "prosConsA": {
     "pros": [
-      "Supported by literally every slicer, CAD, and 3D printing service in existence",
+      "Widely supported in slicers and 3D printing services",
       "Simple ASCII or binary layout with minimal software overhead"
     ],
     "cons": [
       "Huge file sizes for complex, high-poly curved geometries",
       "No color, no materials, no texture coordinates",
-      "Missing scale units frequently causes 1000% scale errors (meters vs millimeters)"
+      "Units are implicit. Check the imported size against a known dimension."
     ]
   },
   "prosConsB": {
@@ -80,15 +80,15 @@
   },
   "prosConsC": {
     "pros": [
-      "Complete print package: geometry, materials, colors, support enforcers, and infill",
-      "Smaller file size with zip compression",
+      "Compatible slicers can save geometry, materials and print settings in a project",
+      "ZIP compression can reduce file size",
       "Native standard for Bambu Studio, PrusaSlicer, and modern multi-material printers"
     ],
     "cons": [
       "Older legacy slicers or vintage CNC machines cannot open 3MF files directly"
     ]
   },
-  "verdict": "For modern 3D printing (especially Bambu Lab, Prusa XL, or multi-color setups), always export and slice in 3MF. Use OBJ when exporting textured game assets from Blender or 3D scans. Keep STL only when preparing files for legacy commercial services that explicitly reject 3MF.",
+  "verdict": "Ask which format the recipient can open. If both sides use the same slicer, send a 3MF project and confirm the settings survived. For textured assets include the OBJ, MTL and textures together. Use STL for geometry alone and state the intended units.",
   "faq": [
     {
       "question": "Can I convert an STL to 3MF?",
@@ -100,7 +100,7 @@
     },
     {
       "question": "Is 3MF better than STL for 3D printing?",
-      "answer": "Yes. 3MF files are up to 80% smaller, prevent scale misunderstandings, and keep multi-body assemblies aligned."
+      "answer": "Use 3MF to share units and part positions with a compatible slicer. If you only need the surface geometry, STL may be enough. Texture files and project data can change the size of a 3MF package."
     }
   ],
   "relatedSlugs": [
@@ -109,9 +109,13 @@
       "href": "/glossary/non-manifold-edges"
     },
     {
-      "title": "Fix Non-Manifold STL Online Free",
+      "title": "Check an STL for Non-Manifold Edges",
       "href": "/tools/fix-non-manifold-stl"
+    },
+    {
+      "title": "3MF Consortium specifications",
+      "href": "https://3mf.io/spec/"
     }
   ],
-  "updatedDate": "2026-12-19"
+  "updatedDate": "2026-12-20"
 }

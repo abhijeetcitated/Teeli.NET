@@ -48,8 +48,15 @@ const REPAIR_EMBED = 'https://app.teeli.net/embed/check?source=tools:repair-stl-
 // Must not appear in the repair page's visible text or JSON-LD. "AMS" is case-sensitive and whole-word.
 const REPAIR_PAGE_BANNED = [/WebAssembly/i, /100MB/i, /in your browser/i, /certif(ied|ies|y)/i, /guaranteed/i, /100%/, /\bAMS\b/, /Cloud Ray/i, /print-ready/i];
 const BAMBU_POST = '/blog/bambu-studio-non-manifold-edges-troubleshooting-2026';
-// L2: retired routes → permanent (308) redirect target.
+const LIGHTING_GUIDE = '/blog/realistic-rooms-techniques-lighting-composition-photoreal-renders-2025';
+const LIGHTING_POSTS = [
+  '/blog/3d-building-designer-skills-tools-workflow-career-growth-2025',
+  '/blog/3d-rendering-house-complete-guide',
+  '/blog/room-3d-model-step-by-step-workflow-formats-tools-2025',
+];
+// Retired routes → permanent (308) redirect target.
 const RETIRED = {
+  '/blog/realistic-rooms-techniques-lighting-composition-realistic-renders-2025': LIGHTING_GUIDE,
   '/login': 'https://app.teeli.net/login',
   '/signup': 'https://app.teeli.net/signup',
   '/blog/popular': '/blog',
@@ -635,6 +642,20 @@ async function main() {
   check(problems.price.length === 0, '(v) no TEELI credit amounts or price tables on any sitemap URL', problems.price.join(' | '));
   check(problems.iframe.length === 0, '(v) no <iframe> in the initial HTML of / and the tool pages', problems.iframe.join(', '));
   check(problems.retiredLink.length === 0, '(v) no sitemap URL links to a retired route', problems.retiredLink.join(' | '));
+  check((await get(LIGHTING_GUIDE)).status === 200, 'Lighting guide returns 200');
+  for (const path of LIGHTING_POSTS) {
+    const post = await get(path);
+    check(post.body.includes('href="' + LIGHTING_GUIDE + '"'), path + ' links directly to the lighting guide');
+  }
+  for (const [path, page] of [['/tools/fix-non-manifold-stl', tool], [REPAIR_PAGE, repair]]) {
+    const beforeUpload = mainText(page.body).split('Click or drop')[0];
+    check(/free/i.test(beforeUpload) && /repair uses credits/i.test(beforeUpload), path + ' explains credits before upload');
+    const description = attr(page.body.match(/<meta[^>]*name="description"[^>]*>/)?.[0] ?? '', 'content') ?? '';
+    check(/free/i.test(description) && /repair uses credits/i.test(description), path + ' explains credits in search copy');
+    check(!/free STL repair tool|fix non-manifold STL online free|solves 95%|10⁻⁵ mm/i.test(pageText(page.body)), path + ' omits unsupported claims');
+    const sources = ['docs.blender.org/', 'wiki.bambulab.com/', 'help.prusa3d.com/', 'github.com/OrcaSlicer/OrcaSlicer/releases/'];
+    check(sources.every((source) => page.body.includes('href="https://' + source)), path + ' links to primary sources');
+  }
   const retiredInSitemap = urls.filter((u) => Object.keys(RETIRED).includes(toPath(u.loc)));
   check(retiredInSitemap.length === 0, '(v) no retired route in the sitemap', retiredInSitemap.map((u) => u.loc).join(', '));
   const wrongRedirects = [];

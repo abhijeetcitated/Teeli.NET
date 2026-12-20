@@ -4,10 +4,10 @@
   "name": "Repair STL File Online",
   "action": "repair-stl",
   "format": "stl",
-  "headline": "Repair an STL File Online — Check It Free, See Exactly What Is Wrong, Then Fix It",
-  "metaTitle": "Repair STL File Online: Free Check, Then Fix",
-  "metaDescription": "Repair an STL file online: a free check counts open holes, non-manifold edges and flipped normals, then fix it. STL, GLB, zipped OBJ up to 200 MB. Any OS.",
-  "answerParagraph": "STL repair closes open holes, removes non-manifold and duplicate geometry and fixes flipped normals so the mesh is watertight and slices correctly for 3D printing. Upload your file below — the check is free and runs on TEELI servers; the report shows the count of every defect before you decide to repair.",
+  "headline": "Repair an STL file online with credits after a free check",
+  "metaTitle": "STL Repair Online | Free Check, Repair With Credits",
+  "metaDescription": "Run a free STL check for open boundaries, non-manifold edges and flipped normals. Repair uses credits. Supports STL, GLB and zipped OBJ up to 200 MB.",
+  "answerParagraph": "Upload your file for a free check on TEELI servers. Review the report before deciding whether to repair a copy. Repair uses credits. After a repair, check the dimensions and preview the same layers again.",
   "trustStrip": {
     "free": true,
     "noSignup": true,
@@ -15,8 +15,8 @@
   },
   "highlightIssue": "broken-stl",
   "issueExplanation": "An STL usually refuses to slice because the mesh is not a closed solid: an open hole, a non-manifold edge or a face pointing inward leaves the slicer unable to tell inside from outside. The free check runs the six tests below on your file and reports a pass, warning or fail for each one, with the count of every defect it finds.",
-  "printingImpact": "Sometimes. A few non-manifold edges far from any wall often print fine, but an open hole or a non-manifold edge on a wall can leave that wall missing or let infill leak through it. The report gives you the count and the type of every defect, so you make that call with numbers instead of guessing — and if the defects sit on a visible wall, repair before you slice.",
-  "howTeeliFixes": "The repair welds duplicate vertices, closes open holes with planar caps, fixes the winding of flipped normals and removes zero-area faces. It runs several passes and keeps the best result, and it protects cutouts you modelled on purpose (planar boolean holes), telling you how many it protected so you can confirm nothing intended was filled.",
+  "printingImpact": "Look at the affected area in the layer preview. Follow a wall through several layers and check that every slot stays open. If material is missing or two parts have joined, correct the mesh before printing. The number of warnings alone cannot tell you whether a particular part will work.",
+  "howTeeliFixes": "Repair can merge duplicate vertices, close gaps, correct inconsistent face orientation and remove zero-area faces. Compare the report before and after the repair. Check any cutouts, drainage holes and fitted surfaces against the original part.",
   "verificationTable": [
     {
       "metric": "holes.stl (engine test fixture, check run 27 Sep 2026)",
@@ -48,14 +48,14 @@
     {
       "tool": "Slicer Fix Model (Bambu Studio, PrusaSlicer, OrcaSlicer)",
       "type": "Built-in",
-      "macLinuxSupport": "Windows only in Bambu Studio and PrusaSlicer; any OS in OrcaSlicer 2.4+",
-      "report": "Repairs in place inside the slicer"
+      "macLinuxSupport": "Windows repair in Bambu Studio and PrusaSlicer. OrcaSlicer also documents Linux and macOS support.",
+      "report": "Slice the copy and compare the preview"
     },
     {
-      "tool": "Blender 3D-Print Toolbox",
+      "tool": "Blender",
       "type": "Desktop",
       "macLinuxSupport": "Any OS",
-      "report": "Manual, full control, 10–20 min"
+      "report": "Select and inspect geometry by hand"
     }
   ],
   "comparisonColumns": [
@@ -76,8 +76,8 @@
       "label": "What you get"
     }
   ],
-  "freeAlternatives": "Use an online check and repair when you want a report of every defect on any operating system, the slicer's Fix Model when you are on Windows and only need a quick fix, and Blender when you want full manual control. The table compares the three on where they run, what they cost and what they tell you.",
-  "limitsOfAutoRepair": "It does not fix self-intersections yet, change wall thickness or invent geometry that is missing from the file. An STL carries no colour or paint, so nothing is lost there; painted 3MF projects are not accepted yet.",
+  "freeAlternatives": "Use the free online check when you need a report. If you already have the file open in a slicer, try its repair option on a duplicate. Use Blender when you need to inspect and edit a specific edge or keep the file on your computer.",
+  "limitsOfAutoRepair": "TEELI does not repair self-intersections, adjust wall thickness or recover missing design details. Keep your original slicer project. An STL export leaves out project settings and painting. Painted 3MF projects are not accepted.",
   "layout": [
     {
       "id": "why-wont-my-stl-slice",
@@ -132,8 +132,8 @@
       "eyebrow": "Mac & Linux",
       "heading": "Fix Model is missing on Mac or Linux — what now?",
       "paragraphs": [
-        "Bambu Studio's Fix Model and PrusaSlicer's Windows repair both call a repair service that Microsoft ships only with Windows, so on macOS and Linux the option is simply not there. Check and repair the file on TEELI servers instead — you use it from any browser on any OS — then re-import the repaired STL into your slicer.",
-        "OrcaSlicer had the same gap (OrcaSlicer issue #12116, on Linux) until version 2.4.0 in June 2026 moved its Fix Model to CGAL, which also runs on Linux and macOS, so updating OrcaSlicer is the other way out. Bambu Studio is still Windows-only for this: BambuStudio issue #11174 from June 2026 shows the repair option missing on a Mac."
+        "Bambu Studio’s Fix Model command uses a Microsoft repair service on Windows 10 and 11. PrusaSlicer attempts some corrections automatically and documents an additional Netfabb command on Windows 10.",
+        "On Linux and macOS, check your OrcaSlicer version. Its 2.4.0 alpha release notes describe a CGAL repair option for both platforms. If the command is missing, you can inspect the mesh in Blender or use TEELI to check a copy online."
       ],
       "sources": [
         {
@@ -143,6 +143,10 @@
         {
           "title": "Prusa Knowledge Base: Corrupted 3D models for printing",
           "href": "https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205"
+        },
+        {
+          "title": "OrcaSlicer 2.4.0 release notes (alpha)",
+          "href": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.4.0-alpha"
         }
       ]
     },
@@ -157,7 +161,7 @@
     {
       "id": "what-repair-changes",
       "eyebrow": "What repair does",
-      "heading": "What the repair changes — and what it never touches",
+      "heading": "Which defects can repair fix?",
       "text": [
         "howTeeliFixes",
         "limitsOfAutoRepair"
@@ -182,17 +186,32 @@
       "embed": "comparisonMatrix",
       "sources": [
         {
-          "title": "Blender 4.1 manual: 3D-Print Toolbox",
-          "href": "https://docs.blender.org/manual/en/4.1/addons/mesh/3d_print_toolbox.html"
+          "title": "Blender selection by trait",
+          "href": "https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/all_by_trait.html"
+        },
+        {
+          "title": "Blender mesh cleanup",
+          "href": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html"
         }
       ]
     },
     {
       "id": "meshmixer-netfabb-3d-builder",
       "eyebrow": "Old tools",
-      "heading": "Meshmixer, Netfabb Online and 3D Builder — gone or Windows-only",
+      "heading": "What if an older guide recommends 3D Builder or Netfabb?",
       "paragraphs": [
-        "Meshmixer is no longer developed: meshmixer.com now redirects to Autodesk's app store. Netfabb Online's domain no longer resolves (both checked 30 Sep 2026). Microsoft 3D Builder exists only in the Windows Store, and the slicers' Fix Model depends on Microsoft's Windows-only, Netfabb-based repair service. Many guides still recommend all three."
+        "If the program or menu in a tutorial is missing, start with the file you have. For a painted project, save the original and export a separate copy of the affected part. For a plain STL, try the current repair command in your slicer or open the file in Blender.",
+        "In Blender, enter Edit Mode and choose vertex or edge selection. Deselect everything, then use Select → Select All by Trait → Non-Manifold. Inspect the highlighted area before filling a gap. A screw hole should have its own inner wall, and the passage should stay open."
+      ],
+      "sources": [
+        {
+          "title": "Blender selection by trait",
+          "href": "https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/all_by_trait.html"
+        },
+        {
+          "title": "Blender mesh cleanup",
+          "href": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html"
+        }
       ]
     }
   ],
@@ -219,7 +238,7 @@
     },
     {
       "question": "How long does it take?",
-      "answer": "The check usually finishes in seconds (production median 17 s measured 25 Sep 2026); repair time depends on file size."
+      "answer": "File size, mesh complexity and the number of repairs all affect processing time. Check the results before starting a second job."
     }
   ],
   "relatedPages": [
@@ -245,5 +264,5 @@
     "role": "Founder & 3D Pipeline Architect",
     "url": "https://teeli.net/company/about"
   },
-  "lastUpdated": "2026-12-19"
+  "lastUpdated": "2026-12-20"
 }

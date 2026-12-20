@@ -1,213 +1,24 @@
 {
   "id": "fix-non-manifold-stl",
   "slug": "fix-non-manifold-stl",
-  "name": "Fix Non-Manifold STL Online Free",
+  "name": "Non-Manifold STL Checker",
   "action": "fix-non-manifold",
   "format": "stl",
-  "headline": "Fix Non-Manifold Edges in STL Files Online (Free STL Repair Tool)",
-  "metaTitle": "Fix Non-Manifold STL Online: Free Check + Repair",
-  "metaDescription": "Check an STL free for non-manifold edges, open holes and flipped normals, then repair it online. Works on Mac, Windows and Linux; no account to check.",
-  "answerParagraph": "Need to fix a non-manifold STL file for 3D printing? A non-manifold STL contains edges shared by only one triangle (open holes) or three or more triangles (internal walls), preventing slicers from calculating solid volumes. TEELI checks the STL free on its servers and reports every open edge, internal face and flipped normal; a repair, which uses credits, stitches open edges and removes internal partition faces.",
+  "headline": "Check your STL for non-manifold edges",
+  "metaTitle": "Free Non-Manifold STL Check | Repair With Credits",
+  "metaDescription": "Check an STL for non-manifold edges and open boundaries for free. No account needed. Repair uses credits. Compare the same layers before and after.",
+  "answerParagraph": "The check is free and runs on TEELI servers. Repair uses credits. Upload a copy of your STL to see which mesh checks failed, then decide whether to repair it here or edit the model yourself.",
   "trustStrip": {
     "free": true,
     "noSignup": true,
     "sizeCapMB": 200
   },
   "highlightIssue": "non-manifold",
-  "issueExplanation": "In 3D manufacturing, a printable STL file cannot simply be a collection of floating triangles—it must represent an airtight boundary dividing solid plastic from ambient air.",
-  "issueKeyPoints": [
-    {
-      "label": "The 2-Manifold Rule",
-      "text": "Every single edge on the 3D surface must be shared by exactly two triangular facets. If an edge has 1 face, it is an open hole; if it has 3+ faces, it forms an internal dividing wall.",
-      "icon": "📐"
-    },
-    {
-      "label": "Why CAD Exports Break",
-      "text": "Failed boolean unions, non-planar extrusions, sculpting brush seams, or floating-point truncation during STL export create microscopic boundary tears and disconnected vertices.",
-      "icon": "⚠️"
-    },
-    {
-      "label": "Why Slicers Reject It",
-      "text": "Slicing software uses horizontal ray-casting to determine inside vs outside. Non-manifold edges trigger odd-parity ray crossings, corrupting perimeter toolpaths and infill generation.",
-      "icon": "🔍"
-    }
-  ],
-  "issueCards": [
-    {
-      "title": "Open Boundary Holes (1 Face per Edge)",
-      "desc": "Occurs when a triangle edge connects to only one facet. The mesh is topologically open like an unsealed balloon, allowing slicer ray-casts to escape into mathematical infinity.",
-      "icon": "🕳️"
-    },
-    {
-      "title": "Internal T-Junctions (3+ Faces per Edge)",
-      "desc": "Created when internal partition walls or intersecting solids share an edge. Forms impossible zero-thickness interior geometry that splits slicing perimeters into chaotic loops.",
-      "icon": "🧱"
-    },
-    {
-      "title": "Inverted Face Normals (Flipped Facets)",
-      "desc": "The facets are physically joined, but their normal vectors point inward toward the core. The slicer interprets solid features as hollow voids and leaves outer walls unprinted.",
-      "icon": "🔄"
-    }
-  ],
-  "defectsTable": [
-    {
-      "defect": "Open Boundary Edge (Hole)",
-      "condition": "Edge connects to exactly 1 triangular face",
-      "raycast": "Ray escapes to infinity; perimeter cannot close",
-      "physicalImpact": "Nozzle extrudes plastic into mid-air, creating layer gaps and spaghetti prints",
-      "fix": "Traces boundary half-edges and stitches conforming Delaunay planar cap"
-    },
-    {
-      "defect": "Non-Manifold T-Junction",
-      "condition": "Edge is shared by 3 or more triangular faces",
-      "raycast": "Ray enters zero-thickness interior partition",
-      "physicalImpact": "Excess plastic deposited inside hollow voids, causing nozzle collisions",
-      "fix": "Prunes internal partition faces; retains only continuous exterior shell"
-    },
-    {
-      "defect": "Inverted Face Normal",
-      "condition": "Surface normal vector points inward (-Z direction)",
-      "raycast": "Parity inversion: interior volume classified as air",
-      "physicalImpact": "Outer shell left completely unprinted; internal cavities filled solid",
-      "fix": "Breadth-first topological traversal to orient all facet normals outward"
-    },
-    {
-      "defect": "Degenerate / Zero-Area Face",
-      "condition": "Three collinear vertices or zero surface area",
-      "raycast": "Path-planning algorithm divide-by-zero exception",
-      "physicalImpact": "Slicer freezes during slicing or leaves over-extruded plastic blobs",
-      "fix": "Collapses coincident vertices within tolerance and eliminates 0-area facets"
-    },
-    {
-      "defect": "Non-Manifold Vertex (Bowtie)",
-      "condition": "Two separate volumetric cones touch at 1 vertex",
-      "raycast": "Singular point has zero physical wall thickness",
-      "physicalImpact": "Part snaps cleanly at the contact point under minimal mechanical stress",
-      "fix": "Splits the singular vertex into distinct coordinates with defined wall clearance"
-    }
-  ],
-  "mathExplanation": "Topologically, a closed, watertight 2-manifold mesh must satisfy the Euler-Poincaré characteristic: V - E + F = 2(1 - g), where V is vertices, E is edges, F is triangular faces, and g is the topological genus (number of through-holes, like a donut). In a valid manifold triangle mesh, each face has 3 edges and each edge is shared by 2 faces, yielding the fundamental identity 3F = 2E. When open boundary edges exist, this balance breaks (2E - 3F = E_boundary > 0). Slicing engines use horizontal ray-casting parity algorithms: a ray fired through the model must enter and exit an even number of surfaces. Non-manifold edges create odd-parity intersections, causing the slicer's ray to get 'trapped' inside the object.",
-  "printingImpact": "When slicing software (Bambu Studio, OrcaSlicer, Cura, PrusaSlicer) slices an STL file into 2D layers, it projects horizontal slicing planes through the triangles. At each layer, it connects the intersected edges into closed 2D loops. When an edge is non-manifold, the loop cannot close.",
-  "printingFailures": [
-    {
-      "title": "Phantom Empty Layers & Air-Printing",
-      "desc": "When slicing planes cross an unclosed boundary, the perimeter loop breaks. Slicers skip the broken layers, leaving the nozzle extruding plastic into mid-air without structural support.",
-      "badge": "Extruder Failure"
-    },
-    {
-      "title": "Inverted Toolpaths & Hollow Infill",
-      "desc": "Ray-casting parity flips. Slicers fill empty outer cavities with solid plastic while leaving intended structural shells completely hollow, ruining load-bearing parts.",
-      "badge": "Toolpath Glitch"
-    },
-    {
-      "title": "Slicer Freezes & Mid-Print Spaghetti",
-      "desc": "Thousands of degenerate boundary segments cause path-planning algorithms to hang or produce erratic nozzle travel moves that knock printed parts off the build plate.",
-      "badge": "Print Crash"
-    }
-  ],
-  "slicerTable": [
-    {
-      "slicer": "Bambu Studio",
-      "dialog": "\"The 3D model has non-manifold edges. Click here to fix.\"",
-      "behavior": "Perimeter loops break; infill leaks outside outer walls; warns with orange plate icon",
-      "nativeTool": "Windows Netfabb system API integration",
-      "limitations": "⚠️ Windows Only. Feature disabled on macOS and Linux. Voxel remeshing strips multi-color AMS paint."
-    },
-    {
-      "slicer": "OrcaSlicer",
-      "dialog": "\"[Warning] Object contains non-manifold edges / open vertices.\"",
-      "behavior": "Toolpath skips corrupted layers, leaving missing ceiling layers and hollow infill",
-      "nativeTool": "Windows Netfabb plugin build",
-      "limitations": "⚠️ Windows Only. Linux AppImage and Mac builds have zero native repair options."
-    },
-    {
-      "slicer": "Ultimaker Cura 5.x",
-      "dialog": "\"[X] Model is not watertight. Slicing may be broken.\"",
-      "behavior": "Ray-casting parity flips; inverts outer walls and fills hollow chambers",
-      "nativeTool": "\"Mesh Fixes\" setting (Voxel approximation)",
-      "limitations": "Cross-platform, but voxel heuristic rounds sharp mechanical corners and fills intentional screw holes."
-    },
-    {
-      "slicer": "PrusaSlicer 2.9",
-      "dialog": "\"Auto-repaired errors using Netfabb / Red warning borders.\"",
-      "behavior": "Disables variable layer height; produces infill perimeter toolpath gaps",
-      "nativeTool": "Prusa Netfabb cloud integration",
-      "limitations": "Windows only. Cloud repair requires full file upload and can distort organic sculptural details."
-    }
-  ],
-  "slicerErrors": [
-    {
-      "slicer": "Bambu Studio",
-      "badgeText": "The 3D model has non-manifold edges. Click here to fix.",
-      "nativeBehavior": "Displays an orange exclamation warning icon next to the object in the plate tree. Clicking 'Fix model' triggers an automatic repair sequence.",
-      "macLinuxLimitation": "Windows Only! The 'Fix model' feature relies exclusively on the Windows Netfabb system API. On macOS and Linux, the repair button does not exist or displays a disabled tooltip.",
-      "teeliFix": "Repair the exported STL/GLB/zipped OBJ, then re-import it into your slicer."
-    },
-    {
-      "slicer": "OrcaSlicer",
-      "badgeText": "Warning: Object contains non-manifold edges.",
-      "nativeBehavior": "Shows an orange warning triangle. Auto-repair is limited to Windows builds, while Linux AppImage and macOS users receive no built-in healing option.",
-      "macLinuxLimitation": "Fails to close complex open boundary loops, resulting in missing top layers or irregular surface infill on thin-walled models.",
-      "teeliFix": "Stitches open half-edges and welds co-planar boundary loops so OrcaSlicer can generate uninterrupted outer wall perimeters."
-    },
-    {
-      "slicer": "Ultimaker Cura",
-      "badgeText": "Unable to slice / Missing layers in preview.",
-      "nativeBehavior": "Cura does not provide a 1-click mesh repair button. Users must navigate to 'Mesh Fixes' and toggle 'Union Overlapping Volumes' or 'Remove All Holes'.",
-      "macLinuxLimitation": "Cura's mesh fix heuristics use voxel approximation, which rounds sharp mechanical edges, closes intentional screw holes, and bloats file sizes.",
-      "teeliFix": "Executes non-destructive geometric stitching: repairs defective edges without altering dimensional tolerances or filling intentional through-holes."
-    },
-    {
-      "slicer": "PrusaSlicer",
-      "badgeText": "Auto-repaired 42 errors (Netfabb).",
-      "nativeBehavior": "Integrates with Microsoft's cloud Netfabb service on Windows. Automatically attempts repair upon model import.",
-      "macLinuxLimitation": "On macOS and Linux, PrusaSlicer uses basic internal heuristics that cannot solve complex self-intersecting facet clusters.",
-      "teeliFix": "Repairs non-manifold geometry before import, ensuring identical slicing behavior across all operating systems."
-    }
-  ],
-  "howTeeliFixes": "TEELI runs an automated 4-stage mesh healing pipeline engineered specifically for high-precision additive manufacturing. Instead of destructively remeshing your file into voxels, TEELI executes surgical topological repair:",
-  "repairSteps": [
-    {
-      "step": "01",
-      "name": "Epsilon Vertex Welding",
-      "desc": "Detects duplicate and near-coincident vertices caused by CAD floating-point truncation.",
-      "bulletPoints": [
-        "Scans for coincident vertex pairs within 10⁻⁵ mm tolerance.",
-        "Merges disconnected vertex coordinates into unified topological nodes.",
-        "Eliminates false micro-gaps without shifting model coordinates or dimensions."
-      ]
-    },
-    {
-      "step": "02",
-      "name": "Boundary Loop Stitching",
-      "desc": "Chains open half-edges into closed 3D loops and triangulates missing surface patches.",
-      "bulletPoints": [
-        "Traces unshared boundary edges into directed cyclic 3D polygon paths.",
-        "Generates conforming Delaunay triangulation across open planar gaps.",
-        "Aims for every stitched edge to connect exactly two faces (the 2-manifold condition); the report shows any that remain."
-      ]
-    },
-    {
-      "step": "03",
-      "name": "Internal T-Junction Pruning",
-      "desc": "Isolates and excises zero-thickness interior partition walls without puncturing the shell.",
-      "bulletPoints": [
-        "Identifies edges shared by 3 or more faces (internal partitions).",
-        "Prunes interior geometric walls that have no contact with ambient air.",
-        "Leaves the exterior shell in place."
-      ]
-    },
-    {
-      "step": "04",
-      "name": "Normal Vector Coherence",
-      "desc": "Aligns facet normal vectors outward, so the slicer can calculate a solid volume.",
-      "bulletPoints": [
-        "Traverses surface connectivity using breadth-first topological search.",
-        "Flips inverted face normals outward to establish uniform winding order.",
-        "Re-checks that every edge is shared by exactly two faces after the repair."
-      ]
-    }
-  ],
+  "issueExplanation": "A screw hole can be perfectly watertight. Its inside wall joins the two sides of the part. A missing triangle beside that hole leaves a rim of exposed edges. Closing the wrong opening could ruin the fit.",
+  "printingImpact": "Find the layer where the warning matters. In the slicer preview, move through the layers above and below a screw hole, a narrow slot or a thin wall. Look for missing outlines or material filling a gap that should stay open. Save a screenshot so you can compare the same layer after a repair.",
+  "howTeeliFixes": "Check a copy first and keep the original file. If you choose repair, TEELI can close open boundaries, remove degenerate faces and correct face orientation. Read the remaining warnings, then compare the repaired copy with the original in the same slicer profile.",
+  "freeAlternatives": "If the shape matters more than speed, edit just the damaged area in Blender. For a quick comparison, try the repair command available in your slicer on a copy. Keep the original project and any painting or supports.",
+  "limitsOfAutoRepair": "A mesh check cannot tell which holes are intentional or how much clearance a joint needs. TEELI does not measure wall thickness or repair self-intersections. If a wall disappears or two moving parts fuse, return to the source model and edit those features.",
   "verificationTable": [
     {
       "metric": "Sample file: holes.stl (engine test fixture, check run 27 Sep 2026)",
@@ -222,194 +33,185 @@
       "impact": "A naive fill closes the holes but creates 52 non-manifold edges, so this file is now a permanent regression test in the engine"
     }
   ],
-  "verificationCaption": "Real engine results on two sample files, not your file — your own report shows your own numbers",
+  "verificationCaption": "TEELI engine results for these two sample files. Check your own report for remaining defects.",
   "verificationColumns": [
     "Sample file",
     "Before",
     "After repair",
     "Impact"
   ],
-  "comparisonMatrix": [
+  "layout": [
     {
-      "tool": "TEELI Online Repair",
-      "type": "Cloud (server-side)",
-      "macLinuxSupport": "Any OS (browser)",
-      "preservesPainting": "Keeps UV coordinates on textured GLB/OBJ; STL carries no colour",
-      "status2026": "Active · 2026 Production Standard"
-    },
-    {
-      "tool": "Bambu Studio Fix",
-      "type": "Desktop Slicer",
-      "macLinuxSupport": "Windows Only (No Mac/Linux)",
-      "preservesPainting": "Partial (Voxel remesh wipes paint)",
-      "status2026": "Active (Windows Only)"
-    },
-    {
-      "tool": "Autodesk Meshmixer",
-      "type": "Desktop Software",
-      "macLinuxSupport": "Windows / Old macOS only",
-      "preservesPainting": "No (Make Solid wipes vertex color)",
-      "status2026": "Discontinued (No updates since 2021)"
-    },
-    {
-      "tool": "Windows 3D Builder",
-      "type": "Windows Store App",
-      "macLinuxSupport": "Windows Only",
-      "preservesPainting": "No (Strips UV coordinates)",
-      "status2026": "Deprecated (No active development)"
-    },
-    {
-      "tool": "Blender 4.x (3D Print Toolbox)",
-      "type": "Desktop Suite",
-      "macLinuxSupport": "Native (Win/Mac/Linux)",
-      "preservesPainting": "Requires Manual UV Re-baking",
-      "status2026": "Active · Industry Standard"
-    }
-  ],
-  "freeAlternatives": "Looking for offline desktop alternatives? While TEELI is the fastest zero-install tool, several free offline software packages can repair non-manifold geometry:",
-  "freeAlternativeGuides": [
-    {
-      "tool": "Blender 4.x (Free & Open Source)",
-      "badge": "Cross-Platform (Win/Mac/Linux)",
-      "steps": [
-        "Open Blender, go to Edit > Preferences > Add-ons, and enable '3D-Print Toolbox'.",
-        "Import your STL file (File > Import > Stl). Press Tab to enter Edit Mode.",
-        "Press '3' for Face Select mode. Press 'A' to select all mesh geometry.",
-        "In the right 3D View sidebar (press 'N'), open the '3D-Print' tab.",
-        "Under 'Clean Up', click 'Make Manifold'. Blender stitches open boundary holes and aligns inverted normals."
+      "id": "read-the-report",
+      "heading": "Which opening needs repair?",
+      "text": [
+        "issueExplanation"
+      ],
+      "table": {
+        "columns": [
+          "Report finding",
+          "What to look for",
+          "Next step"
+        ],
+        "rows": [
+          [
+            "Boundary edge",
+            "Just one triangle meets the edge. A patch of the surface may be missing.",
+            "Follow the rim and check the design before filling it."
+          ],
+          [
+            "Edge shared by three or more faces",
+            "An extra face or an internal wall may meet the outside shell.",
+            "Inspect the faces on both sides before removing any of them."
+          ],
+          [
+            "Inconsistent face orientation",
+            "Two neighbours can share an edge but disagree about which way the surface faces.",
+            "Check the face directions separately, even if there are no open edges."
+          ]
+        ]
+      },
+      "note": "Two faces per edge is one check for a closed solid. A mesh can pass it and still have self-intersections.",
+      "sources": [
+        {
+          "title": "Blender selection by trait",
+          "href": "https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/all_by_trait.html"
+        }
       ]
     },
     {
-      "tool": "Windows 3D Builder (Built-in Windows)",
-      "badge": "Windows 10 / 11 Only",
-      "steps": [
-        "Right-click your STL file and select Open with > 3D Builder.",
-        "Insert the file. A red highlight outline will appear with a notification in the bottom right corner.",
-        "Click the pop-up notification: 'One or more objects are invalidly defined. Click here to repair.'",
-        "Wait 15–60 seconds for Windows Netfabb healing to finish, then go to Menu > Save As > STL."
+      "id": "preview",
+      "heading": "Will the warning affect my print?",
+      "text": [
+        "printingImpact"
+      ],
+      "sources": [
+        {
+          "title": "Prusa guidance on damaged models",
+          "href": "https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205"
+        }
       ]
-    }
-  ],
-  "limitsOfAutoRepair": "Automated mesh repair solves 95% of 3D printing failures, but algorithmic healing has fundamental geometric boundaries. Understanding when to use automated repair versus when to fix the underlying CAD model will save hours of wasted filament:",
-  "limitsKeyPoints": [
-    {
-      "label": "Zero-Thickness Surfaces (Sheets)",
-      "text": "3D slicers require volumetric geometry. If a 3D artist modeled a cape, car spoiler, or flower petal as a single 2D plane with zero thickness, auto-welding will collapse the surface into a single line. Add a Solidify Modifier in CAD with a minimum thickness of 0.8mm (2 nozzle perimeters)."
     },
     {
-      "label": "Intentional Resin Drainage Holes",
-      "text": "Hollow SLA/DLP resin models require holes to prevent vacuum suction cups. Automated boundary stitchers detect unclosed surface cuts as geometric defects and cap them shut. Model drain holes with internal connecting tubular walls rather than simple surface holes."
+      "id": "choose-a-method",
+      "heading": "Can I fix it in my slicer?",
+      "text": [
+        "freeAlternatives"
+      ],
+      "table": {
+        "columns": [
+          "Slicer",
+          "Repair option",
+          "What to check"
+        ],
+        "rows": [
+          [
+            "Bambu Studio",
+            "On Windows 10 or 11, right-click the object and choose Fix Model.",
+            "This command uses a Microsoft repair service. If it is missing, use a local mesh editor or the online checker."
+          ],
+          [
+            "OrcaSlicer",
+            "The 2.4.0 alpha release notes document CGAL repair on Linux and macOS.",
+            "Check your installed version if Fix Model is missing. Compare any cutouts after the fix."
+          ],
+          [
+            "PrusaSlicer",
+            "PrusaSlicer attempts some repairs automatically. Prusa also documents a Netfabb option on Windows 10.",
+            "Check the sliced outline even if the warning disappears."
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "title": "Bambu Lab Fix Model guide",
+          "href": "https://wiki.bambulab.com/en/software/bambu-studio/fix-model"
+        },
+        {
+          "title": "OrcaSlicer 2.4.0 release notes (alpha)",
+          "href": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.4.0-alpha"
+        },
+        {
+          "title": "PrusaSlicer repair guide",
+          "href": "https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205"
+        }
+      ]
     },
     {
-      "label": "Interpenetrating Multi-Part Assemblies",
-      "text": "When two separate interlocking parts intersect in 3D space, boolean union repair may fuse them into a single solid mass. Export interlocking components as individual manifold STLs or arrange them on separate slicer build plates."
-    }
-  ],
-  "limitsTable": [
-    {
-      "scenario": "Ultra-Thin Walls (<0.2mm)",
-      "whyFails": "Tolerance welding merges inner and outer surfaces into a single 0-thickness line",
-      "manualFix": "Apply a Solidify Modifier (minimum 0.8mm for standard 0.4mm nozzle)",
-      "tool": "Blender 4.x / CAD"
+      "id": "blender",
+      "heading": "How do I fix only the broken area in Blender?",
+      "paragraphs": [
+        "Import a copy and enter Edit Mode. Switch to vertex or edge selection, deselect everything and choose Select → Select All by Trait → Non-Manifold. Zoom in on the highlighted edges.",
+        "If a face is missing, select just that boundary and use Mesh → Clean Up → Fill Holes. Undo the change if it seals a slot or changes a detail you need. If an extra face is the problem, inspect the internal geometry before removing it.",
+        "Run the selection again, export a separate STL and reopen it in the slicer. Check the overall size, the hole diameter and the same layers you inspected earlier."
+      ],
+      "sources": [
+        {
+          "title": "Blender selection by trait",
+          "href": "https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/all_by_trait.html"
+        },
+        {
+          "title": "Blender mesh cleanup",
+          "href": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html"
+        }
+      ]
     },
     {
-      "scenario": "Resin Suction Drain Holes",
-      "whyFails": "Boundary healing treats holes as open leaks and triangulates them closed",
-      "manualFix": "Model drain holes as connecting hollow cylinders rather than surface cuts",
-      "tool": "Fusion 360 / Meshmixer"
+      "id": "repair-results",
+      "heading": "What changes after a TEELI repair?",
+      "text": [
+        "howTeeliFixes"
+      ],
+      "embed": "verificationTable"
     },
     {
-      "scenario": "Interpenetrating Multi-Body Solids",
-      "whyFails": "Boolean union fuses separate movable mechanical joints into one frozen solid",
-      "manualFix": "Split mesh into separate objects; export each body as a discrete manifold STL",
-      "tool": "Bambu Studio / CAD"
-    },
-    {
-      "scenario": "High-Density Embossed Micro-Text",
-      "whyFails": "Vertex decimation merges tiny topological features in curved letterforms",
-      "manualFix": "Weld with strict sub-micron tolerance (<0.001mm) or repair text in CAD",
-      "tool": "TEELI / MeshLab"
+      "id": "when-to-edit",
+      "heading": "When should I go back to the original model?",
+      "text": [
+        "limitsOfAutoRepair"
+      ],
+      "table": {
+        "columns": [
+          "Feature",
+          "How to check it"
+        ],
+        "rows": [
+          [
+            "Thin wall",
+            "Look for continuous extrusion lines at the intended wall thickness with your chosen nozzle and profile."
+          ],
+          [
+            "Drain hole",
+            "Trace the passage from the outside to the cavity. Check that both ends remain open."
+          ],
+          [
+            "Moving joint",
+            "Measure the gap and confirm in the preview that the parts are still separate."
+          ]
+        ]
+      }
     }
   ],
   "faq": [
     {
-      "question": "What is a non-manifold edge in an STL file?",
-      "answer": "A non-manifold edge is an edge on a 3D triangle mesh that does not connect exactly two faces. If it connects to only 1 face, it creates an open boundary hole. If it connects to 3 or more faces, it creates an internal partition wall (T-junction). Slicers require manifold geometry to determine solid volumes.",
-      "bulletPoints": [
-        "1 face per edge = Open boundary hole (leaking volume).",
-        "3+ faces per edge = Internal partition wall (T-junction).",
-        "Manifold condition = Exactly 2 faces per edge (solid watertight volume)."
-      ]
+      "question": "Is the STL check free?",
+      "answer": "Yes. The check and report are free without an account. Repair uses credits. You can stop after the report and edit the file yourself."
     },
     {
-      "question": "Why does Bambu Studio show 'The 3D model has non-manifold edges'?",
-      "answer": "Bambu Studio flags STLs that have unclosed boundary edges, self-intersecting faces, or flipped normals. While Bambu Studio has a built-in 'Fix model' button on Windows, it relies on a Windows-specific Netfabb DLL and does NOT work on macOS or Linux. TEELI checks and repairs the file on its servers; you use it from the browser, on any operating system.",
-      "bulletPoints": [
-        "Windows users: Built-in Netfabb DLL attempts automatic repair.",
-        "Mac & Linux users: Built-in repair is completely disabled.",
-        "Solution: Upload your STL to TEELI to check and repair boundary loops on TEELI servers, from your browser."
-      ]
+      "question": "Which files can I check and where do they go?",
+      "answer": "Upload an STL, GLB or zipped OBJ up to 200 MB. TEELI checks it on its servers. Guest files are deleted after 24 hours."
     },
     {
-      "question": "How do I fix non-manifold edges in OrcaSlicer?",
-      "answer": "OrcaSlicer inherits Bambu Studio's geometry checks. On Windows, you can right-click the model and select 'Fix model'. On macOS and Linux, the repair engine is unavailable. Uploading your STL to TEELI stitches the open edges before importing it into OrcaSlicer, ensuring smooth toolpath generation.",
-      "bulletPoints": [
-        "Right-click object > 'Fix model' (Windows only).",
-        "For macOS/Linux: Pre-repair with TEELI to prevent skipped perimeters.",
-        "Preserves your custom OrcaSlicer seam, infill, and plate configurations."
-      ]
+      "question": "Will repairing my STL change its dimensions?",
+      "answer": "It can. Compare the repaired file with the original, especially near fitted holes, threads and clips. Check the import units before comparing measurements."
     },
     {
-      "question": "Do non-manifold edges matter for 3D printing?",
-      "answer": "Yes, absolutely. Non-manifold edges cause severe printing defects because the slicing software cannot differentiate between solid material and empty space. Slicers may skip layers, extrude plastic into mid-air, generate infill in empty pockets, or crash during toolpath calculation.",
-      "bulletPoints": [
-        "Skipped layer toolpaths resulting in structural layer separation.",
-        "Plastic extrusion into empty air (mid-print spaghetti mess).",
-        "Erratic nozzle travel movements that can knock the print off the bed."
-      ]
+      "question": "Can I keep my painted 3MF project?",
+      "answer": "Keep the original project. TEELI does not accept 3MF projects. An STL export leaves out the slicer painting and settings. Recheck them when you bring the repaired geometry back."
     },
     {
-      "question": "How do I fix non-manifold edges in Blender?",
-      "answer": "To fix non-manifold edges in Blender 4.x: (1) Enable the 3D-Print Toolbox add-on in Preferences. (2) Select your object and press Tab to enter Edit Mode. (3) Press 3 for Face Select mode and press A to select all faces. (4) In the 3D-Print sidebar tab, click 'Make Manifold' under Clean Up.",
-      "bulletPoints": [
-        "Step 1: Enable '3D-Print Toolbox' in Edit > Preferences > Add-ons.",
-        "Step 2: Press Tab (Edit Mode) > Select All (A).",
-        "Step 3: Open 3D-Print tab (N sidebar) > Click 'Make Manifold'."
-      ]
-    },
-    {
-      "question": "What is a watertight STL file?",
-      "answer": "A watertight STL (also known as a 2-manifold solid) is a 3D mesh with zero open boundary holes, zero internal partition walls, and uniformly outward-oriented normals. If you were to fill the interior of a watertight model with water, not a single drop would leak out. Watertight geometry is mandatory for 3D printing.",
-      "bulletPoints": [
-        "Zero open boundary edges (sealed surface envelope).",
-        "Zero internal faces (no redundant interior walls).",
-        "All surface normals point outward (-Z vectors corrected)."
-      ]
-    },
-    {
-      "question": "Does repairing an STL alter its dimensional accuracy?",
-      "answer": "TEELI's repair engine is engineered for engineering precision. We use an epsilon welding tolerance of 10⁻⁵ mm, which eliminates micro-gaps caused by CAD export rounding without shifting vertex coordinates, altering hole diameters, or distorting snap-fit tolerances.",
-      "bulletPoints": [
-        "Welding tolerance: 10⁻⁵ mm (sub-micron precision).",
-        "Zero dimensional shrinkage or corner rounding.",
-        "Safe for functional mechanical parts, snap-fits, and bearing housings."
-      ]
-    },
-    {
-      "question": "Can TEELI repair multi-color painted STL files for Bambu AMS?",
-      "answer": "An STL file carries no colour or paint data, so a repaired STL loses nothing there: repair it, re-import it into Bambu Studio and re-apply the AMS painting. Painted 3MF projects are not accepted yet (3MF import is on the roadmap).",
-      "bulletPoints": [
-        "STL is geometry only — there is no paint to strip.",
-        "Painted 3MF projects: not accepted yet."
-      ]
-    },
-    {
-      "question": "Is TEELI's STL repair tool free to use?",
-      "answer": "Checking is free with no account: STL, GLB or zipped-OBJ files up to 200 MB, checked on our servers. Repairing uses credits. Guest files are deleted after 24 hours.",
-      "bulletPoints": [
-        "Free check and defect report.",
-        "No account or payment details needed to check."
-      ]
+      "question": "Why is there still a warning after repair?",
+      "answer": "Check which defect remains. A crossing between two surfaces needs a different edit from a missing face. If the report says a test was skipped, treat that result as unknown."
     }
   ],
   "relatedPages": [
@@ -424,7 +226,11 @@
     {
       "title": "Slicer Mesh Repair Guide",
       "href": "/blog/mesh-repair"
+    },
+    {
+      "title": "Bambu Studio warning guide",
+      "href": "/blog/bambu-studio-non-manifold-edges-troubleshooting-2026"
     }
   ],
-  "lastUpdated": "2026-12-19"
+  "lastUpdated": "2026-12-20"
 }
