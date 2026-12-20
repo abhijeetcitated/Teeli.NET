@@ -14,26 +14,20 @@
     "sizeCapMB": 200
   },
   "highlightIssue": "non-manifold",
-  "issueExplanation": "A screw hole can be perfectly watertight. Its inside wall joins the two sides of the part. A missing triangle beside that hole leaves a rim of exposed edges. Closing the wrong opening could ruin the fit.",
+  "issueExplanation": "A screw hole can pass through a watertight part. Rotate the model and trace the inside wall from one opening to the other. If that wall is continuous, leave the passage open. A missing triangle beside the hole leaves a separate rim of exposed edges to inspect.",
   "printingImpact": "Find the layer where the warning matters. In the slicer preview, move through the layers above and below a screw hole, a narrow slot or a thin wall. Look for missing outlines or material filling a gap that should stay open. Save a screenshot so you can compare the same layer after a repair.",
   "howTeeliFixes": "Check a copy first and keep the original file. If you choose repair, TEELI can close open boundaries, remove degenerate faces and correct face orientation. Read the remaining warnings, then compare the repaired copy with the original in the same slicer profile.",
   "freeAlternatives": "If the shape matters more than speed, edit just the damaged area in Blender. For a quick comparison, try the repair command available in your slicer on a copy. Keep the original project and any painting or supports.",
   "limitsOfAutoRepair": "A mesh check cannot tell which holes are intentional or how much clearance a joint needs. TEELI does not measure wall thickness or repair self-intersections. If a wall disappears or two moving parts fuse, return to the source model and edit those features.",
   "verificationTable": [
     {
-      "metric": "Sample file: holes.stl (engine test fixture, check run 27 Sep 2026)",
-      "before": "Health 75 · watertight FAIL (1 open hole) · normals all outward · no duplicate vertices · no degenerate triangles",
-      "after": "Health 100 · watertight PASS",
-      "impact": "The one open hole is closed; the repair was a production job on the same file"
-    },
-    {
-      "metric": "Sample file: pinched_boundary.glb (cut from a real customer asset)",
+      "metric": "Sample file: pinched_boundary.glb",
       "before": "44 boundary rings · 36 open holes",
       "after": "0 open holes · 0 non-manifold edges · watertight",
-      "impact": "A naive fill closes the holes but creates 52 non-manifold edges, so this file is now a permanent regression test in the engine"
+      "impact": "A simpler fill closed the holes but left 52 non-manifold edges."
     }
   ],
-  "verificationCaption": "TEELI engine results for these two sample files. Check your own report for remaining defects.",
+  "verificationCaption": "TEELI engine test on a GLB sample. Check the edge count as well as the hole count when you review your own STL.",
   "verificationColumns": [
     "Sample file",
     "Before",

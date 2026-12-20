@@ -40,6 +40,13 @@ export interface GlossaryTerm {
   author: GlossaryAuthor;
   shortDefinition: string;
   quickAnswers: QuickAnswer[];
+  diagram?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+  };
   content: string;
   faq: FAQItem[];
   relatedTerms: RelatedTerm[];

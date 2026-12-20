@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/FooterOptimized';
 import GlossaryMarkdown from '@/components/glossary/GlossaryMarkdown';
+import ResponsiveImage from '@/components/blog-ui/ResponsiveImage';
 import { APP_URL, primaryButton, secondaryButton, textLink } from '@/components/homepage/styles';
 import { getAllGlossaryTerms, getGlossaryTermBySlug } from '@/lib/glossary';
 
@@ -38,7 +39,7 @@ export async function generateMetadata({
       url,
       siteName: 'TEELI.NET',
       type: 'article',
-      publishedTime: data.updatedDate,
+      // Only the revision date is known for these terms.
       modifiedTime: data.updatedDate,
       authors: [data.author.name],
     },
@@ -86,7 +87,7 @@ export default async function GlossaryTermPage({
         mainEntityOfPage: pageUrl,
         headline: data.headline,
         description: data.metaDescription,
-        datePublished: data.updatedDate,
+        // The original publication date is unknown.
         dateModified: data.updatedDate,
         author: {
           '@type': 'Person',
@@ -101,6 +102,7 @@ export default async function GlossaryTermPage({
           logo: { '@type': 'ImageObject', url: 'https://teeli.net/favicon.ico' },
         },
         about: { '@id': `${pageUrl}#term` },
+        ...(data.diagram && { image: `https://teeli.net${data.diagram.src}` }),
       },
       {
         '@type': 'DefinedTerm',
@@ -180,6 +182,21 @@ export default async function GlossaryTermPage({
                 </dl>
               )}
             </section>
+
+            {data.diagram && (
+              <figure className="mt-6">
+                <ResponsiveImage
+                  src={data.diagram.src}
+                  width={data.diagram.width}
+                  height={data.diagram.height}
+                  alt={data.diagram.alt}
+                  priority
+                />
+                <figcaption className="mt-2 text-base leading-relaxed text-zinc-700">
+                  {data.diagram.caption}
+                </figcaption>
+              </figure>
+            )}
 
             <section aria-labelledby="check-title" className="mt-6 rounded-xl border border-zinc-200 bg-white p-6">
               <h2 id="check-title" className="text-lg font-bold text-zinc-900">

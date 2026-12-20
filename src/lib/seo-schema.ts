@@ -1,6 +1,7 @@
 import { BlogPost } from './blog';
 import { extractVideosFromContent, VideoInfo } from './extract-video';
 import { LINKEDIN_COMPANY_URL } from './social-links';
+import { isoDate } from '@/components/blog/dates';
 
 // Extract keywords from content headings
 export function extractKeywords(content: string): string[] {
@@ -46,6 +47,8 @@ function heroImageHeight(path: string): number {
 export function generateArticleSchema(post: BlogPost, canonicalUrl: string) {
   const keywords = extractKeywords(post.content || '');
   const wordCount = countWords(post.content || '');
+  const published = isoDate(post.date);
+  const teamByline = /^TEELI(?:\s+.*Team)?$/i.test(post.author);
   
   // Primary image (hero image for article)
   const primaryImage = post.image ? `https://teeli.net${post.image}` : undefined;
@@ -84,12 +87,12 @@ export function generateArticleSchema(post: BlogPost, canonicalUrl: string) {
     "alternativeHeadline": post.metaTitle || post.title,
     "description": post.excerpt || post.metaDescription,
     "image": images.length > 0 ? images : undefined,
-    "datePublished": post.date,
-    "dateModified": post.dateModified ?? post.date,
+    "datePublished": published,
+    "dateModified": post.dateModified ?? published,
     "author": {
-      "@type": "Person",
+      "@type": teamByline ? "Organization" : "Person",
       "name": post.author,
-      "jobTitle": post.authorRole || "Technical Writer",
+      ...(!teamByline && post.authorRole && { "jobTitle": post.authorRole }),
       "url": "https://teeli.net/company/about"
     },
     "publisher": {
