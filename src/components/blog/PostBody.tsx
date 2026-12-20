@@ -220,7 +220,11 @@ function renderNode(node: ContentNode, key: number, headings: { id: string; text
       if (!localFileExists(node.src)) return null;
       return (
         <figure key={key} className="my-8">
-          <ResponsiveImage src={node.src} alt={node.alt} />
+          <ResponsiveImage
+            src={node.src}
+            alt={node.alt}
+            height={node.src === '/blog/orvene/bottle-cutaway.webp' ? 967 : undefined}
+          />
         </figure>
       );
 

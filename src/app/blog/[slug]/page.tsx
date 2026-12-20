@@ -9,6 +9,7 @@ import PostFAQ from '@/components/blog/PostFAQ';
 import { isoDate } from '@/components/blog/dates';
 import ResponsiveImage from '@/components/blog-ui/ResponsiveImage';
 import CTASection from '@/components/blog-ui/CTASection';
+import { primaryButton, secondaryButton, textLink } from '@/components/homepage/styles';
 import RelatedPosts from './RelatedPosts';
 
 // Fully server-rendered post page. The blog layout provides the page's single <main>; this renders inside it.
@@ -92,6 +93,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   }
 
   const nodes = parseMarkdownToAST(post.content);
+  const project = post.projectFiles;
   const relatedPosts = getRelatedBlogPosts(slug, 3);
   const published = isoDate(post.date);
 
@@ -114,9 +116,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             By <span className="font-semibold text-zinc-700">{post.author}</span>
             {' · '}
             <time dateTime={published}>{post.date}</time>
+            {project && post.dateModified ? (
+              <> · Updated <time dateTime={post.dateModified}>{new Date(post.dateModified).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })}</time></>
+            ) : null}
             {post.readTime ? <> · {post.readTime}</> : null}
           </p>
         </header>
+
+        {project ? (
+          <section id="project-files" aria-labelledby="project-name" className="mt-6 scroll-mt-24 rounded-xl border border-orange-200 bg-orange-50 p-4 sm:p-5">
+            <p id="project-name" className="font-semibold text-zinc-900">{project.name}</p>
+            <p className="mt-1 text-sm leading-relaxed text-zinc-700">{project.description}</p>
+            <div className="mt-4 flex flex-col gap-3 text-center sm:flex-row">
+              {project.files.map((file, index) => (
+                <a key={file.href} href={file.href} download className={index === 0 ? primaryButton : secondaryButton}>
+                  {file.label}
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {post.image ? (
           <div className="mt-8">
@@ -134,7 +153,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <PostFAQ faq={post.faq} />
 
-        <CTASection />
+        {project ? (
+          <a href="#project-files" className={textLink}>Back to the project downloads ↑</a>
+        ) : (
+          <CTASection />
+        )}
       </article>
 
       <RelatedPosts posts={relatedPosts} />

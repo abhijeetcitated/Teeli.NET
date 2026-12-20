@@ -25,7 +25,11 @@ export default function BlogPage() {
       <h1 className="text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl">Blog</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-700">
         Guides to fixing 3D files that will not slice or load: non-manifold edges, open holes, flipped normals and slicer
-        errors, plus older articles on 3D rendering and visualisation.
+        errors. Explore 3D rendering with a{' '}
+        <Link href="/blog/3d-product-rendering-process-tools-visualization" className={textLink}>
+          Blender product lighting project
+        </Link>{' '}
+        you can download and edit.
       </p>
 
       <ul className="mt-10 grid gap-4 md:grid-cols-2">
