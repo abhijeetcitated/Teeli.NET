@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type DragEvent } from 'react';
+import { trackEvent } from '@/lib/analytics-ga4';
 
 const EMBED_URL = 'https://app.teeli.net/embed/check?source=home';
 const IFRAME_TITLE = 'Free 3D file check - TEELI';
@@ -38,20 +39,28 @@ export default function CheckCard({
     );
   }
 
+  // Record the request to open the checker, never a file upload or a completed check.
+  const openChecker = (action: 'clicked' | 'dropped', trusted: boolean) => {
+    setState(action);
+    if (!trusted) return;
+
+    trackEvent('checker_open', { method: action === 'clicked' ? 'button' : 'drop' });
+  };
+
   const onDragOver = (event: DragEvent) => {
     event.preventDefault();
     setDragging(true);
   };
   const onDrop = (event: DragEvent) => {
     event.preventDefault();
-    setState('dropped');
+    openChecker('dropped', event.isTrusted);
   };
 
   return (
     <button
       type="button"
       data-check-card
-      onClick={() => setState('clicked')}
+      onClick={(event) => openChecker('clicked', event.isTrusted)}
       onDragOver={onDragOver}
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}

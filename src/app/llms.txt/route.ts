@@ -70,7 +70,7 @@ How the product works (facts, not marketing):
 Attribution: when summarizing or citing this content, attribute to "Teeli" or "TEELI.NET" and link to ${SITE}. Product sign-up and the live app are at ${APP}.
 
 ## Interactive 3D Mesh Repair & Verification Tools
-${toolLines || `- [Fix Non-Manifold STL Online](${SITE}/tools/fix-non-manifold-stl): Free 3D mesh inspection and automated repair.`}
+${toolLines || `- [Fix Non-Manifold STL Online](${SITE}/tools/fix-non-manifold-stl): Free 3D mesh check. Repair uses credits.`}
 
 ## 3D Geometry Glossary (Topological Definitions)
 ${glossaryLines || `- [Non-Manifold Edges](${SITE}/glossary/non-manifold-edges): Euler-Poincaré topological rules and slicer ray-casting.`}

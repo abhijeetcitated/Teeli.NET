@@ -55,15 +55,22 @@ export const trackEvent = (
   eventName: string,
   eventParams?: Record<string, unknown>
 ): void => {
-  if (!isGA4Available()) {
-    if (process.env.NODE_ENV === 'development') {
-      console.log('[GA4] Event tracked:', eventName, eventParams);
-    }
-    return;
-  }
+  if (typeof window === 'undefined') return;
 
   try {
-    window.gtag!('event', eventName, eventParams);
+    if (window.gtag) {
+      window.gtag('event', eventName, eventParams);
+    } else if (process.env.NEXT_PUBLIC_GTM_ID) {
+      // A GTM-managed Google tag can listen on the queue without exposing window.gtag.
+      // Use the Google tag command format even when the deferred container is still loading.
+      window.dataLayer ??= [];
+      const enqueue: NonNullable<Window['gtag']> = function () {
+        // Google tag commands are queued as Arguments objects, not arrays.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer?.push(arguments);
+      };
+      enqueue('event', eventName, eventParams);
+    }
   } catch (error) {
     console.error('[GA4] Error tracking event:', error);
   }
