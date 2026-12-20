@@ -23,8 +23,9 @@ export default function ResponsiveImage({
   className = 'h-auto w-full rounded-xl border border-zinc-200 bg-zinc-50',
 }: ResponsiveImageProps) {
   const path = src.split(/[?#]/)[0];
-  // Serve the prepared 1200 px lab captures directly to preserve thin mesh edges and small labels.
-  const optimisable = src.startsWith('/') && RASTER.test(path) && !path.startsWith('/blog/repair-lab/');
+  // Keep the prepared lab captures and product lettering sharp through a single compression pass.
+  const prepared = path.startsWith('/blog/repair-lab/') || path.startsWith('/blog/orvene/');
+  const optimisable = src.startsWith('/') && RASTER.test(path) && !prepared;
 
   if (!optimisable) {
     return (

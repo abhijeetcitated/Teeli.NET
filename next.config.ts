@@ -106,6 +106,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: '/downloads/orvene/Orvene-v01.blend',
+        headers: [
+          { key: 'Content-Type', value: 'application/octet-stream' },
+          { key: 'Content-Disposition', value: 'attachment; filename="Orvene-v01.blend"' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+        ],
+      },
+      {
         source: '/blog/:file*.(webp|avif|jpg|jpeg|png|svg|gif)',
         headers: [
           {
