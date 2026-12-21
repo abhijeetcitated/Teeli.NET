@@ -12,14 +12,14 @@ const empty: Fields = {
 }
 
 const wheel: Fields = {
-  ...empty, grams: '28.75', kgPrice: '1000', hours: '1', minutes: '9', seconds: '42',
-  watts: '100', kwhPrice: '10', machineRate: '19', laborMinutes: '15', laborRate: '200', marginPct: '25',
+  ...empty, grams: '28.75', kgPrice: '20', hours: '1', minutes: '9', seconds: '42',
+  watts: '100', kwhPrice: '0.20', machineRate: '0.98', laborMinutes: '15', laborRate: '20', marginPct: '25',
 }
 
 const batch: Fields = {
   ...wheel, grams: '200', hours: '5', minutes: '0', seconds: '0', pieces: '4', plates: '2',
-  failurePct: '20', failureLoss: '200', ai: '90', repair: '100', finishing: '20',
-  packaging: '50', fixedFee: '10', feePct: '5',
+  failurePct: '20', failureLoss: '8', ai: '4.50', repair: '5', finishing: '1',
+  packaging: '3', fixedFee: '0.30', feePct: '5',
 }
 
 // A currency change can carry the physical job over, never the money.

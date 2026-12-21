@@ -71,11 +71,11 @@ function validDigits(digits: number) {
   return Number.isInteger(digits) && digits >= 0 && digits <= 4
 }
 
-/** Rate is units of the target currency per unit of the source currency. */
-export function convertQuote(quote: number, rate: number, digits: number): number | null {
+/** Use the exact target / source ratio, avoiding rounding an inverse rate before pricing. */
+export function convertQuote(quote: number, rate: number, digits: number, sourceUnits = 1): number | null {
   if (!validDigits(digits) || !Number.isFinite(quote) || quote <= 0 ||
-      !Number.isFinite(rate) || rate <= 0) return null
-  const converted = roundUp(product(quote, rate), BigInt(10 ** digits))
+      !Number.isFinite(rate) || rate <= 0 || !Number.isFinite(sourceUnits) || sourceUnits <= 0) return null
+  const converted = roundUp(divide(product(quote, rate), sourceUnits), BigInt(10 ** digits))
   return converted[0] > maxMinorUnits ? null : amount(converted)
 }
 

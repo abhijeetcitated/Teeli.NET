@@ -10,7 +10,7 @@ import Quote from './Quote'
 import s from './calculator.module.css'
 
 type Book = { code: string, drafts: Record<string, Draft> }
-const initial: Book = { code: 'INR', drafts: { INR: newDraft('wheel') } }
+const initial: Book = { code: 'USD', drafts: { USD: newDraft('wheel') } }
 const wholeNumberFields = ['hours', 'minutes', 'seconds', 'plates', 'pieces']
 
 function focusField(key: string) {
@@ -67,7 +67,7 @@ export default function Calculator() {
   }
 
   function load(preset: Example) {
-    const next = preset === 'empty' ? code : 'INR'
+    const next = preset === 'empty' ? code : 'USD'
     resetQuote()
     setUndo(book)
     setBook({ code: next, drafts: { ...drafts, [next]: newDraft(preset) } })
@@ -112,8 +112,8 @@ export default function Calculator() {
         <div className={s.examples}>
           <select aria-label="Load example" value="" onChange={e => load(e.target.value as Example)}>
             <option disabled value="">Load example</option>
-            <option value="wheel">Vortex wheel · INR</option>
-            <option value="batch">8-piece order · INR</option>
+            <option value="wheel">Vortex wheel · USD</option>
+            <option value="batch">8-piece order · USD</option>
           </select>
           <button type="button" onClick={() => load('empty')}>Clear inputs</button>
           {undo && <button type="button" onClick={() => { resetQuote(); setBook(undo); setUndo(undefined) }}>Undo</button>}
@@ -137,7 +137,7 @@ export default function Calculator() {
               <p className={s.notice} role="status">
                 {sample ? <><b>{edited ? 'Edited sample' : example === 'wheel' ? 'Vortex wheel example' : '8-piece example'}</b>
                   {' '}· Replace sample prices with your own.</>
-                  : <>Each currency has a separate draft for this page visit. Enter prices in {code}.</>}
+                  : <>Enter prices in {code}. Each cost currency has a separate draft. To convert a total, use Prepare customer quote in your original draft.</>}
               </p>
               <div className={s.thirds}>
                 {field('grams', 'Filament per plate', 'g')}

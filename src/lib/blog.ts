@@ -36,6 +36,7 @@ export interface BlogPost {
   thumbnail?: string; // Social share image (1200×630, 1.91:1 ratio for OpenGraph/Twitter)
   thumbnailAlt?: string; // SEO alt text for social thumbnail (Facebook, LinkedIn, Twitter)
   heroVideo?: string;
+  printExample?: 'batch' | 'wheel';
   projectFiles?: {
     name: string;
     description: string;

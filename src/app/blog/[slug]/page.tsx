@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getBlogPostBySlug, getAllBlogPosts, getRelatedBlogPosts } from '@/lib/blog';
 import { parseMarkdownToAST } from '@/lib/markdown-parser';
@@ -143,6 +144,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </p>
         </header>
 
+        {post.printExample && (
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-orange-200 bg-orange-50 px-4 py-4">
+            <Link href="/tools/3d-printing-cost-calculator" className={primaryButton}>
+              Open the cost calculator
+            </Link>
+            <p className="text-sm text-zinc-800">
+              Choose <strong>Load example</strong> → {post.printExample === 'batch' ? '8-piece order' : 'Vortex wheel'}.
+            </p>
+          </div>
+        )}
         {project && film ? (
           <section id="project-files" aria-labelledby="project-name" className="mt-6 grid scroll-mt-24 grid-cols-[1fr_38%] items-center gap-4 rounded-2xl bg-orange-50 p-4 sm:grid-cols-[1fr_214px] sm:gap-x-7 sm:p-6">
             <div>
