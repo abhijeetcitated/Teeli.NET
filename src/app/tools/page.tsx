@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/FooterOptimized';
 import { textLink } from '@/components/homepage/styles';
-import { getAllTools } from '@/lib/tools';
+import { getToolListings } from '@/lib/tools';
 
-const TITLE = 'STL, GLB and OBJ Check and Repair Tools';
+const TITLE = '3D Printing Tools for STL Repair and Cost Estimates';
 const DESCRIPTION =
-  'Check STL, GLB and zipped OBJ files free with no account, then repair a copy with credits: non-manifold edges, open holes and flipped normals.';
+  'Estimate 3D printing costs and quote repeat orders. Check STL, GLB or zipped OBJ files for free without an account. Repair uses credits.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function ToolsIndexPage() {
-  const tools = getAllTools();
+  const tools = getToolListings();
 
   return (
     <>
@@ -38,14 +38,14 @@ export default function ToolsIndexPage() {
           </nav>
 
           <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-5xl">
-            3D file check and repair tools
+            3D printing and file repair tools
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-700">
-            Check an STL, GLB or zipped OBJ file up to 200 MB for free with no account; it is checked on TEELI
-            servers. Repairing a file uses credits.
+            Price an FDM print using your slicer estimates, with no upload. To check a file, send an STL,
+            GLB or zipped OBJ up to 200 MB to TEELI servers. Checks are free without an account. Repair uses credits.
           </p>
 
-          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {tools.map((tool) => (
               <li key={tool.slug} className="rounded-xl border border-zinc-200 bg-zinc-50 p-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-zinc-600">{tool.format.toUpperCase()}</p>

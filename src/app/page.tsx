@@ -79,6 +79,7 @@ const FAQ = [
 const LINKS = [
   { href: '/tools/fix-non-manifold-stl', label: 'Fix non-manifold STL' },
   { href: '/tools/repair-stl-online', label: 'Repair STL online' },
+  { href: '/tools/3d-printing-cost-calculator', label: '3D printing cost calculator' },
   { href: '/glossary/non-manifold-edges', label: 'Non-manifold edges' },
   { href: '/glossary/watertight-mesh', label: 'Watertight mesh' },
   { href: '/blog/bambu-studio-non-manifold-edges-troubleshooting-2026', label: 'Bambu Studio non-manifold edges' },

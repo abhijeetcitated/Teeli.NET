@@ -1,5 +1,5 @@
 import { getAllBlogPosts, getBlogPostBySlug } from '@/lib/blog';
-import { getAllTools } from '@/lib/tools';
+import { getToolListings } from '@/lib/tools';
 import { getAllGlossaryTerms } from '@/lib/glossary';
 import { getAllComparisons } from '@/lib/compare';
 
@@ -30,7 +30,7 @@ function absolutizeLinks(markdown: string): string {
 
 export async function GET() {
   const posts = getAllBlogPosts();
-  const tools = getAllTools();
+  const tools = getToolListings();
   const terms = getAllGlossaryTerms();
   const comparisons = getAllComparisons();
   const generated = new Date().toISOString().slice(0, 10);
@@ -48,6 +48,15 @@ Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + term
   const toolsContent = tools
     .map((t) => {
       const url = `${SITE}/tools/${t.slug}`;
+      if ('guide' in t) {
+        return [
+          `## Tool: ${t.name}`,
+          `- URL: ${url}\n- Category: 3D Printing Costs\n- Last Modified: ${t.lastUpdated}`,
+          t.metaDescription,
+          ...t.guide,
+          '---',
+        ].join('\n\n');
+      }
       const faqText = t.faq.map((f) => `**Q: ${f.question}**\n\n${f.answer}`).join('\n\n');
       return [
         `## Tool: ${t.name}`,

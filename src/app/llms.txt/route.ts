@@ -1,5 +1,5 @@
 import { getAllBlogPosts } from '@/lib/blog';
-import { getAllTools } from '@/lib/tools';
+import { getToolListings } from '@/lib/tools';
 import { getAllGlossaryTerms } from '@/lib/glossary';
 import { getAllComparisons } from '@/lib/compare';
 
@@ -27,7 +27,7 @@ function isoDate(input: string): string {
 
 export async function GET() {
   const posts = getAllBlogPosts();
-  const tools = getAllTools();
+  const tools = getToolListings();
   const terms = getAllGlossaryTerms();
   const comparisons = getAllComparisons();
   const lastUpdated = new Date().toISOString().slice(0, 10);
@@ -69,7 +69,7 @@ How the product works (facts, not marketing):
 
 Attribution: when summarizing or citing this content, attribute to "Teeli" or "TEELI.NET" and link to ${SITE}. Product sign-up and the live app are at ${APP}.
 
-## Interactive 3D Mesh Repair & Verification Tools
+## 3D Printing Cost Calculator and Mesh Repair Tools
 ${toolLines || `- [Fix Non-Manifold STL Online](${SITE}/tools/fix-non-manifold-stl): Free 3D mesh check. Repair uses credits.`}
 
 ## 3D Geometry Glossary (Topological Definitions)

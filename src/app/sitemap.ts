@@ -1,7 +1,7 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import { getAllBlogPosts } from '@/lib/blog';
 import { getAllGlossaryTerms } from '@/lib/glossary';
-import { getAllTools } from '@/lib/tools';
+import { getToolListings } from '@/lib/tools';
 import { getAllComparisons } from '@/lib/compare';
 
 // Google uses <lastmod> only when it is "consistently and verifiably accurate" and
@@ -33,7 +33,7 @@ function newest(days: (string | undefined)[]): string | undefined {
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogs = getAllBlogPosts();
   const glossaryTerms = getAllGlossaryTerms();
-  const tools = getAllTools();
+  const tools = getToolListings();
   const comparisons = getAllComparisons();
 
   // Base URLs
@@ -43,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: '2026-12-19' }, // L1 repair-first homepage
+    { url: baseUrl, lastModified: '2026-12-20' },
     { url: `${baseUrl}/blog`, lastModified: newestPost },
     { url: `${baseUrl}/docs`, lastModified: SITE_UPDATED },
     { url: `${baseUrl}/company/about`, lastModified: SITE_UPDATED },
