@@ -7,7 +7,7 @@ interface BreadcrumbItem {
 
 // Visible breadcrumb (server component). The BreadcrumbList structured data is emitted once as JSON-LD by the
 // post page, so this carries no microdata.
-export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+export default function Breadcrumb({ items, prefetch }: { items: BreadcrumbItem[]; prefetch?: boolean }) {
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-600">
@@ -17,6 +17,7 @@ export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
             <li key={i} className="flex min-w-0 items-center gap-x-2">
               {!last && item.href ? (
                 <Link
+                  prefetch={prefetch}
                   href={item.href}
                   className="underline-offset-4 transition-colors duration-150 hover:text-zinc-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
                 >

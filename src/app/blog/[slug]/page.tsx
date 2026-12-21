@@ -5,6 +5,7 @@ import { parseMarkdownToAST } from '@/lib/markdown-parser';
 import { generateArticleSchema, generateBreadcrumbSchema, imageMimeType } from '@/lib/seo-schema';
 import Breadcrumb from '@/components/blog/Breadcrumb';
 import PostBody from '@/components/blog/PostBody';
+import PortraitFilm from '@/components/blog/PortraitFilm';
 import PostFAQ from '@/components/blog/PostFAQ';
 import { isoDate } from '@/components/blog/dates';
 import ResponsiveImage from '@/components/blog-ui/ResponsiveImage';
@@ -74,13 +75,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-// JSON-LD: Article + BreadcrumbList only (generateAllSchemas() also adds image/video objects and is not used).
+// Only describe a video if the project actually includes a player on this page.
 // Any speakable / backstory property on the Article is dropped.
 function postSchemas(post: NonNullable<ReturnType<typeof getBlogPostBySlug>>) {
   const canonicalUrl = `https://teeli.net/blog/${post.slug}`;
   const article: Record<string, unknown> = { ...generateArticleSchema(post, canonicalUrl) };
   delete article.speakable;
   delete article.backstory;
+  const film = post.projectFiles?.portraitFilm;
+  if (film) {
+    article.video = {
+      '@type': 'VideoObject',
+      '@id': canonicalUrl + '#product-film',
+      name: film.title,
+      description: film.description,
+      contentUrl: new URL(film.src, canonicalUrl).href,
+      encodingFormat: 'video/mp4',
+      width: 720,
+      height: 1280,
+      thumbnailUrl: new URL(film.poster, canonicalUrl).href,
+      uploadDate: film.uploadDate,
+      duration: film.duration,
+    };
+  }
   return [article, generateBreadcrumbSchema(post)];
 }
 
@@ -94,13 +111,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const nodes = parseMarkdownToAST(post.content);
   const project = post.projectFiles;
+  const film = project?.portraitFilm;
   const relatedPosts = getRelatedBlogPosts(slug, 3);
   const published = isoDate(post.date);
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
       <article className="max-w-3xl">
+        {film ? <link rel="preload" as="image" href={film.poster} fetchPriority="high" /> : null}
         <Breadcrumb
+          prefetch={film ? false : undefined}
           items={[
             { label: 'Home', href: '/' },
             { label: 'Blog', href: '/blog' },
@@ -123,7 +143,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </p>
         </header>
 
-        {project ? (
+        {project && film ? (
+          <section id="project-files" aria-labelledby="project-name" className="mt-6 grid scroll-mt-24 grid-cols-[1fr_38%] items-center gap-4 rounded-2xl bg-orange-50 p-4 sm:grid-cols-[1fr_214px] sm:gap-x-7 sm:p-6">
+            <div>
+              <p id="project-name" className="text-lg font-bold leading-tight tracking-tight text-zinc-900 sm:text-xl">{project.name}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-zinc-800 sm:text-base">{project.description}</p>
+            </div>
+            <PortraitFilm film={film} />
+            <div className="col-span-2 sm:col-span-1">
+              <div className="flex flex-wrap gap-3 text-center">
+                {project.files.map((file) => (
+                  <a key={file.href} href={file.href} download className={primaryButton}>{file.label}</a>
+                ))}
+              </div>
+              {project.practiceNote && <p className="mt-4 text-sm leading-relaxed text-zinc-700">{project.practiceNote}</p>}
+            </div>
+          </section>
+        ) : project ? (
           <section id="project-files" aria-labelledby="project-name" className="mt-6 scroll-mt-24 rounded-xl border border-orange-200 bg-orange-50 p-4 sm:p-5">
             <p id="project-name" className="font-semibold text-zinc-900">{project.name}</p>
             <p className="mt-1 text-sm leading-relaxed text-zinc-700">{project.description}</p>
@@ -144,12 +180,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               alt={post.imageAlt || post.title}
               width={1200}
               height={heroHeight(post.image)}
-              priority
+              priority={!film}
             />
           </div>
         ) : null}
 
-        <PostBody nodes={nodes} />
+        <PostBody nodes={nodes} deferSections={!!film} />
 
         <PostFAQ faq={post.faq} />
 

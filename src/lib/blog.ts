@@ -22,6 +22,7 @@ export interface BlogPost {
   title: string;
   metaTitle?: string;
   metaDescription?: string;
+  topics?: string[];
   category: string;
   date: string;
   dateModified?: string; // YYYY-MM-DD, set only when the body text changed after `date`
@@ -38,6 +39,16 @@ export interface BlogPost {
   projectFiles?: {
     name: string;
     description: string;
+    practiceNote?: string;
+    portraitFilm?: {
+      src: `/blog/${string}.mp4`;
+      poster: `/blog/${string}`;
+      captions: `/blog/${string}.vtt`;
+      title: string;
+      description: string;
+      duration: string;
+      uploadDate: string;
+    };
     files: { href: `/downloads/${string}`; label: string }[];
   };
   videoMetadata?: VideoMetadata;

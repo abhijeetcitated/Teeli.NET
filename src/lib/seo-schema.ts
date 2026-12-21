@@ -45,7 +45,7 @@ function heroImageHeight(path: string): number {
 
 // Generate Article schema
 export function generateArticleSchema(post: BlogPost, canonicalUrl: string) {
-  const keywords = extractKeywords(post.content || '');
+  const keywords = post.topics?.length ? post.topics : extractKeywords(post.content || '');
   const wordCount = countWords(post.content || '');
   const published = isoDate(post.date);
   const teamByline = /^TEELI(?:\s+.*Team)?$/i.test(post.author);

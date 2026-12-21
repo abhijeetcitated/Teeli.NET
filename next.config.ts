@@ -105,14 +105,14 @@ const nextConfig: NextConfig = {
   // Aggressive caching headers for static assets
   async headers() {
     return [
-      {
-        source: '/downloads/orvene/Orvene-v01.blend',
+      ...['Orvene-v01.blend', 'ORVENE-Label-Check.blend'].map((file) => ({
+        source: `/downloads/orvene/${file}`,
         headers: [
           { key: 'Content-Type', value: 'application/octet-stream' },
-          { key: 'Content-Disposition', value: 'attachment; filename="Orvene-v01.blend"' },
+          { key: 'Content-Disposition', value: `attachment; filename="${file}"` },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
         ],
-      },
+      })),
       {
         source: '/blog/:file*.(webp|avif|jpg|jpeg|png|svg|gif)',
         headers: [

@@ -22,10 +22,12 @@ function isoDate(input: string): string {
   return isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
 }
 
-// Promote root-relative links (/blog/...) to absolute so the text stays
-// useful when copied out of the file and away from teeli.net.
-function absolutizeLinks(markdown: string): string {
-  return markdown.replace(/\]\((\/[^)]+)\)/g, `](${SITE}$1)`);
+// Resolve images and section links against their own article, not the combined export.
+function absolutizeLinks(markdown: string, articleUrl: string): string {
+  return markdown.replace(/\]\(([^\s)]+)\)/g, (original, href: string) => {
+    if (/^[a-z][\w+.-]*:/i.test(href)) return original;
+    return `](${new URL(href, articleUrl).href})`;
+  });
 }
 
 export async function GET() {
@@ -156,6 +158,8 @@ Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + term
       if (!full?.content) return '';
 
       const url = `${SITE}/blog/${meta.slug}`;
+      const project = full.projectFiles;
+      const film = project?.portraitFilm;
       const published = isoDate(meta.date);
       const faqBlock =
         full.faq && full.faq.length > 0
@@ -172,8 +176,11 @@ Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + term
         published ? `- Published: ${published}` : '',
         meta.author ? `- Author: ${meta.author}` : '',
         ``,
-        absolutizeLinks(full.content.trim()),
-        absolutizeLinks(faqBlock),
+        ...(project?.files.map((file) => `- [${file.label}](${SITE}${file.href})`) ?? []),
+        project?.practiceNote ?? '',
+        film ? `- [${film.title}](${SITE}${film.src}) — ${film.description} [Captions](${SITE}${film.captions})` : '',
+        absolutizeLinks(full.content.trim(), url),
+        absolutizeLinks(faqBlock, url),
         ``,
         `---`,
       ]
