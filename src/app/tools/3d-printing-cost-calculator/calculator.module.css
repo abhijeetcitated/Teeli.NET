@@ -103,6 +103,10 @@
 .dialogBody .close { border: 1px solid var(--border); line-height: 1; font-size: 22px; font-weight: 400 }
 .dialogBody input { border-radius: 9px; font-size: 16px }
 .dialogBody > label { margin-top: 14px }
+.fx { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px }
+.fx button { padding: 6px 9px; font-size: 13px; color: var(--accent); border: 1px solid var(--border) }
+.fx button:disabled { opacity: .55 }
+.dialog .paper { overflow-wrap: anywhere }
 .dialog .pair { grid-template-columns: 1.7fr 1fr }
 .dialog select { width: 100%; font-size: 14px; padding-inline: 6px }
 .paper { white-space: pre-line; font-size: 14px; padding: 16px; border-radius: 12px; background: #f4f6f4; line-height: 1.7; margin-block: 18px; user-select: text }

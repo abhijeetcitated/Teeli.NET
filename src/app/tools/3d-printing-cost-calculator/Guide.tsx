@@ -49,7 +49,7 @@ export default function Guide() {
               time alone.
             </p>
             <p>
-              At a sample rate of ₹1,000/kg, the plastic costs <strong>₹28.75</strong>.
+              At a sample rate of $20/kg, the plastic costs <strong>$0.575</strong> ($0.58 rounded).
               Hardware and printer time cost extra.
             </p>
             <p className={styles.source}>
@@ -64,8 +64,12 @@ export default function Guide() {
         <div>
           <h2>From print cost to customer price</h2>
           <p>
-            These examples use Indian rupees. The same formulas work in your chosen currency.
-            Use a single currency for every amount in a quote.
+            These examples use US dollars. Enter all your costs in one currency.
+            You can quote the total in a different currency.
+          </p>
+          <p>
+            Follow the <Link href="/blog/how-much-does-it-cost-to-3d-print-something">cost of one printed wheel</Link>
+            {' '}or see <Link href="/blog/how-to-price-3d-prints">how to price eight parts and a repeat order</Link>.
           </p>
         </div>
         <div>
@@ -83,7 +87,7 @@ export default function Guide() {
             <p>
               If each attempt independently fails with probability <em>p</em> and you retry until
               success, budget <strong>p ÷ (1 − p) × average loss per failure</strong> for every
-              good plate. A 20% failure rate and ₹200 lost per failed plate add ₹50 per good plate.
+              good plate. A 20% failure rate and $8 lost per failed plate add $2 per good plate.
             </p>
             <p>
               Include wasted plastic, power, machine time and cleanup in the loss. Use this model
@@ -94,14 +98,14 @@ export default function Guide() {
           <details>
             <summary>Why does a 25% margin need more than a 25% markup?</summary>
             <p>
-              Markup uses cost as its base. Margin uses the selling price. With ₹1,200 in costs
-              and no selling fees, a 25% markup gives ₹1,500. To keep 25% of the sale, charge
-              ₹1,600 before tax.
+              Markup uses cost as its base. Margin uses the selling price. With $52.50 in costs
+              and no selling fees, a 25% markup gives $65.625 before rounding. To keep 25% of the sale, charge
+              $70 before tax.
             </p>
             <p>
               For a fixed order fee and a percentage of the pre-tax price, use <strong>(cost +
-              fixed fee) ÷ (1 − fee rate − margin)</strong>. With a ₹10 fee, 5% commission and
-              25% margin, round ₹1,210 ÷ 0.70 up to ₹1,728.58.
+              fixed fee) ÷ (1 − fee rate − margin)</strong>. With a $0.30 fee, 5% commission and
+              25% margin, round $52.80 ÷ 0.70 up to $75.43.
             </p>
           </details>
           <details>
@@ -109,8 +113,24 @@ export default function Guide() {
             <p>
               Charge the first order its share of billed AI attempts and mesh repair, including
               billed drafts you discarded. If the same file can be reused and you already recovered
-              ₹90 for design and ₹100 for repair, the next batch costs ₹190 less to make. Include
+              $4.50 for design and $5 for repair, the next batch costs $9.50 less to make. Include
               any new edits. Count manual repair time in just one place.
+            </p>
+          </details>
+          <details>
+            <summary>What happens when the dollar exchange rate changes?</summary>
+            <p>
+              Changing <strong>Cost currency</strong> opens a separate draft for your local costs.
+              To convert a finished estimate, choose <strong>Prepare customer quote</strong> and
+              change <strong>Quote currency</strong>. The calculator applies the dated Frankfurter
+              reference rate to the pre-tax total and rounds up in the selected currency.
+            </p>
+            <p>
+              Reference rates can lag the market over weekends and holidays. Refresh before sending.
+              If rates are unavailable, more than four days old or dated differently for the two
+              currencies, enter your payment provider’s rate. Exchange fees are excluded. A copied estimate or
+              PDF keeps the rate shown when you made it. If a supplier changes the price of a spool,
+              update that price in your cost currency.
             </p>
           </details>
         </div>

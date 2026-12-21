@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { referenceRate, type Reference } from '@/lib/print-fx'
 import { trackEvent } from '@/lib/analytics-ga4'
 import { calculateCost, convertQuote, type CostInputs } from '@/lib/print-cost'
 import CurrencySelect from './CurrencySelect'
@@ -15,6 +16,11 @@ type Props = {
 export default function Quote({ result, input, code, sample, useRepeat, setRepeat }: Props) {
   const [target, setTarget] = useState(code)
   const [rate, setRate] = useState('')
+  const [manual, setManual] = useState(false)
+  const [fx, setFx] = useState<Reference | null>(null)
+  const [loading, setLoading] = useState(false)
+  const request = useRef<AbortController | null>(null)
+  useEffect(() => () => request.current?.abort(), [])
   const [date, setDate] = useState('')
   const [validity, setValidity] = useState('7')
   const [scope, setScope] = useState('')
@@ -41,7 +47,15 @@ export default function Quote({ result, input, code, sample, useRepeat, setRepea
     (input.laborMinutes > 0) !== (input.laborRate > 0) && 'Enter both time and hourly rate to include labor.',
   ].filter(Boolean)
   const rateNumber = decimal(rate)
-  const converted = target === code ? q.quote : convertQuote(q.quote, rateNumber, currencies[target][1])
+  const converted = target === code ? q.quote
+    : manual ? convertQuote(q.quote, rateNumber, currencies[target][1])
+    : fx ? convertQuote(q.quote, fx.to, currencies[target][1], fx.from) : null
+  const rateLine = manual ? 'Manual rate · 1 ' + code + ' = ' + rateNumber + ' ' + target
+    : fx && 'Frankfurter · ' + fx.date + ' · ' + fx.from + ' ' + code + ' = ' + fx.to + ' ' + target
+  const message = loading ? 'Checking the reference rate…'
+    : manual ? 'Enter a valid positive exchange rate to prepare the estimate.'
+    : fx ? 'This total is too large to convert. Check your inputs.'
+    : 'No recent rate available for this pair. Refresh or enter your own rate.'
   const isValid = converted !== null
   const selling = isValid ? moneyFormat(target)(converted) : ''
   const text = [
@@ -50,13 +64,47 @@ export default function Quote({ result, input, code, sample, useRepeat, setRepea
     scope.trim() || 'Single-material FDM printing',
     (useRepeat ? 'Repeat order' : 'Print order') + ' · ' + parts,
     'Total before tax · ' + selling + ' ' + target,
-    target !== code && 'Rate used · 1 ' + code + ' = ' + rateNumber + ' ' + target,
+    target !== code && rateLine,
     'Includes printing' + (q.design ? ', design or repair' : '') + (q.finishing ? ', finishing' : '') +
       (q.packaging ? ', packaging' : '') + (q.delivery ? ' and delivery.' : '. Delivery excluded.'),
     'Tax and any changes to the agreed design are excluded.',
   ].filter(Boolean).join('\n')
 
+  function cancelRequest() {
+    request.current?.abort()
+    request.current = null
+  }
+
+  async function changeRate(next: string, useManual = false) {
+    cancelRequest()
+    setCopyStatus('')
+    setTarget(next)
+    setRate('')
+    setFx(null)
+    setManual(useManual)
+    setLoading(false)
+    if (next === code || useManual) return
+    const controller = new AbortController()
+    request.current = controller
+    setLoading(true)
+    const timer = setTimeout(() => controller.abort(), 7000)
+    try {
+      const response = await fetch('/api/print-rates', { signal: controller.signal, cache: 'no-store' })
+      const data = response.ok ? await response.json() : null
+      if (request.current === controller && !controller.signal.aborted) setFx(referenceRate(data, code, next))
+    } catch {
+      // The manual rate option is always available, including while offline.
+    } finally {
+      clearTimeout(timer)
+      if (request.current === controller) {
+        request.current = null
+        setLoading(false)
+      }
+    }
+  }
+
   function showQuote() {
+    if (!manual && target !== code) void changeRate(target)
     setDate(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))
     setCopyStatus('')
     dialog.current?.showModal()
@@ -120,16 +168,16 @@ export default function Quote({ result, input, code, sample, useRepeat, setRepea
         </div>
       </div>
 
-      <dialog ref={dialog} className={s.dialog} aria-labelledby="customer-title" data-sentry-block="">
+      <dialog ref={dialog} className={s.dialog} aria-labelledby="customer-title" data-sentry-block="" onClose={cancelRequest}>
         {date && <div className={s.dialogBody}>
           <div className={s.row}>
             <h2 id="customer-title">Customer estimate</h2>
             <button className={s.close} type="button" aria-label="Close estimate" onClick={() => dialog.current?.close()}>×</button>
           </div>
-          <p className={s.hint}>Only the preview below is shared. Your rates and profit stay private.</p>
+          <p className={s.hint}>Only the estimate below is shared. Production costs and profit stay private.</p>
           <div className={s.pair}>
             <label>Quote currency
-              <CurrencySelect code={target} label="Quote currency" change={v => { setTarget(v); setRate(''); setCopyStatus('') }} />
+              <CurrencySelect code={target} label="Quote currency" change={v => void changeRate(v)} />
             </label>
             <label>Valid for
               <select value={validity} onChange={e => { setValidity(e.target.value); setCopyStatus('') }}>
@@ -138,17 +186,23 @@ export default function Quote({ result, input, code, sample, useRepeat, setRepea
             </label>
           </div>
           {target !== code && <>
-            <label>Manual rate · 1 {code} equals how many {target}?
+            {manual && <label>Manual rate · 1 {code} equals how many {target}?
               <input inputMode="decimal" autoComplete="off" maxLength={26} value={rate}
                 onChange={e => { setRate(e.target.value); setCopyStatus('') }} />
-            </label>
-            <p className={s.hint}>Use your own rate. The pre-tax total is rounded up in {target}. No live rates or exchange fees.</p>
+            </label>}
+            <div className={s.fx}>
+              {!manual && <button type="button" disabled={loading} onClick={() => void changeRate(target)}>Refresh rate</button>}
+              <button type="button" onClick={() => void changeRate(target, !manual)}>
+                {manual ? 'Use reference rate' : 'Use manual rate'}
+              </button>
+            </div>
+            <p className={s.hint}>{manual ? 'Confirm your rate before sending.' : 'Reference rates can lag. Refresh before sending.'} The total rounds up in {target}. Exchange fees are excluded.</p>
           </>}
           <label>Job description (optional)
             <input value={scope} maxLength={120} placeholder="Single-material FDM printing" autoComplete="off"
               onChange={e => { setScope(e.target.value); setCopyStatus('') }} />
           </label>
-          <div className={s.paper} aria-live="polite">{isValid ? text : 'Enter a valid positive exchange rate to prepare the estimate.'}</div>
+          <div className={s.paper} aria-live="polite" aria-busy={loading}>{isValid ? text : message}</div>
           <div className={s.actions}>
             <button className={s.primary} type="button" disabled={!isValid} onClick={copyQuote}>Copy estimate</button>
             <button type="button" disabled={!isValid} onClick={() => { trackEvent('print_cost_print'); window.print() }}>Print / PDF</button>

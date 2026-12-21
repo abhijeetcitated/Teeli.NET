@@ -6,7 +6,7 @@ import { currencies, moneyFormat } from '../src/app/tools/3d-printing-cost-calcu
 import { newDraft, readFields, decimal } from '../src/app/tools/3d-printing-cost-calculator/draft.ts'
 
 test('Both public examples use the published quantities, units and quote', () => {
-  for (const [name, parts, price] of [['wheel', 1, 135.98], ['batch', 8, 1728.58]]) {
+  for (const [name, parts, price] of [['wheel', 1, 8.99], ['batch', 8, 75.43]]) {
     const result = calculateCost(readFields(newDraft(name)), 2)
     assert.ok(result.ok)
     assert.equal(result.quantity, parts)
@@ -23,13 +23,13 @@ test('Changing currency carries physical quantities but requires entering prices
   assert.equal(calculateCost(readFields(fresh), 2).ok, false)
   fresh.fields.kgPrice = '21,50'
   assert.equal(readFields(fresh).kgPrice, 21.5)
-  assert.equal(original.fields.kgPrice, '1000')
+  assert.equal(original.fields.kgPrice, '20')
 })
 
 test('The selected loss model ignores hidden values', () => {
   const job = newDraft('batch')
   job.fields.actualLoss = '27'
-  assert.equal(calculateCost(readFields(job), 2).failures, 100)
+  assert.equal(calculateCost(readFields(job), 2).failures, 4)
   job.actual = true
   assert.equal(calculateCost(readFields(job), 2).failures, 27)
 })

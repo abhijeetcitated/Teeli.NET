@@ -1,6 +1,6 @@
 import { currencies } from './currencies'
 
-const common = ['INR', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'AED', 'BRL', 'CNY']
+const common = ['USD', 'INR', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'AED', 'BRL', 'CNY']
 const other = Object.keys(currencies).filter(code => !common.includes(code))
 function options(codes: string[]) {
   return codes.map(code => <option key={code} value={code}>{code} · {currencies[code][0]}</option>)

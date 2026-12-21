@@ -120,6 +120,7 @@ export const PRINT_CALCULATOR = {
   lastUpdated: '2026-12-21',
   guide: [
     'Use the total filament weight and total print time from the slicer for one single-material FDM plate. The calculator runs locally without a file upload. Enter all costs in one currency.',
+    'The examples use USD. To convert the quote, choose a customer currency and check the dated reference rate or enter a manual rate. Exchange fees are excluded.',
     'Multiply grams by the price per kilogram and divide by 1,000. Add electricity, machine time, labor and expected losses for failed plates. Multiply by the number of identical plates, then add finishing, packaging, delivery and any one-time AI design or mesh repair costs.',
     'For a pre-tax quote, divide production cost plus the fixed selling fee by one minus the percentage fee and target margin, both expressed as fractions. The repeat quote assumes the first order covered design and repair. Re-slice after a repair to update the weight and time.',
   ],
