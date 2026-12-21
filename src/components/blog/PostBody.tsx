@@ -290,14 +290,19 @@ function renderList(nodes: ListNode[], key: number): ReactNode {
   );
 }
 
-export default function PostBody({ nodes }: { nodes: ContentNode[] }) {
+export default function PostBody({ nodes, deferSections = false }: { nodes: ContentNode[]; deferSections?: boolean }) {
   const headings = nodes
     .filter((n): n is Extract<ContentNode, { type: 'h2' }> => n.type === 'h2')
     .map((n) => ({ id: n.id, text: plainText(n.text) }));
 
-  const out: ReactNode[] = [];
+  const sections: ReactNode[][] = [[]];
+  let out = sections[0];
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i];
+    if (deferSections && node.type === 'h2') {
+      out = [];
+      sections.push(out);
+    }
     if (isListNode(node)) {
       // Group consecutive list items of the same kind (bulleted / numbered) into one list.
       const kind = node.type === 'icon-numbered';
@@ -314,5 +319,15 @@ export default function PostBody({ nodes }: { nodes: ContentNode[] }) {
     }
   }
 
-  return <div className="mt-8">{out}</div>;
+  // Leave the introduction and contents immediately visible. Keep every section in the HTML.
+  return (
+    <div className="mt-8">
+      {sections[0]}
+      {sections.slice(1).map((section, i) => (
+        <section key={i} style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 1000px' }}>
+          {section}
+        </section>
+      ))}
+    </div>
+  );
 }
