@@ -118,7 +118,7 @@ export function generateArticleSchema(post: BlogPost, canonicalUrl: string) {
     "articleSection": post.category,
     "keywords": keywords.join(', '),
     "wordCount": wordCount,
-    "inLanguage": "en-US",
+    "inLanguage": post.language ?? "en-US",
     "isAccessibleForFree": true,
     "backstory": post.excerpt
   };
@@ -288,7 +288,7 @@ export function generateImageObjectSchema(post: BlogPost, canonicalUrl: string):
       "name": "TEELI.NET"
     },
     "datePublished": post.date,
-    "inLanguage": "en-US",
+    "inLanguage": post.language ?? "en-US",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": canonicalUrl
@@ -331,7 +331,7 @@ export function generateThumbnailImageSchema(post: BlogPost, canonicalUrl: strin
       "name": "TEELI.NET"
     },
     "datePublished": post.date,
-    "inLanguage": "en-US",
+    "inLanguage": post.language ?? "en-US",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": canonicalUrl

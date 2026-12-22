@@ -1,0 +1,10 @@
+frame,pan_deg,shape,left_pct,right_pct,top_pct,bottom_pct,required_top_pct,below_target_sides
+99,0.0,Bottle,20.5919,20.5917,11.1816,9.0541,5,none
+99,0.0,Wide carton,-4.3288,-5.5741,24.6446,23.7369,5,"left,right"
+99,0.0,Square front,11.0069,9.51,10.4688,44.6527,15,top
+123,1.5,Bottle,32.2179,8.9257,11.1756,9.0318,5,none
+123,1.5,Wide carton,7.5033,-17.4906,24.6554,23.8702,5,right
+123,1.5,Square front,22.8222,-2.3669,10.5037,44.704,15,"right,top"
+147,3.0,Bottle,43.8197,-2.7965,11.1577,8.9647,5,right
+147,3.0,Wide carton,19.2764,-29.5019,24.6636,23.9707,5,right
+147,3.0,Square front,34.5998,-14.3172,10.5261,44.737,15,"right,top"

@@ -22,6 +22,7 @@ export type ContentNode =
   | { type: 'h2'; id: string; text: string; isFirst: boolean }
   | { type: 'h3'; id: string; text: string }
   | { type: 'paragraph'; text: string }
+  | { type: 'code-block'; text: string }
   | { type: 'callout'; content: string }
   | { type: 'ai-answer'; lines: string[] }
   | { type: 'blockquote'; content: string }
@@ -58,7 +59,7 @@ function slugify(text: string): string {
  * @returns Array of ContentNode objects (JSON-serializable)
  */
 export function parseMarkdownToAST(content: string): ContentNode[] {
-  const lines = content.split('\n');
+  const lines = content.split(/\r?\n/);
   const nodes: ContentNode[] = [];
   
   let isFirstH2 = true;
@@ -72,9 +73,23 @@ export function parseMarkdownToAST(content: string): ContentNode[] {
   let aiAnswerContent: string[] = [];
   let currentHeadingLevel: 'h2' | 'h3' | null = null;
 
+  let fence = '';
+  let codeLines: string[] = [];
+
   const processLine = (line: string) => {
     const trimmedLine = line.trim();
     
+    // Literal code precedes every other parser rule, including empty lines.
+    if (fence) {
+      if (trimmedLine.startsWith(fence) && /^(```+|~~~+)$/.test(trimmedLine)) {
+        nodes.push({ type: 'code-block', text: codeLines.join('\n') });
+        codeLines = [];
+        fence = '';
+      } else {
+        codeLines.push(line);
+      }
+      return;
+    }
     if (!trimmedLine) return;
 
     // ---- Callout blocks ----
@@ -127,6 +142,18 @@ export function parseMarkdownToAST(content: string): ContentNode[] {
       return;
     }
 
+    // Flush a table before an image or fenced block can return early.
+    if (inTable && !trimmedLine.startsWith('|')) {
+      nodes.push({ type: 'table-smart', rows: tableRows });
+      inTable = false;
+      tableRows = [];
+    }
+    const opening = line.match(/^ {0,3}(```+|~~~+)[^`]*$/);
+    if (opening) {
+      fence = opening[1];
+      return;
+    }
+
     // ---- Images: ![alt](src) ----
     const imageMatch = trimmedLine.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (imageMatch) {
@@ -157,12 +184,6 @@ export function parseMarkdownToAST(content: string): ContentNode[] {
       }
       tableRows.push(trimmedLine);
       return;
-    } else if (inTable) {
-      if (tableRows.length > 0) {
-        nodes.push({ type: 'table-smart', rows: tableRows });
-      }
-      inTable = false;
-      tableRows = [];
     }
 
     // ---- Headings ----
@@ -252,6 +273,8 @@ export function parseMarkdownToAST(content: string): ContentNode[] {
   for (let i = 0; i < lines.length; i++) {
     processLine(lines[i]);
   }
+
+  if (fence) nodes.push({ type: 'code-block', text: codeLines.join('\n') });
 
   // Handle remaining table at EOF
   if (inTable && tableRows.length > 0) {

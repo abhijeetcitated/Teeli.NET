@@ -4,9 +4,9 @@ import { getAllBlogPosts } from '@/lib/blog';
 import { textLink } from '@/components/homepage/styles';
 import { isoDate } from '@/components/blog/dates';
 
-const TITLE = '3D Printing File Repair Blog';
+const TITLE = '3D File Repair, AI and Blender Guides';
 const DESCRIPTION =
-  'Guides to checking and repairing broken 3D files: non-manifold edges, open holes and flipped normals in STL, GLB and OBJ models, and slicer errors.';
+  'Fix 3D printing files, set up Blender MCP and check AI-assisted camera work with editable projects, screenshots and measured examples.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -32,6 +32,14 @@ export default function BlogPage() {
         you can download and edit.
       </p>
 
+      <nav aria-label="Popular guides" className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+        <Link href="/blog/mesh-repair" className={textLink}>Repair a mesh</Link>
+        <Link href="/blog/ai-for-blender" className={textLink}>Choose an AI workflow</Link>
+        <Link href="/blog/blender-mcp-setup" className={textLink}>Connect Blender MCP</Link>
+        <Link href="/blog/blender-camera-movement-product" className={textLink}>Practise camera moves</Link>
+        <Link href="/blog/blender-ki-claude-verbinden" lang="de" className={textLink}>Anleitung auf Deutsch</Link>
+      </nav>
+
       <ul className="mt-10 grid gap-4 md:grid-cols-2">
         {posts.map((post) => (
           <li key={post.slug} className="flex flex-col rounded-xl border border-zinc-200 bg-zinc-50 p-5">
@@ -39,7 +47,7 @@ export default function BlogPage() {
               <time dateTime={isoDate(post.date)}>{post.date}</time>
               {post.category ? <> · {post.category}</> : null}
             </p>
-            <h2 className="mt-2 text-lg font-bold leading-snug text-zinc-900">
+            <h2 lang={post.language} className="mt-2 text-lg font-bold leading-snug text-zinc-900">
               <Link
                 href={`/blog/${post.slug}`}
                 className="transition-colors duration-150 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
@@ -47,7 +55,7 @@ export default function BlogPage() {
                 {post.title}
               </Link>
             </h2>
-            {post.excerpt ? <p className="mt-2 text-sm leading-relaxed text-zinc-700">{post.excerpt}</p> : null}
+            {post.excerpt ? <p lang={post.language} className="mt-2 text-sm leading-relaxed text-zinc-700">{post.excerpt}</p> : null}
             <Link
               href={`/blog/${post.slug}`}
               className={`${textLink} mt-4 self-start text-sm`}

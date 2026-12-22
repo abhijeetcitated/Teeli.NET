@@ -10,18 +10,18 @@ const rootDir = path.join(__dirname, '..');
 
 console.log('\n🔍 BLOG STRUCTURE VERIFICATION\n');
 
-// Topic folders
-const topics = [
-  '3d-rendering',
-  'ai-ml', 
-  'cloud-devops',
-  'digital-twins',
-  'metaverse',
-  'sustainability',
-  'blockchain'
-];
-
+// Check the published sections and any new topic directories added alongside them.
 const blogDir = path.join(rootDir, 'content', 'blog');
+const topics = [...new Set([
+  '3d-rendering',
+  '3d-printing',
+  'mesh-repair',
+  ...fs.readdirSync(blogDir, { withFileTypes: true })
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name),
+])];
+const slugs = new Set();
+const ids = new Set();
 let totalPosts = 0;
 let totalErrors = 0;
 
@@ -47,6 +47,12 @@ topics.forEach(topic => {
       
       // Check required fields
       const required = ['id', 'slug', 'title', 'category', 'date', 'author', 'excerpt', 'readTime'];
+      if (file !== post.slug + '.json' || slugs.has(post.slug) || ids.has(post.id)) {
+        console.log('   Invalid filename or duplicate slug or ID', file);
+        totalErrors++;
+      }
+      slugs.add(post.slug);
+      ids.add(post.id);
       const missing = required.filter(field => !post[field]);
       
       if (missing.length > 0) {

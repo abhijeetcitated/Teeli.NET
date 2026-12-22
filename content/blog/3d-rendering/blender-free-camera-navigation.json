@@ -1,0 +1,33 @@
+{
+  "id": 119,
+  "slug": "blender-free-camera-navigation",
+  "keywordCategory": "3d-render",
+  "category": "AI and Blender",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "How to Move Freely in Blender Without Losing the Camera Shot",
+  "topics": [
+    "Blender",
+    "Camera navigation",
+    "Camera control"
+  ],
+  "metaTitle": "Move Freely in Blender Without Moving the Camera",
+  "metaDescription": "Explore a Blender scene without moving the render camera. Compare camera distance and lens changes, and check focus on the label.",
+  "excerpt": "Explore a Blender scene without moving the render camera. Compare camera distance and lens changes, and check focus on the label.",
+  "readTime": "5 min read",
+  "image": "/blog/ai-blender/view-cover.webp",
+  "imageAlt": "Changing camera position and lens length on the same bottle",
+  "thumbnail": "/blog/ai-blender/view-social.webp",
+  "thumbnailAlt": "Changing camera position and lens length on the same bottle",
+  "content": "You zoom in to read the small type on a pack, then render a still. The bottle looks exactly as far away as before. That is useful behaviour when you were inspecting the print. It’s frustrating when you meant to reframe the shot.\n\nWatch the rectangle around the bottle. If the border and the bottle grow together, you’re magnifying the view. To make the bottle fill more of the finished frame, look for a smaller gap between the cap and the top edge.\n\n![Two Blender viewport captures showing the camera border growing with the bottle as the view zooms in](ai-blender/keys-viewport.webp)\n\nThe bottle fills **79.76% of the frame height** in both views. We measured the projected outline in Blender 5.3.1 on 21 December 2026 using all 79,830 evaluated vertices of the bottle and its lettering. These are Solid viewport captures. You can check the framing before spending time on a glass render.\n\n## Leave the shot in place and explore\n\nSave a copy of the scene. Note the frame number and camera name. If camera view is active, open the sidebar with N and look under View for the view lock controls. Turn off **Camera to View**. Press Numpad 0 to leave the camera view. Without a number pad, use View → Cameras → Active Camera to toggle it.\n\n![View Lock with Camera to View unchecked beside the bottle and the camera’s 90 mm lens setting](ai-blender/keys-camera-lock.webp)\n\nTwo lens values can appear on the same screen. The dimmed 50 mm field in the View sidebar belongs to the viewport. Select the camera and open Camera Data Properties → Lens to read the 90 mm setting used for the shot.\n\nOrbit with the middle mouse button, hold Shift while dragging that button to pan and use the wheel to zoom. Select the label and choose View → Frame Selected if you lose it. For first-person movement choose Walk or Fly from the View → Navigation menu. Try that outside camera view so your exploration stays separate from the approved composition.\n\nReturn through Active Camera. Compare the border with the original shot. Blender’s [camera view guide](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/camera_view.html) and [walk and fly controls](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/walk_fly.html) describe the navigation options.\n\n## Change the actual camera distance\n\nIf the brief calls for a closer shot, check the camera selected by the current timeline marker. Disable automatic keying for the experiment. A parent, a path constraint or an existing key can control where that camera ends up.\n\nIn a practice scene with an unparented perspective camera, select the camera in Object Mode. With Global orientation, press G, Z, Z to move along its local viewing axis. Move a little towards the product and confirm. Render a small still. Look at the apparent size of the cap relative to the base.\n\nUndo the move. Now increase the focal length from the original position until the bottle has roughly the same height in the frame. Compare the two pictures. Moving the viewpoint changes perspective. Changing the lens from one position changes how much of that view fits.\n\n![Matching bottle height in Blender by moving a 90 mm camera closer or using a 98.12 mm lens at its starting position](ai-blender/keys-lens.webp)\n\nThese two shots look almost identical. We copied the frame 1 camera into a separate practice setup, keeping its pose and removing the rig. Moving it forward 24.23 mm at 90 mm gave us the same bottle height as a 98.12 mm lens at the starting point. Both filled **86.96%** of the frame vertically. The widths differed by just 0.17 percentage points, about two pixels in a 1080-pixel-wide image.\n\nIf you want to see the difference more clearly, put a second package behind the bottle. Match the front bottle’s height again and watch how much of the rear package remains visible.\n\n## Choose one camera effect\n\nFor a shallow focus effect, turn on Depth of Field and aim focus at the front of the lettering. A focus target at the geometric centre of a thick bottle can leave the ink soft. Compare at full resolution with depth of field disabled. Blender’s [camera properties](https://docs.blender.org/manual/en/latest/render/cameras.html) explain focus distance and aperture.\n\nIf an assistant is connected, ask for the active camera, projection, focal length, focus object and controlling parent. Compare its answer with the scene before asking for an edit. A single still gives it little basis for guessing which control drove a move.\n\n## Check that the change survives playback\n\nMove the playhead forward and back. A shot that snaps to its original position may be following animation data. If a keyboard command appears to do nothing, [check the editor, mode and keymap](/blog/blender-alt-r-alt-s-not-working) before clearing any transforms.\n\nFor a controlled example, open the [three-camera product study](/blog/blender-camera-movement-product). Watch the edge of the frame as you switch from the push-in to the pan. The lens stays fixed through both moves.",
+  "nextLesson": {
+    "slugs": [
+      "blender-camera-movement-product",
+      "blender-alt-r-alt-s-not-working",
+      "blender-mcp-codex-camera"
+    ],
+    "question": "Ready to move the render camera?",
+    "tip": "Decide whether you need to see another side of the bottle, enlarge it or shift its place in the frame.",
+    "anchor": "Choose a camera move"
+  }
+}

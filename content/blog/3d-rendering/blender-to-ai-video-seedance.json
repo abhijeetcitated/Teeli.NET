@@ -1,0 +1,33 @@
+{
+  "id": 132,
+  "slug": "blender-to-ai-video-seedance",
+  "keywordCategory": "3d-render",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "Blender to Seedance — Prepare a Camera Slide You Can Measure",
+  "metaTitle": "Prepare a Blender Camera Reference for Seedance",
+  "metaDescription": "Prepare a camera slide in Blender for a Seedance reference. Download the scene and track the gap between a foreground post and the product.",
+  "excerpt": "Prepare a camera slide in Blender for a Seedance reference. Download the scene and track the gap between a foreground post and the product.",
+  "image": "/blog/ai-blender/sv-cover.webp",
+  "imageAlt": "A foreground post and green bottle at three positions along the camera slide",
+  "thumbnail": "/blog/ai-blender/sv-social.webp",
+  "thumbnailAlt": "A foreground post and green bottle at three positions along the camera slide",
+  "nextLesson": {
+    "slugs": [
+      "ai-product-video-vs-blender",
+      "higgsfield-blender-plugin",
+      "blender-camera-movement-product"
+    ],
+    "question": "How closely did the take follow the move?",
+    "tip": "Log the gap and any changes to the label at matching frames. Check the frames between the marked positions too.",
+    "anchor": "Build a shot comparison"
+  },
+  "topics": [
+    "Blender",
+    "Seedance",
+    "Product studies"
+  ],
+  "category": "AI and Blender",
+  "readTime": "5 min read",
+  "content": "Watch the orange post on the right. As the camera slides, the space between the post and the green bottle shrinks from about 80 pixels to 45. That gap gives you something specific to check if a video generator turns your camera move into a flat pan.\n\n![Three Blender views show the orange post moving closer to the green bottle while the pale window frame stays behind them](ai-blender/slide-gaps.webp)\n\n[Open the three-camera Blender file](/downloads/ai-blender/slide-cameras.blend) and [download the measurements](/downloads/ai-blender/slide-positions.csv). These are three static camera positions verified in Blender 5.3.1. The file opens on **Slide 01**. The timeline has no camera animation yet. No reference was uploaded to Seedance and all numbers below come from Blender.\n\n## Design a four-second test\n\nA slide moves the camera through space. A pan turns it in place. In this scene, a post stands close to the lens, the bottle sits farther back and a window frame sits behind both. The post travels across the image faster than the bottle because it is closer. You can see the same principle by holding up a finger and moving your head sideways.\n\nIn the Outliner, select **Slide 48** and choose **View → Cameras → Set Active Object as Camera** in the viewport. Repeat for **Slide 96**. Compare the near post with the right edge of the bottle. All three cameras have a 50 mm lens and face the same direction.\n\n| Reference | Camera X | Gap at 432 × 768 | Gap as a share of width |\n| --- | --- | --- | --- |\n| Slide 01 | −0.160 m | 80.1 px | 18.5% |\n| Slide 48 | −0.00168 m | 62.6 px | 14.5% |\n| Slide 96 | +0.160 m | 44.7 px | 10.3% |\n\nThe gap is the left edge of the post minus the right edge of the bottle body. The CSV uses projected mesh vertices and rounds each value separately. A bevel, an antialiased edge or a different output size can change a pixel count. Use the percentage column when comparing different resolutions with the same crop.\n\n## Turn the three views into one camera move\n\nMake a copy of the file. Re-select **Slide 01** and make it the active camera. Keep the other two cameras still as checkpoints.\n\n1. Go to frame 1. In the camera object’s Transform panel, right-click **Location** and insert a keyframe. X should read −0.16 m.\n2. Go to frame 96. Change the camera’s X location to +0.16 m and insert another location key. Leave Y, Z, rotation and the lens alone. The camera now travels 32 cm.\n3. In the Graph Editor, select the two location keys for the move and choose **Linear** interpolation. Compare frame 48 with the static **Slide 48** view. The keyed camera should be just left of X = 0. There are 95 intervals between frames 1 and 96.\n4. Restore the animated camera as active if you switched views. Scrub through the entire move. Check that the post approaches the bottle without crossing the label.\n\nIf you need a [product orbit or a push-in](/blog/blender-camera-movement-product), choose that move before making a reference. Asking for a rotation in the prompt while showing a sideways slide gives the next tool conflicting directions.\n\n## Export a clean reference\n\nThe scene uses frames 1–96 at 24 fps. Its 1080 × 1920 output is set to 40% for the 432 × 768 check. Choose your own output folder and render a short image sequence. Assemble it at 24 fps in your editor, then export a four-second clip in a format accepted by your chosen service. Set the percentage to 100 if you need a full-size render.\n\nKeep the grid, selection outlines and measurements out of the clip. Save the marked-up stills alongside it for review. If you want a second opinion, give an assistant the three views and ask which edge moves fastest. The numbers in the CSV let you check its answer.\n\n## Assign a job to each reference\n\nUse the [Seedance reference examples](https://seed.bytedance.com/en/seedance2_0) to compare your intended setup with the controls available in your account. Look for a video input for motion and a separate still input for appearance. A single starting image cannot convey the whole four-second path.\n\nIf your chosen mode supports both inputs, use the blockout for motion and a cleared product photo for the design. Match their starting views. Check permissions, duration, crop and the total quote before submitting any job. A brief for this example might read as follows.\n\n> Follow the sideways slide and timing of the reference video. Keep the bottle still on the table. Match its appearance to the product photo. The foreground post moves left across the frame and stops short of the bottle. Hold one continuous shot.\n\n## Check a returned clip\n\nCompare the same three moments at the same display size. If the gap stays nearly constant, look for a pan or a zoom replacing the slide. If the gap narrows but the label turns, check whether the product rotated. If a letter changes while the camera behaves correctly, try [keeping the product on a separate layer](/blog/blender-comfyui-product-background).\n\nThree checkpoints tell you where to look. For a label that must stay readable throughout, use the [96-frame review sheet](/blog/ai-product-video-vs-blender) to catch short defects between them."
+}
