@@ -105,6 +105,13 @@ const nextConfig: NextConfig = {
   // Aggressive caching headers for static assets
   async headers() {
     return [
+      {
+        source: '/downloads/ai-blender/:file',
+        headers: [
+          { key: 'Content-Disposition', value: 'attachment' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+        ],
+      },
       ...['Orvene-v01.blend', 'ORVENE-Label-Check.blend'].map((file) => ({
         source: `/downloads/orvene/${file}`,
         headers: [

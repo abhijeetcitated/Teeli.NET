@@ -1,0 +1,33 @@
+{
+  "id": 125,
+  "slug": "chatgpt-blender-workflow",
+  "keywordCategory": "3d-render",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "How to Use ChatGPT With Blender, With or Without a Plugin",
+  "metaTitle": "ChatGPT and Blender — Review a Shot Without a Plugin",
+  "metaDescription": "Share a camera note, compare three Blender frames and check a manual fix against a 54-pixel margin. Download the brief and all 49 frame measurements.",
+  "excerpt": "Share a camera note, compare three Blender frames and check a manual fix against a 54-pixel margin. Download the brief and all 49 frame measurements.",
+  "image": "/blog/ai-blender/chat-cover.webp",
+  "imageAlt": "The same frame before and after a manual adjustment to the pan angle",
+  "thumbnail": "/blog/ai-blender/chat-social.webp",
+  "thumbnailAlt": "The same frame before and after a manual adjustment to the pan angle",
+  "nextLesson": {
+    "slugs": [
+      "gpt-6-3-astra-blender",
+      "blender-ai-addons-agents-python",
+      "blender-camera-movement-product"
+    ],
+    "question": "What if you can only share numbers?",
+    "tip": "Measure the clearance at three frames and leave the images on your computer.",
+    "anchor": "Use a written shot brief"
+  },
+  "topics": [
+    "Blender",
+    "ChatGPT",
+    "Start here"
+  ],
+  "category": "AI and Blender",
+  "readTime": "5 min read",
+  "content": "Read the last E on the bottle below. It’s visible in both pictures. Now follow the glass down from the right shoulder. On the left it runs straight out of the image.\n\n![The same Blender shot at frame 147 with the bottle cut off at 3 degrees and fully visible at 1.8 degrees](ai-blender/report-shot.webp)\n\nFor this kind of question, you can use ChatGPT without installing a Blender plugin. Share a full frame and a few camera settings. Keep control of the file in Blender. These two renders come from our manual camera study. We made the correction ourselves and measured it in Blender. The prompt is for you to try. We did not connect ChatGPT to this scene or collect a ChatGPT response.\n\n## Send a useful question in one message\n\nGo to the problem frame and switch to camera view with Numpad 0 or View → Cameras → Active Camera. Render a still with F12. Share only material you have permission to use. A clean export keeps filenames and unrelated windows out of the picture. Preserve all four edges of the output, even if most of the image is empty.\n\nWe checked the active camera at frames 99, 123 and 147 in Blender 5.3.1 on 21 December 2026. The [downloadable shot note](/downloads/ai-blender/report-shot.txt) gives you the original measurements and a copyable question. For a short version, try this.\n\n> In this 1080 × 1920 Blender shot, the 90 mm camera 03 / Pan turns on its parent, Pan / Control. Z goes from 0° at frame 99 to 3° at frame 147. The name fits but the glass is cut off. I need 5% clear on each side throughout. Suggest one change to the last rotation key. Keep the opening frame, lens, lights and bottle fixed. How should I check your suggestion?\n\nA still can show where the bottle hits the border. It can’t tell you how far the missing glass extends beyond it. We projected the product geometry through the Blender camera to get that number. The wordmark had 3.90% of the frame width to spare while the glass extended 2.80% outside. The [measured camera exercise](/blog/blender-camera-movement-product) shows how to reproduce the second picture.\n\n## What the still leaves out\n\nThe starting frame looks centred. By the middle of the move there is still a strip of background on the right. A single approval image from either point would have hidden the problem.\n\n![The original pan at frames 99, 123 and 147, with the right side of the bottle crossing the edge in the last frame](ai-blender/pan-review.webp)\n\n| Frame | Space to the right of the glass | What to tell the reviewer |\n| --- | --- | --- |\n| 99 | 20.59% | Keep the starting composition |\n| 123 | 8.93% | Check the path between keyframes |\n| 147 | −2.80% | A portion of the product is outside the image |\n\nWhen you attach a contact sheet, keep the frame numbers visible. If a reply suggests moving the whole bottle left, ask how that affects frame 99. You can often rule out a proposed fix without opening a single settings panel.\n\n## Why a local Blender address may fail in ChatGPT\n\nA model name, a chat window and a scene connection are three different things. Check OpenAI’s [guide to custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) for the connection options available in your workspace. Pasting the address of a local Blender add-on into a chat does not connect it. The add-on’s socket may also speak a different protocol from the MCP service.\n\nUse an integration your account and workspace support. Check the tools it actually offers and what data they send. Avoid exposing a Blender control port to the public internet. For a local command-based workflow, [Codex can start a compatible MCP server](/blog/blender-mcp-codex-camera).\n\n## If a tutorial says to install a ChatGPT add-on\n\nCheck the author, supported Blender version and how the extension authenticates. The extension might send requests to a separate API under its own billing arrangement. Check the provider’s cost screen and execution permissions before entering any credentials. A chat subscription alone tells you little about the extension.\n\nFor a quick [add-on safety and camera check](/blog/blender-ai-addons-agents-python), use a blank file with a camera you have renamed. Ask for its name and the current frame. A reply that repeats your prompt proves little. A reply that follows a change you made only inside the scene is a useful first signal.\n\n## Close the loop in Blender\n\nKeep the first render. At frame 147 in a duplicate, select **Pan / Control** in the Outliner, change its Z rotation to 1.8°, replace the existing rotation key and render again. Our retake left 6.59% on the right. For a 1080-pixel-wide delivery, that’s about 71 pixels against a 54-pixel target. At the file’s 50% preview size, the same target is 27 pixels.\n\nOpen the [measurements for all 49 frames](/downloads/ai-blender/pan-measured.csv) and filter the first column to 1.8. The two columns called `product_left_pct` and `product_right_pct` should stay at or above 5. If a suggestion changes the lens, compare frame 99 as well. It’s easy to rescue the last frame by changing an opening shot you already liked.\n\nFor a review involving several frames, try the [GPT‑6.3 Astra shot review](/blog/gpt-6-3-astra-blender). The reader and the assistant should both be able to point to the exact frame that needs work."
+}

@@ -1,0 +1,33 @@
+{
+  "id": 113,
+  "slug": "gpt-6-3-astra-blender",
+  "keywordCategory": "3d-render",
+  "category": "AI and Blender",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "GPT‑6.3 Astra and Blender — Review a Shot Before You Rebuild It",
+  "topics": [
+    "Blender",
+    "GPT-6.3 Astra",
+    "Camera control"
+  ],
+  "metaTitle": "GPT-6.3 Astra and Blender — Review a Camera Move",
+  "metaDescription": "See how a GPT-6.3 Astra request used three Blender measurements to propose a 2° pan. Check the narrow margin and try the visual review exercise.",
+  "excerpt": "See how a GPT-6.3 Astra request used three Blender measurements to propose a 2° pan. Check the narrow margin and try the visual review exercise.",
+  "readTime": "5 min read",
+  "image": "/blog/ai-blender/ast-cover.webp",
+  "imageAlt": "Three frames of the same bottle moving towards the right edge",
+  "thumbnail": "/blog/ai-blender/ast-social.webp",
+  "thumbnailAlt": "Three frames of the same bottle moving towards the right edge",
+  "content": "GPT‑6.3 Astra suggested a 2.0° pan. On a 1080-pixel frame, that left just over a quarter of a pixel beyond the minimum clearance we asked for. A rounded percentage makes the fix look comfortable. The actual border tells a different story.\n\n## Choose what Astra gets to see\n\nOn 21 December 2026 we requested `openai.gpt-6.3-astra` through Codex CLI 0.177.3. We supplied a text brief with the lens, parent, key positions and three measurements from Blender. Astra had one attempt. It received no images or scene file and used no tools. [Download the exact request and replies](/downloads/ai-blender/shot-review.txt) to see what information the model had.\n\n| Frame | Parent Z | Glass to right edge | Wordmark to right edge |\n| --- | --- | --- | --- |\n| 99 | 0° | 20.59% | 27.13% |\n| 123 | 1.5° | 8.93% | 15.54% |\n| 147 | 3° | −2.80% | 3.90% |\n\nThe last line explains why a check on the printed name would miss the crop. We asked for the most movement possible in tenths of a degree, with at least 5% clearance on both sides throughout the shot and at least 10% rightward travel.\n\nThe [model announcement](https://openai.com/index/introducing-gpt-6-3-astra/) gives background on Astra. The contact sheet below is a separate exercise for readers who have pictures instead of measurements.\n\nFor a visual review, choose the model in a client that offers it and supports your input type. If you cannot supply the clip there, use stills. For a local scene edit, [check the Codex and Blender connection](/blog/blender-mcp-codex-camera) and confirm the model in that session. Record the actual selection so a colleague can repeat the exercise.\n\n## Prepare a contact sheet that can expose a mistake\n\nUse the [ORVÈNE camera study](/blog/blender-camera-movement-product). Render the pan at frames 99, 123 and 147. Keep the full border of each frame. Don’t let a slide editor crop the renders to fill a decorative grid.\n\n![Opening, middle and final full frames from the ORVÈNE pan with the glass approaching the right border](ai-blender/pan-review.webp)\n\nThe opening panel reuses the matching frame 1 still. The scene has the same camera pose at frame 99. All three panels share the same lens and output dimensions. They make a useful question possible.\n\n> Inspect each panel separately. Record the frame number, whether both edges of the bottle fit, whether you can read every letter and which edge has the least room. Quote only details visible in the images. If the first failure lies between samples, tell me which additional frames you need.\n\nFrame 147 is the first bad **sample** in this set. Finding the first bad **frame** requires a closer look. Start halfway between 123 and 147 at 135. For continuous movement in one direction, keep halving the interval. For a bounce, cut or overshoot, inspect each frame around the change. In our original pan, the right margin fell below 5% at frame 129 and went negative at 137.\n\n## Turn the diagnosis into an edit request\n\nWrite down the permitted change before letting a tool edit. In this shot the camera rotates on a parent. Ask for the parent name and the existing endpoint key. A suggestion to scale down the bottle changes every shot that uses it. A new lens changes the opening composition.\n\nUse the same discipline for AI 3D modeling. If a generated cap appears wider in the final view, compare a fixed front and side render first. Check the object’s dimensions and parent transforms before asking for a new mesh. A camera change can create an apparent change in shape.\n\nFor a video, three frames cannot establish pacing. Play the whole clip at its intended speed and read the name aloud once. If you need to pause, note the start and end of the readable interval and ask for a longer hold there.\n\n## Keep the review separate from the result\n\nIf you are checking a demo posted on Reddit, look for the uncut take, the model picker, the tools the author enabled and any manual fixes. A finished clip alone cannot tell you who moved the camera.\n\nAstra identified **Pan / Control** and estimated a 5.02% right margin and 15.53% centre travel. We applied its proposed angle separately through a local MCP client on a duplicate. Blender 5.3.1 measured **5.0254%** and **15.5307%** respectively. Both side margins passed on all 49 frames. [Check the readings](/downloads/ai-blender/pan-measured.csv) against the 2.1° test, which missed the clearance requirement seven times.\n\n![Three full Blender renders at frame 147 showing the original 3 degree crop, the 2 degree test and the 1.8 degree reference with more room on the right](ai-blender/trial-still.webp)\n\nThese three Cycles stills show the difference at frame 147. At 2.0° the projected margin is 54.27 pixels at full width. At 1.8° it’s 71.13 pixels. The tighter choice preserves more movement. The wider gap gives an editor room to reframe. Neither measurement establishes how easily someone can read the small type while the camera moves.\n\nTo evaluate competing assistants, use the [same prompt and a blank scorecard](/blog/claude-vs-gpt-astra-blender). For the final product cut, [reserve a clear reading interval](/blog/ai-product-animation-blender) before the camera leaves the label.",
+  "nextLesson": {
+    "slugs": [
+      "claude-vs-gpt-astra-blender",
+      "blender-mcp-codex-camera",
+      "blender-camera-movement-product"
+    ],
+    "question": "Did the second assistant see the same risk?",
+    "tip": "Read the two replies side by side. Look for the name of the object each one would change.",
+    "anchor": "Compare the first replies"
+  }
+}

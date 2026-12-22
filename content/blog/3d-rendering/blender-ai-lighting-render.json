@@ -1,0 +1,33 @@
+{
+  "id": 117,
+  "slug": "blender-ai-lighting-render",
+  "keywordCategory": "3d-render",
+  "category": "AI and Blender",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "Blender AI Lighting for Products With One Adjustable Area Light",
+  "topics": [
+    "Blender",
+    "Lighting",
+    "Product studies"
+  ],
+  "metaTitle": "Blender AI Lighting — Move One Area Light",
+  "metaDescription": "Direct one light at a time with an AI assistant. Compare matching Blender frames for reflections, shadows and the last letter on a label.",
+  "excerpt": "Direct one light at a time with an AI assistant. Compare matching Blender frames for reflections, shadows and the last letter on a label.",
+  "readTime": "5 min read",
+  "image": "/blog/ai-blender/light-cover.webp",
+  "imageAlt": "One green bottle lit by an area light at three angles",
+  "thumbnail": "/blog/ai-blender/light-social.webp",
+  "thumbnailAlt": "One green bottle lit by an area light at three angles",
+  "content": "At 30°, a bright stripe runs through the V in ORVÈNE. Swing the lamp all the way to 90° and the last E falls into shadow. The useful question for an AI assistant is where to put the lamp between those two positions.\n\n[Download the one-light Blender scene](/downloads/ai-blender/studio-LightStudy.blend). It opens with the lamp at 30° and the label artwork packed into the file. Press F12 to see the reflection. The solid viewport shows only the shape and material colour.\n\n## Build a repeatable lighting test\n\nUse a copy of a product scene. A glossy cylinder with a printed word works if you have no bottle. For a first attempt, use a product about 15 cm tall, standing upright with its base at the origin. Put the camera on the negative Y side facing the label. Treat camera-left as negative X.\n\nSet the render engine to Cycles. Use a matte grey floor, a black World with zero strength and no emissive props. Disable other lights for rendering in the copy. Keep one white rectangular Area light named `Key`. Start with a width of 6 cm, a height of 30 cm and 5 W of power. Set Normalize on and keep the long side vertical.\n\nThese are starting values for a tabletop study. Blender’s [light object reference](https://docs.blender.org/manual/en/latest/render/lights/light_object.html) explains how Normalize keeps the total power steady as the emitter changes size. It also explains why the wattage on a household bulb is a poor guide to Blender’s power field.\n\nFor a more complex example, see the [ORVÈNE glass lighting setup](/blog/3d-product-rendering-process-tools-visualization) from the original studio project. Keep the simpler rig for the measurement below.\n\n## Ask for three positions at the same distance\n\nUse a connected assistant that can read the scene, or [choose a Blender integration](/blog/ai-for-blender) if you need one. Start with a request for the light’s current settings. Compare the reply with Light Data Properties. Then ask for a plan.\n\n> Keep the centre of Key at Z = 15 cm. Move it on a horizontal circle of radius 40 cm around the bottle. Measure angles from the camera side towards camera-left. Aim at the centre of the bottle at Z = 7.5 cm. Give me the three positions at 30°, 60° and 90° before making any edits.\n\nFor this setup the approximate X and Y coordinates in centimetres should be as follows.\n\n- **30°** gives X = −20 and Y = −34.6. Start here and check how much of the word the reflection covers.\n- **60°** gives X = −34.6 and Y = −20. Watch the shoulder and the edge of the printed area.\n- **90°** gives X = −40 and Y = 0. Look for separation along the side and detail in the darker front face.\n\nApply one position at a time. Re-aim the light after each move. Save three local stills with the angle in each filename. Keep the camera, colour management, material roughness, render samples and light settings fixed. If the whole set is overexposed, lower the power once and repeat all three positions.\n\n## Read the pictures at two sizes\n\n![One bottle lit from 30, 60 and 90 degrees at fixed power. The reflection moves left as the right side of the label grows darker.](ai-blender/studio-lighting-comparison.webp)\n\nFor this green ceramic bottle, **60°** gives the best compromise of the three. The reflection has moved towards the first letters. The accent above the È still stands out. At 90° the left rim looks crisp, but the far end of the word takes effort to read.\n\nWe positioned the light with a local Blender script on 21 December 2026 and rendered all three stills in Blender 5.3.1 with Cycles on the CPU. The 95 mm camera, exposure of 0 EV, eight samples and denoising stayed fixed. The stills give you a reference for checking an assistant’s proposed coordinates.\n\nLook at each full frame at phone size. Can you read the name without zooming? Now inspect a crop at full resolution. A reflection that makes the shoulder look round can also swallow a thin stroke in the lettering. Choose the angle that preserves both.\n\nIf the stripe sits in the right place but feels too narrow, try doubling only the width to 12 cm. Check that Normalize stayed enabled. Expect the reflection to change in width and brightness even with fixed total power. If a missing letter stays missing as the highlight travels away, [inspect the label material and UVs](/blog/ai-textures-blender).\n\n## Keep the setup useful once the camera moves\n\nTake the best position into the [camera movement exercise](/blog/blender-camera-movement-product). Check the beginning, middle and end of the move. A light that stays outside the lettering in a front view can cross it during an orbit. Mark the first affected frame and adjust the light there before committing to a full render.\n\nStore the angle, size, power, target height and exposure with the approved still. That gives the next product colour a reproducible starting point.",
+  "nextLesson": {
+    "slugs": [
+      "blender-comfyui-product-background",
+      "ai-textures-blender",
+      "blender-camera-movement-product"
+    ],
+    "question": "Taking the bottle off the set?",
+    "tip": "Start with an opaque tin so you can inspect its contact shadow and cut edge independently.",
+    "anchor": "Try the ComfyUI composite"
+  }
+}

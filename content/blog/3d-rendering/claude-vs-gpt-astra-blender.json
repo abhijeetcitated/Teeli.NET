@@ -1,0 +1,33 @@
+{
+  "id": 114,
+  "slug": "claude-vs-gpt-astra-blender",
+  "keywordCategory": "3d-render",
+  "category": "AI and Blender",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "Claude Opus 5.5 vs GPT‑6.3 Astra in Blender — Same Angle, Different Control",
+  "topics": [
+    "Blender",
+    "Claude Code",
+    "Camera control"
+  ],
+  "metaTitle": "Claude Opus 5.5 vs GPT-6.3 Astra in Blender",
+  "metaDescription": "Claude Opus 5.5 and Astra both chose 2°. Only one named the keyed parent. Read the replies and compare five angles across 49 Blender frames.",
+  "excerpt": "Claude Opus 5.5 and Astra both chose 2°. Only one named the keyed parent. Read the replies and compare five angles across 49 Blender frames.",
+  "readTime": "4 min read",
+  "image": "/blog/ai-blender/comp-cover.webp",
+  "imageAlt": "A cropped bottle at 3° and the same shot corrected to 2° and 1.8°",
+  "thumbnail": "/blog/ai-blender/comp-social.webp",
+  "thumbnailAlt": "A cropped bottle at 3° and the same shot corrected to 2° and 1.8°",
+  "content": "Both assistants picked **2.0°**. If you were sitting at the keyboard, their next words would send you to different places in the Outliner. Astra named the parent that owns the key. Claude named the camera beneath it.\n\n![At frame 147 the original pan clips the right wall of the bottle. The 2 degree test restores it. The manual 1.8 degree reference leaves a wider strip of background.](ai-blender/trial-still.webp)\n\nLook at the shoulder of the bottle on the left. You can still read ORVÈNE. The word ends well before the glass does.\n\n## What the two assistants knew\n\nOn 21 December 2026 we gave each client one attempt at the [same written shot review](/downloads/ai-blender/shot-review.txt). We supplied the hierarchy, the lens and three sets of measurements from the [ORVÈNE Blender file](/blog/blender-camera-movement-product). The clients got no pictures, tool results, solved frames or access to the file during the review.\n\nThe brief called for the largest possible pan in tenths of a degree. At 1080 pixels wide, the whole bottle had to clear each side by at least **54 pixels**, and its centre had to move right by at least **108 pixels**. Freezing the camera would have failed the second requirement.\n\n| First reply | GPT‑6.3 Astra | Claude Opus 5.5 |\n| --- | --- | --- |\n| Final Z key | 2.0° | 2.0° |\n| Object named | Pan / Control | Camera 03 / Pan |\n| Estimated right gap | 5.02% | About 5.02% |\n| Estimated travel | 15.53% | About 15.5% |\n| Recommended check | Project all 49 frames | Check curve overshoot and reproject all 49 |\n\nWe requested `openai.gpt-6.3-astra` in Codex CLI 0.177.3. For Claude we used the executable bundled with the [Claude Code extension for VS Code](/blog/claude-code-blender-mcp), version 2.1.353. It reported `us.anthropic.claude-opus-5-5`. Both clients received identical user text. Their system instructions and runtime settings differed. You can also try a separate [visual review with Astra](/blog/gpt-6-3-astra-blender) if you have frames instead of measurements.\n\n## Where the key actually lives\n\nAt frame 147, select **03 / Pan**. The camera has no animation action of its own in this file. Move up one level to **Pan / Control** and inspect Z Rotation. That yellow field holds the 3° key. Setting a fresh key on the child would leave the parent’s turn in place.\n\n![The Pan control is selected and its final Z rotation reads 2 degrees after the edit](ai-blender/cam-06.webp)\n\nWe applied the common angle once on a working copy, using a separate local MCP client and the [server configured for Codex](/blog/blender-mcp-codex-camera). The edit replaced the existing parent key. Claude’s answer needed that correction before use. Neither assistant edited the scene itself.\n\n## How close did the glass come?\n\nWe projected 79,830 evaluated vertices from 19 product meshes at each frame from 99 through 147 in Blender 5.3.1. The five lights and the 90 mm lens stayed fixed. We checked the earlier camera poses against the original through frame 99.\n\n| Endpoint | Minimum right gap | Travel across frame | Frames clearing both sides |\n| --- | --- | --- | --- |\n| 3.0° original | −2.7965% | 23.3080% | 30 of 49 |\n| 2.1° | 4.2445% | 16.3080% | 42 of 49 |\n| 2.0° proposed | 5.0254% | 15.5307% | 49 of 49 |\n| 1.9° | 5.8060% | 14.7536% | 49 of 49 |\n| 1.8° manual reference | 6.5863% | 13.9766% | 49 of 49 |\n\nAt 2.0°, the right gap measured **54.27 pixels**. The spare 0.27 pixel is a geometric estimate. Even a one-pixel trim on that side could eat it up. At 2.1°, frames 141–147 missed the target. [Download all 245 readings](/downloads/ai-blender/pan-measured.csv) to see where each curve crosses the line.\n\n## Which answer would I use?\n\nFor this exact brief, use Astra’s object name and the angle both models chose. Claude’s advice to inspect the curve handles is worth keeping. For a master that may be reframed, the 1.8° reference leaves about 71 pixels on the right and still clears the motion requirement.\n\nThe three stills show frame 147 only. These measurements say nothing about glare during playback or how easily someone can read the label on a phone. This one shot cannot rank the models for unrelated work. For a different test, take the [editable cup exercise](/blog/claude-3d-modeling-blender) and start with a [fresh scorecard](/downloads/ai-blender/Comparison.csv).",
+  "nextLesson": {
+    "slugs": [
+      "blender-camera-movement-product",
+      "gpt-6-3-astra-blender",
+      "blender-mcp-codex-camera"
+    ],
+    "question": "Check the key yourself",
+    "tip": "In the practice file, go to frame 147 and follow the camera to its parent in the Outliner.",
+    "anchor": "Open the three-camera exercise"
+  }
+}

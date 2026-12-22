@@ -1,0 +1,33 @@
+{
+  "id": 131,
+  "slug": "higgsfield-blender-plugin",
+  "keywordCategory": "3d-render",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "Higgsfield Blender Plugin — Check the Bridge Before Generating",
+  "metaTitle": "Higgsfield and Blender — Check the Plugin and Bridge",
+  "metaDescription": "Check the Higgsfield Blender plugin, MCP entry and Bridge separately. Verify the selected object and review the job quote before sending anything.",
+  "excerpt": "Check the Higgsfield Blender plugin, MCP entry and Bridge separately. Verify the selected object and review the job quote before sending anything.",
+  "image": "/blog/ai-blender/hg-cover.webp",
+  "imageAlt": "The Higgsfield server entry in the VS Code MCP list shows Connected",
+  "thumbnail": "/blog/ai-blender/hg-social.webp",
+  "thumbnailAlt": "The Higgsfield server entry in the VS Code MCP list shows Connected",
+  "nextLesson": {
+    "slugs": [
+      "blender-to-ai-video-seedance",
+      "blender-mcp-connection-errors",
+      "blender-ai-addons-agents-python"
+    ],
+    "question": "Prepare the reference before submitting a job",
+    "tip": "Move an unbranded blockout camera and inspect the gap between a foreground post and the product.",
+    "anchor": "Check the camera reference"
+  },
+  "topics": [
+    "Blender",
+    "Higgsfield",
+    "Connections"
+  ],
+  "category": "AI and Blender",
+  "readTime": "5 min read",
+  "content": "The green badge in this screenshot answers one question. Claude Code in VS Code could see an MCP entry called **higgsfield**. Could it read the name of a bottle selected in Blender? That takes a different check.\n\n![The higgsfield entry in the VS Code Claude Code MCP list with a green Connected badge](ai-blender/higgsfield-status.webp)\n\nOur separate command-line tool reported version 1.2.2. That number belongs to the command-line tool. We could not verify the Blender plugin version, a live Bridge session or a job quote from this screen. Here is how to check each part before sending any project material.\n\n## Pick the connection for your task\n\n| What you want to do | Where to start | Evidence to look for |\n| --- | --- | --- |\n| Work from a panel in Blender | [Higgsfield’s Blender plugin page](https://higgsfield.ai/plugins/blender) | The add-on is enabled in the Blender version you opened. |\n| Ask an assistant about the open scene | The Bridge setup on the plugin page | A tool can read the right object after you change the selection. |\n| Request an image or clip from chat | [Higgsfield’s MCP page](https://higgsfield.ai/mcp) | The tool describes the inputs, the output and the action that submits the job. |\n\nA generation tool may accept an image of a bottle without knowing anything about the file it came from. If you only need to inspect a Blender scene, compare the [Blender MCP setup options](/blog/blender-mcp-setup) before installing another integration.\n\n## Install the add-on in the copy of Blender you use\n\nOpen **Help → About Blender** and write down the version. Compare that with the supported builds listed on the plugin page. It is easy to install an add-on in one copy of Blender and then open the project in another.\n\n1. Get the archive from the publisher. Keep the ZIP intact and open a blank practice file.\n2. Follow the publisher’s instructions for the archive. If Blender offers an installation prompt when you drag the ZIP into the window, verify the add-on name and publisher before accepting.\n3. Open **Edit → Preferences → Add-ons**. Search for Higgsfield and check whether the entry is enabled. Expand it and record the plugin version if shown.\n4. Return to a 3D Viewport in the Layout workspace. Find the controls pictured in the instructions for your release. If you need an account, confirm which workspace will receive any assets before signing in.\n\nIf that panel is all you need, you can stop here. A separate chat connection is useful when you want the assistant to inspect or change something in the file.\n\n## Give Claude access to the scene\n\nUse the Bridge instructions for the client you actually run. Check whether your IDE supports the required connection and sign-in method. Get the server address from the publisher and compare it with the saved entry before making changes. A connector configured in one app may be absent from another.\n\nIn Claude Code in VS Code, open the MCP server details and look at the available tools. Find a read-only action for inspecting the scene or the active object. If you only see actions for generating media, leave them untouched.\n\n![A separate community Blender server in Claude Code lists get_scene_info among its available tools](ai-blender/ide-05.webp)\n\nThe second screenshot shows the **community Blender server** from our [Claude Code setup](/blog/claude-code-blender-mcp). It illustrates what a scene-reading tool looks like. The names and permissions on a Higgsfield connection can differ.\n\n## Test the selection without requesting media\n\nClose any client project and start in a disposable scene. Give the cube a made-up name containing a few digits. Give the light a different name. Keep both names out of the prompt and avoid sharing a screenshot that would reveal them.\n\n> Read the active object name from the connected Blender scene. Return the exact name and the tool you used. If you cannot inspect the selection, stop and say so. Do not run code, edit the scene, upload files or generate anything.\n\nSelect the cube, request a read, then select the light and ask for a fresh read. Check the tool activity and both replies against the Outliner.\n\n- **Both names match in order.** Record the client, tool and versions. You have evidence for that read operation.\n- **The first name appears twice.** Check the active object, open Blender instances and whether the second request made a fresh tool call.\n- **There is no read operation.** Stop the exercise. Check the connector and its permitted tools before granting broader access. Our [connection troubleshooting guide](/blog/blender-mcp-connection-errors) shows how to isolate a failed step.\n\n## What will the test cost?\n\nThe selection exercise does not request media. The assistant may still charge for a chat turn. Before any generation, check the account, model, duration, resolution, variant count and the total quoted credits for the proposed job. If the quote is missing, leave the job unsubmitted.\n\nFor a camera test, prepare a [simple Blender motion reference](/blog/blender-to-ai-video-seedance) first. It lets you judge the move before you decide whether generating a clip is worth the cost."
+}

@@ -1,0 +1,33 @@
+{
+  "id": 118,
+  "slug": "blender-alt-r-alt-s-not-working",
+  "keywordCategory": "3d-render",
+  "category": "AI and Blender",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "Blender Alt R or Alt S Not Working? Check the Mode Before Resetting Anything",
+  "topics": [
+    "Blender",
+    "Shortcuts",
+    "Camera control"
+  ],
+  "metaTitle": "Blender Alt R or Alt S Not Working? Check the Mode",
+  "metaDescription": "Check Blender shortcuts, object transforms and mesh edits. Find out why Alt R or Alt S behaves differently between the viewport and Edit Mode.",
+  "excerpt": "Check Blender shortcuts, object transforms and mesh edits. Find out why Alt R or Alt S behaves differently between the viewport and Edit Mode.",
+  "readTime": "5 min read",
+  "image": "/blog/ai-blender/keys-cover.webp",
+  "imageAlt": "Transform values before and after clearing rotation and scale",
+  "thumbnail": "/blog/ai-blender/keys-social.webp",
+  "thumbnailAlt": "Transform values before and after clearing rotation and scale",
+  "content": "If Alt S makes a bottle swell when you meant to restore its scale, press Esc while the operation is still active. If you already confirmed it, undo once and inspect the mesh. The shortcut can mean two different things in the very same window.\n\n## Identify the operation you actually want\n\nWith Blender’s default keymap, place the pointer over the 3D Viewport and read the mode in the top-left corner. Select a disposable cube to try the following checks.\n\n| Goal | Context | Command |\n| --- | --- | --- |\n| Reset the object’s ordinary rotation | Object Mode | Alt R |\n| Reset its ordinary scale to 1 on each axis | Object Mode | Alt S |\n| Move selected mesh vertices along their normals | Mesh Edit Mode | Alt S |\n\n![Blender shows Edit Mode at the top left and a selected cube mesh in orange with dimensions of 2.46 m](ai-blender/keys-edit-mode.webp)\n\nLook at the top left of this screenshot. **Edit Mode** explains why the sidebar shows a selection median where you expected to find rotation and scale. Press Tab to return to Object Mode before trying a reset.\n\nBlender documents [clearing object transforms](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/clear.html) separately from [Shrink/Fatten](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/transform/shrink-fatten.html). The second operation changes geometry. Check a curved shoulder closely if you applied it by accident.\n\n## Run a test with an obvious result\n\nIn a fresh scene, select the cube in Object Mode. Press R, Z, type 30 and press Enter. Then press S, type 2 and press Enter. Open the N sidebar and read the Item values. With the default cube you should see a Z rotation of 30° and three scale values of 2.\n\n1. Press Alt R. Check the rotation fields. The scale should remain at 2.\n2. Press Alt S. The scale fields should return to 1.\n3. If either shortcut fails, try the same operation from Object → Clear. If the menu works, check Preferences → Keymap for the operation and look for a conflicting shortcut or an operating system overlay.\n\n![Blender’s Item panel shows 30 degrees and scale 2 at the start, zero rotation after Alt R, then scale 1 and 2 m sides after Alt S](ai-blender/keys-clear.webp)\n\nRead the bottom row across the three panels. The cube starts 4 m tall and stays 4 m tall when the rotation clears. It drops to 2 m only when the scale clears. We checked Blender 5.3.1’s default shortcut assignments and ran the underlying commands on 21 December 2026. A custom keymap or a system shortcut can change what happens on your keyboard.\n\nIf the menu entry is missing, move the pointer back over the viewport and verify the current mode. An active text field or an unfinished transform can consume the next key you press.\n\n## The fields reset but the model still looks wrong\n\nTry the mistake on that same 2 m cube. Press Tab, select all vertices with A, then press Alt S. Type 0.4, leave the even offset option off and press Enter. Return to Object Mode and press Alt S again.\n\n![The selected mesh measures 2.46 m in Edit Mode and still measures 2.46 m after clearing object scale to 1](ai-blender/keys-mesh.webp)\n\nOur cube stayed **2.46 m** wide with every scale field at **1.000**. Each corner moved 0.4 m along a diagonal, so only part of that movement went into the width. To get the 2 m cube back, undo the Shrink/Fatten edit or reopen the original copy.\n\nA scale of 1 describes the current relationship between an object and its mesh. If somebody applied a scale earlier or made the mesh wider in Edit Mode, clearing the object’s scale won’t recover the original dimensions. Compare with a known measurement or an earlier file.\n\nA parent can rotate a bottle whose own rotation fields are zero. An animated transform can also return when you scrub. Check the hierarchy, animation curves, constraints and delta transforms before touching the rig. Clearing a parent can move every child in the shot.\n\n## Give an AI assistant the right evidence\n\nSend a screenshot showing the mode, selected object and Item values, plus the operation you expected. Ask for the likely command and a way to verify it without changing the asset. For a [question about a Blender setting](/blog/chatgpt-blender-workflow), a crop of the mode selector and Transform panel may be enough. Leave client names and file paths out of the image.\n\nIf all you wanted was a better angle on the label, leave the bottle alone and [move the inspection view](/blog/blender-free-camera-navigation). A reset on the product can spoil the composition in every camera.",
+  "nextLesson": {
+    "slugs": [
+      "blender-free-camera-navigation",
+      "blender-camera-movement-product",
+      "ai-for-blender"
+    ],
+    "question": "Need a better angle for the next edit?",
+    "tip": "Leave camera view and inspect the scene without changing the shot that will render.",
+    "anchor": "Check the viewport lock"
+  }
+}

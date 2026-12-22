@@ -1,0 +1,33 @@
+{
+  "id": 116,
+  "slug": "claude-3d-modeling-blender",
+  "keywordCategory": "3d-render",
+  "category": "AI and Blender",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "Can Claude Make 3D Models in Blender? Try a Measured Part",
+  "topics": [
+    "Blender",
+    "3D modeling",
+    "Models and export"
+  ],
+  "metaTitle": "Can Claude Make 3D Models in Blender? A Cup Test",
+  "metaDescription": "Give Claude a measured cup brief. Compare your Blender model against an editable reference with a 3 mm wall, a 4 mm base and an 86 mm cavity.",
+  "excerpt": "Give Claude a measured cup brief. Compare your Blender model against an editable reference with a 3 mm wall, a 4 mm base and an 86 mm cavity.",
+  "readTime": "5 min read",
+  "image": "/blog/ai-blender/cm-cover.webp",
+  "imageAlt": "The reference cup next to a section through its base and walls",
+  "thumbnail": "/blog/ai-blender/cm-social.webp",
+  "thumbnailAlt": "The reference cup next to a section through its base and walls",
+  "content": "Yes. With a suitable Blender connection, Claude can use Blender’s tools to construct and edit geometry. Give it a part whose dimensions you can check. An open pencil cup makes a useful test because the outside can look perfect even when the inside goes all the way through the floor.\n\n## Start with a drawing you can describe in one sentence\n\nMake a cylindrical cup 90 mm tall with a 72 mm outside diameter, a 66 mm opening and a 4 mm solid base. The walls should be straight. The opening stays clear.\n\nBefore going near Blender, calculate the two dimensions missing from the brief.\n\n- The side wall measures (72 − 66) ÷ 2 = **3 mm**.\n- The cavity measures 90 − 4 = **86 mm** deep.\n\nThose numbers give you a way to catch a convincing mistake. If an assistant interprets 66 mm as a radius, or measures the cavity from the bottom, the mismatch will show up in a cross-section.\n\n![The full pencil cup and a section cut through its centre showing the 3 mm side wall and 4 mm base in orange](ai-blender/studio-cup-comparison.webp)\n\n[Download the editable pencil cup](/downloads/ai-blender/studio-CupStudy.blend) to compare with your own attempt. Select the body in the CupStudy collection. In the Modifiers tab, disable the cavity modifier in the viewport for a moment. The opening should disappear. Turn the modifier back on.\n\nWe built this reference with a local Blender script on 21 December 2026. In Blender 5.3.1, the evaluated mesh measured 72 × 72 × 90 mm. The inner floor sat at Z = 4 mm and the mesh had zero non-manifold edges. The orange section comes from a temporary cut through the centre. The download keeps the cup whole. The Claude prompt below is a separate exercise. Slicing and a physical print are still untested.\n\n## Ask for a construction plan before allowing edits\n\n[Anthropic describes Blender’s connector](https://www.anthropic.com/news/claude-for-creative-work) as a natural-language interface to Blender’s Python API. Open [Claude Code in VS Code](/blog/claude-code-blender-mcp) with an empty practice folder. Ask for the scene units and object names. Review any proposed script before allowing execution. A response containing a script means you have a construction recipe. Verify that an object actually appears in Blender.\n\n> Read the scene unit settings. Explain how you would make a cup with the dimensions below in millimetres. Keep the base centred at the world origin, with its underside at Z = 0. Describe the outer surface, inner wall, floor and rim. Wait for my approval before creating anything.\n\nA useful plan might subtract a smaller cylinder from a larger one. The cutter should start at Z = 4 mm and extend above the 90 mm rim. A cutter ending at 94 mm clears the top and avoids putting both upper faces on exactly the same plane. Its full 90 mm length is different from the 86 mm cavity inside the cup.\n\nIf you have only [a screenshot and dimensions](/blog/chatgpt-blender-workflow), ask for the construction steps and check the numbers before running any suggested code. With [Codex connected to Blender](/blog/blender-mcp-codex-camera), use the same dimensions and ask for a list of objects it plans to create. Either way, compare the cavity depth in the file with your own calculation.\n\n## Build the plain version first\n\n> In a new collection named CupStudy, make the 72 mm diameter body from Z = 0 to 90 mm. Use a concentric 66 mm diameter cutter from Z = 4 to 94 mm. Use 96 sides on both cylinders and keep the Boolean Difference editable. Hide the cutter from the final render. Leave the rest of the scene untouched. Report the object names and measured dimensions. Do not export or save.\n\nHide the cutter in the viewport and inspect the cup from above. On an evaluated duplicate, make a temporary section through the centre. Compare the bottom edge with the orange strip in the reference. A thin opening through the bottom can be easy to miss from the top.\n\n## A render and a print have different failure modes\n\nFor a product image, rotate a broad reflection around the rim. If it breaks into visible bands, inspect the cylinder segments, shading and bevel. A small bevel may catch the light nicely. Check the wall again after adding it.\n\nFor printing, keep the editable master. On a separate evaluated copy, check the bottom, inner wall, rim and outside as one connected boundary. An open cup can still have a watertight wall. Filling the mouth would ruin the design. Use Blender’s [3D Print Toolbox](https://extensions.blender.org/add-ons/print3d-toolbox/) to inspect suspect geometry, then open the export in your slicer.\n\nConfirm that the slicer reports about 72 × 72 × 90 mm. Scrub up from the first layer. At roughly 4 mm the filled base should give way to a ring. If a solid disk continues almost to the rim, check the subtraction and the exported object before attempting [general mesh repair](/blog/mesh-repair).\n\nFor a soft sculpt or a mascot where the outline matters more than a measured cavity, [start from a visual reference instead](/blog/ai-3d-modeling-blender).",
+  "nextLesson": {
+    "slugs": [
+      "claude-code-blender-mcp",
+      "blender-mcp-codex-camera",
+      "ai-for-blender"
+    ],
+    "question": "Ready to try the cup brief?",
+    "tip": "Use a separate project folder for the exercise. Ask for the planned cuts before changing any geometry.",
+    "anchor": "Prepare a Claude Code project"
+  }
+}

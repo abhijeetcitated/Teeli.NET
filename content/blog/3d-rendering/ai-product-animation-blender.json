@@ -1,0 +1,33 @@
+{
+  "id": 130,
+  "slug": "ai-product-animation-blender",
+  "keywordCategory": "3d-render",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "AI Product Animation in Blender — Plan a 12-Second Vertical Ad",
+  "metaTitle": "Plan a 12-Second Blender Product Ad With AI",
+  "metaDescription": "Divide a 12-second vertical ad into 288 frames. Download a shot list and mark where the label must be legible before planning a Blender render.",
+  "excerpt": "Divide a 12-second vertical ad into 288 frames. Download a shot list and mark where the label must be legible before planning a Blender render.",
+  "image": "/blog/ai-blender/prod-cover.webp",
+  "imageAlt": "Four frames from an earlier amber bottle film used as storyboard references",
+  "thumbnail": "/blog/ai-blender/prod-social.webp",
+  "thumbnailAlt": "Four frames from an earlier amber bottle film used as storyboard references",
+  "nextLesson": {
+    "slugs": [
+      "ai-product-video-vs-blender",
+      "claude-blender-animation",
+      "blender-comfyui-product-background"
+    ],
+    "question": "Which frame needs a second take?",
+    "tip": "Put the product reference beside the shot and mark the first frame where a letter, edge or reflection changes.",
+    "anchor": "Use the accuracy sheet"
+  },
+  "topics": [
+    "Blender",
+    "Storyboards",
+    "Product studies"
+  ],
+  "category": "AI and Blender",
+  "readTime": "5 min read",
+  "content": "Reserve the last three seconds first. On a 24 fps timeline that gives you 72 frames to show the package, the name and one line of copy. You have nine seconds left to earn that close look.\n\n[Download the four-shot storyboard sheet](/downloads/ai-blender/shot-budget.csv). It opens with a proposed 1080 × 1920 cut for an amber serum bottle. Every row starts at “Proposed” so the editor can record who approved the artwork and which version they saw.\n\n## Approve one still before you plan the motion\n\n![The ORVÈNE studio bottle showing the glass shoulder, stepped collar, dropper and accent in the wordmark](ai-blender/amber-serum.webp)\n\nStart with the front photograph, the artwork and the dimensions you have permission to use. Add a side reference. On this bottle, the stepped collar, the glass shoulder and the accent above the È make useful checkpoints.\n\nPlace the front photo and a neutral Blender render beside each other at the same height. Compare the width of the cap, the gap between shoulder and print, and the apparent fill level. If you started with a [generated mesh](/blog/ai-3d-modeling-blender), look underneath the base and behind the cap as well. Save the agreed still with its artwork version. Keep that reference open while you block out the ad.\n\n## Budget every frame\n\nTwelve seconds at 24 fps gives you 288 frames, counting from one. The table includes both ends of each shot. Use straight cuts while testing the timing.\n\n| Frames | Time | Direction | Where to cut |\n| --- | --- | --- | --- |\n| 1–48 | 2 s | Move a soft reflection across the metal collar. | The seam catches the light. |\n| 49–120 | 3 s | Pull back to reveal the shoulder and the whole bottle. | The base settles into view. |\n| 121–216 | 4 s | Turn through a shallow arc and return to the front. | The last letter clears the reflection. |\n| 217–288 | 3 s | Hold the approved view with room for copy. | End after the reading interval. |\n\nIn Blender, set the start and end frames to 1 and 288. Place timeline markers at 1, 49, 121 and 217. Try a rough edit with one still per shot, using each row’s duration. Put the actual length of your copy on the last still. Check it on a phone with the destination app’s controls visible. If a button covers the product name, reframe the still now.\n\n![Frames 31, 91, 157 and 288 from an earlier ORVÈNE export show two close-ups, a turn and the full bottle](ai-blender/previous-cut.webp)\n\nThese four frames come from the [earlier Rodin film](/blog/blender-product-animation-rodin). That export also runs for 288 frames. Its shots begin at 1, 61, 121 and 193. At frame 91 the collar reads clearly while the bottom of the label sits outside the picture. At frame 288 the entire bottle fits.\n\nThe new storyboard moves the last cut from 193 to 217, giving the turn an extra second. The cost is one second less for the final view. If the copy takes more than three seconds to read, restore that second or shorten the line. The new timing is a planning exercise. The stills document the earlier edit.\n\n## Give the assistant one bounded job\n\nSend a permitted copy of the shot list and the first and last frame of each shot. Ask for a list of changes you can accept or reject individually.\n\n> Find the first frame where a viewer should be able to read the whole product name. Flag any cut, glare or camera move that gets in the way. For each problem give me one frame to inspect and one change to try. Keep frames 217–288 free for reading.\n\nIf the assistant asks for a longer reveal, make it identify which shot loses those frames. If the trouble is a bright stripe, [move an area light](/blog/blender-ai-lighting-render) before rebuilding the camera move. For a short practice turn, try the [72-frame animation exercise](/blog/claude-blender-animation).\n\n## Choose where generated imagery belongs\n\nA changing wall can be prepared as a [separate background plate](/blog/blender-comfyui-product-background). Inspect the result through the shoulder of the bottle. Clear glass can still show the old set even when the outer silhouette looks right.\n\nFor a more experimental shot, make a [simple camera reference](/blog/blender-to-ai-video-seedance) first. Before handing off footage, confirm the service can accept the material, that you have permission to send it and that the quoted job fits the budget.\n\n## Deliver a cut someone can revise\n\nWatch once with the sound off. Ask someone else to write down the name. Inspect the first frame after each cut and use the [accuracy sheet](/blog/ai-product-video-vs-blender) on the four-second turn.\n\nHand over the storyboard, approved still, editable scene, linked artwork and a list of generated layers with their sources. In the sheet, record the reviewer and approval frame for each shot. If the wording changes, those rows tell the editor exactly which approvals to reopen."
+}

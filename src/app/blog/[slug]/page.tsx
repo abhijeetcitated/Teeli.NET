@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       type: 'article',
+      locale: post.language === 'de-DE' ? 'de_DE' : 'en_US',
       url,
       title,
       description,
@@ -113,12 +114,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const nodes = parseMarkdownToAST(post.content);
   const project = post.projectFiles;
   const film = project?.portraitFilm;
-  const relatedPosts = getRelatedBlogPosts(slug, 3);
+  const lesson = post.nextLesson;
+  const [nextPost, ...furtherReading] = (lesson?.slugs ?? [])
+    .map(getBlogPostBySlug)
+    .filter((item): item is NonNullable<typeof item> => Boolean(item && item.slug !== slug));
+  const relatedPosts = nextPost ? furtherReading : getRelatedBlogPosts(slug, 3);
   const published = isoDate(post.date);
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
-      <article className="max-w-3xl">
+      <article lang={post.language} className="max-w-3xl">
         {film ? <link rel="preload" as="image" href={film.poster} fetchPriority="high" /> : null}
         <Breadcrumb
           prefetch={film ? false : undefined}
@@ -134,9 +139,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {post.title}
           </h1>
           <p className="mt-4 text-sm text-zinc-600">
-            By <span className="font-semibold text-zinc-700">{post.author}</span>
+            {post.language === 'de-DE' ? 'Von' : 'By'} <span className="font-semibold text-zinc-700">{post.author}</span>
             {' · '}
-            <time dateTime={published}>{post.date}</time>
+            <time dateTime={published}>{post.language === 'de-DE' && published ? new Date(published).toLocaleDateString('de-DE', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }) : post.date}</time>
             {project && post.dateModified ? (
               <> · Updated <time dateTime={post.dateModified}>{new Date(post.dateModified).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })}</time></>
             ) : null}
@@ -196,18 +201,24 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         ) : null}
 
-        <PostBody nodes={nodes} deferSections={!!film} />
+        <PostBody tocTitle={post.language === 'de-DE' ? 'In diesem Artikel' : undefined} nodes={nodes} deferSections={!!film} />
 
         <PostFAQ faq={post.faq} />
 
         {project ? (
           <a href="#project-files" className={textLink}>Back to the project downloads ↑</a>
         ) : (
-          <CTASection />
+          lesson && nextPost && nextPost.slug === lesson.slugs[0] ? (
+            <section className="mt-12 rounded-xl border border-zinc-200 bg-zinc-50 p-6" aria-labelledby="next-lesson">
+              <h2 id="next-lesson" className="text-2xl font-bold tracking-tight text-zinc-900">{lesson.question}</h2>
+              <p className="my-4 leading-relaxed text-zinc-700">{lesson.tip}</p>
+              <Link href={'/blog/' + nextPost.slug} className={textLink}>{lesson.anchor} →</Link>
+            </section>
+          ) : <CTASection />
         )}
       </article>
 
-      <RelatedPosts posts={relatedPosts} />
+      <RelatedPosts heading={post.language === 'de-DE' ? 'Weitere Artikel auf Englisch' : undefined} posts={relatedPosts} />
 
       {postSchemas(post).map((schema, i) => (
         <script

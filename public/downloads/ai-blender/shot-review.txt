@@ -1,0 +1,32 @@
+TEELI   /   21 December 2026   /   ORVÈNE
+One measurement-only request per client. No model used a tool. The same user text was sent to both. Client instructions and overhead may differ.
+SHA-256 of the UTF-8 user request (LF, no trailing line break added)
+30a7ecf05e095a47f984c942938dcfce1ce5ef47e4455ec48c73fed731ccac8d
+
+REQUEST
+This is a single-attempt Blender shot review. Use only the supplied measurements. Do not call tools, inspect files or edit anything. For a 1080 x 1920 shot (90 mm lens), the product and lights are fixed. Camera 03 / Pan rotates in place on the parent Pan / Control. Only its final Z rotation key may change. The original keys at frame 99 and 147 are 0 and +3 degrees, with monotone easing. Measurements from projecting all visible product mesh vertices are percentages of full frame width. A negative margin means clipping.
+Frame 99, Z 0.0, left 20.5919, right 20.5917, wordmark right 27.1285.
+Frame 123, Z 1.5, left 32.2179, right 8.9257, wordmark right 15.5366.
+Frame 147, Z 3.0, left 43.8197, right -2.7965, wordmark right 3.8980.
+Choose one positive endpoint key in degrees, rounded to one decimal, to keep as much motion as possible. At all 49 frames both product side margins must be at least 5.0 percent. Its centre must move at least 10.0 percent of frame width to the right from 99 to 147. Preserve the opening, lens, geometry, lights and position. First line exactly 'Z = X.X degrees' with your number. In at most 95 further words give the control, estimated right margin, centre travel, why the label alone misleads, and what to verify in Blender. No claims of running Blender.
+
+RESPONSE A    Codex CLI 0.177.3    requested openai.gpt-6.3-astra
+Z = 2.0 degrees
+
+Change only the frame 147 Z rotation key on **Pan / Control**, preserving frame 99 and the existing easing. Estimated final right margin is **5.02%**, with **15.53%** rightward centre travel. This is the largest estimated safe one-decimal endpoint. The wordmark alone misleads because it remains visible even when the product silhouette clips. In Blender, verify projected product mesh margins on all 49 frames, especially frame 147 given the narrow clearance, and confirm centre travel exceeds 10%.
+
+RESPONSE B    VS Code Claude Code bundled executable 2.1.353    reported us.anthropic.claude-opus-5-5
+Z = 2.0 degrees
+
+**Control:** Change only the frame 147 Z‑rotation key on Camera 03 / Pan, from 3.0 to 2.0. Leave the frame 99 key at 0.
+
+**Estimated right margin:** about 5.02% at frame 147. A quadratic fit puts the 5% limit near 2.003°.
+
+**Centre travel:** about 15.5% to the right, from 50.0 to 65.5.
+
+**Why the label misleads:** The wordmark sits inside the product edge. At 2.0° its right margin is about 11.7%. Judged by the label alone, about 2.8° would seem acceptable, but the product would clip.
+
+**Verify in Blender:** Check that the F‑curve handles are clamped with no overshoot. Then re‑project the mesh at all 49 frames, using the 1080×1920 sensor fit.
+
+MEASUREMENT
+Blender 5.3.1. Applied the shared 2.0 degree suggestion once through the configured local MCP server, on the parent Pan / Control. The model responses above are unedited. No end-to-end automated comparison or visual grading was attempted. See pan-measured.csv for the projections.

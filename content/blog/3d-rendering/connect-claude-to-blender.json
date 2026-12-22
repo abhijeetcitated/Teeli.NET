@@ -1,0 +1,33 @@
+{
+  "id": 123,
+  "slug": "connect-claude-to-blender",
+  "keywordCategory": "3d-render",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "Can Claude Code See Your Open Blender Scene? Check Two Object Names",
+  "metaTitle": "Claude Code and Blender — Test a Live Scene Read",
+  "metaDescription": "Verify Blender selection in Claude Code for VS Code. Compare the active object with the selection and use two real tool responses to spot stale data.",
+  "excerpt": "Verify Blender selection in Claude Code for VS Code. Compare the active object with the selection and use two real tool responses to spot stale data.",
+  "image": "/blog/ai-blender/cl-cover.webp",
+  "imageAlt": "Blender’s community add-on beside the selected Light in the Outliner",
+  "thumbnail": "/blog/ai-blender/cl-social.webp",
+  "thumbnailAlt": "Blender’s community add-on beside the selected Light in the Outliner",
+  "nextLesson": {
+    "slugs": [
+      "claude-code-blender-mcp",
+      "blender-mcp-connection-errors",
+      "blender-ki-claude-verbinden"
+    ],
+    "question": "Need to keep the setup inside one folder?",
+    "tip": "Use a practice directory and identify the scope of the server entry before sharing your setup.",
+    "anchor": "Check the Claude Code project settings"
+  },
+  "topics": [
+    "Blender",
+    "Claude Code",
+    "Connections"
+  ],
+  "category": "AI and Blender",
+  "readTime": "4 min read",
+  "content": "Blender reported `active Opal-6902` and `selected none` in the same reply. A minute spent distinguishing those two fields can save you from asking Claude Code to edit the wrong part of a model.\n\nTry the check in a practice scene with a cube and a light. You can leave the file unsaved. The only thing the assistant needs to tell you is what changed when you clicked in Blender.\n\n## Find the scene tool in VS Code\n\nThis exercise uses the [community MCP for Blender add-on](https://github.com/ahujasid/mcp-for-blender). If you haven't connected it yet, follow the [Claude Code project setup](/blog/claude-code-blender-mcp) first. Use a separate practice environment and close confidential projects. The add-on can execute code, so inspect each tool request before allowing it.\n\nIn the Claude Code panel in VS Code, enter `/mcp`. Open the Blender server, then choose **View tools**. In our setup the server was called `blender`. Yours might be `blender-practice` if you followed the project setup.\n\n![The Blender server in Claude Code for VS Code with a Connected badge and View tools below its controls](ai-blender/ide-04.webp)\n\nFind `get_scene_info` in the expanded list. If it is missing, check which server you opened. A green connection badge alone tells you very little about the contents of the Blender window.\n\n![The tool list in Claude Code includes get_scene_info](ai-blender/ide-05.webp)\n\n## Read the active object and selection separately\n\n1. In Blender, switch to Object Mode. Select the cube, press **F2** and invent a name. Keep it out of your prompt, the filename and any screenshot you share.\n2. Click the renamed cube once in the Outliner. Check that it is the only object highlighted.\n3. Return to Claude Code. Try the following request and inspect the tool it proposes.\n\n> Call get_scene_info once on the Blender server. Report the scene name, mode, active object and selected objects as separate fields. Mark any missing field as unavailable. Stop if the tool fails. Do not run Python, render, edit or save.\n\nFor this exercise, decline a request to run `execute_blender_code`. If your version returns only an inventory, you can check whether the new name exists, but you still lack evidence that the assistant can identify your selection.\n\nNow click **Light** in Blender without holding Shift. Ask for one fresh call with the same fields. Both objects still exist. A list of every mesh in the scene could stay exactly the same.\n\n![Light is selected in the Blender Outliner while the renamed mesh Opal-6902 remains in the collection](ai-blender/mcp-04.webp)\n\n## What the two records tell you\n\nOur [saved scene reads](/downloads/ai-blender/scene-checks.json) include two entries from the command registered for Claude Code. We inspected the tool list in VS Code, then ran that command through an independent MCP client with Blender 5.3.1 on 21 December 2026. The prompt above is an exercise for your own session. These values came directly from the tool.\n\n| Record | Active object | Selected objects |\n| --- | --- | --- |\n| claude-read | Opal-6902 | none |\n| claude-light | Light | Light |\n\nIn the first record the tool still had a name for the active object even though it reported no selection. If you explicitly selected the cube in your own test, expect to see it in the selection too. Treat an unexpected empty selection as a reason to stop and check Blender.\n\nIn the second record both fields agreed with the Outliner. The object count stayed at one mesh, one light and one camera throughout. This is why a change of selection makes a better test than asking how many objects are in a new scene.\n\n## When the reply keeps naming the cube\n\nOpen the newest tool result. If the result says `Light` but the answer mentions the cube, you have a reading error to resolve in the conversation. If the result itself still lists the old selection, check that the requested tool ran again and that only your practice instance of Blender is listening. The [Blender MCP troubleshooting guide](/blog/blender-mcp-connection-errors) covers a stopped listener and a version warning we encountered.\n\nOne last distinction matters for animation. Selecting a camera in the Outliner tells you which object you can edit. The scene can render through a different camera. In the [three-camera exercise](/blog/blender-camera-movement-product), check the timeline marker at frame 99 before touching a rotation key.\n\nWhen the check is complete, click **Disconnect** in the Blender sidebar. You can discard the unsaved practice scene."
+}

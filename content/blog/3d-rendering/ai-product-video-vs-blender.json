@@ -1,0 +1,33 @@
+{
+  "id": 133,
+  "slug": "ai-product-video-vs-blender",
+  "keywordCategory": "3d-render",
+  "date": "Dec 22, 2026",
+  "author": "TEELI Team",
+  "title": "AI Product Video vs Blender — How to Check a Four-Second Shot",
+  "metaTitle": "AI Video vs Blender — A Product Accuracy Test",
+  "metaDescription": "Compare two product clips against one approved reference. Download a 96-frame scorecard and check the label, silhouette, colour and reflections.",
+  "excerpt": "Compare two product clips against one approved reference. Download a 96-frame scorecard and check the label, silhouette, colour and reflections.",
+  "image": "/blog/ai-blender/c5-cover.webp",
+  "imageAlt": "The final letter on a cylindrical bottle disappears at 43° and returns at 18°",
+  "thumbnail": "/blog/ai-blender/c5-social.webp",
+  "thumbnailAlt": "The final letter on a cylindrical bottle disappears at 43° and returns at 18°",
+  "nextLesson": {
+    "slugs": [
+      "blender-comfyui-product-background",
+      "blender-to-ai-video-seedance",
+      "ai-product-animation-blender"
+    ],
+    "question": "Keep the label and change the set",
+    "tip": "An opaque object makes it easier to see where the original print ends and the replacement background starts.",
+    "anchor": "Check an opaque composite"
+  },
+  "topics": [
+    "Blender",
+    "Product accuracy",
+    "Product studies"
+  ],
+  "category": "AI and Blender",
+  "readTime": "4 min read",
+  "content": "Look at the top image and try to read the last letter of ORVÈNE. Did somebody change the label?\n\n![Two views of the same curved print. The final E slips out of sight at 43 degrees and comes back at 18 degrees.](ai-blender/letter-at-frame-25.webp)\n\nThe print is identical. At 43° the bottle has turned far enough to hide the last E. Turn it back to 18° and the letter reappears. You can repeat the change in the practice file from our [Rodin bottle project](/blog/blender-product-animation-rodin).\n\nThat distinction matters when choosing between an AI product video and a Blender render. If the face of the bottle stays in view and an E turns into an F, the visible artwork has changed. If a correct letter slips around the side, the camera or product angle needs work. A reviewer who writes “fix the logo” leaves the editor guessing which job to do.\n\n## Choose the method shot by shot\n\nFor a close-up where the packaging has to match a real product, start with a verified model, a photograph or approved footage. A generated clip can be useful for a moving background, particularly when the product hides the wall behind it.\n\n| Shot | First choice | What would change the decision? |\n| --- | --- | --- |\n| Ingredients or a volume marking | Approved print on a controlled surface | A curved panel can hide the fine print. Turn it toward the lens or cut closer. |\n| Reveal from the back | A model checked against rear photographs | With only a front photo, get another view before promising the reverse. |\n| Light crossing a studio wall | A separate background plate | Clear glass may retain the old wall in its reflections and refraction. |\n| Six cap colours | A shared Blender scene with six material variants | Check contrast and hue against the approved sample for each variant. |\n\n![An opaque tin rendered separately, a studio background with a contact shadow and the finished composite](ai-blender/tin-layers.webp)\n\nThis tin uses a prepared studio background and a transparent product layer. The [ComfyUI compositing exercise](/blog/blender-comfyui-product-background) lets you inspect where the two meet. Try replacing only the wall before paying to recreate an entire shot.\n\n## Run a fair comparison on one product\n\nUse the same cleared artwork, dimensions, crop and time allowance. Write down any inputs that only one workflow can accept. Give both operators the same brief.\n\n> Make a four-second vertical shot of the sealed bottle. Start square to the label, move slightly right, then settle. Hold the final second for reading. Keep the cap, printed name and base visible throughout. Preserve the package design.\n\nIf the AI operator starts with a [Blender camera reference](/blog/blender-to-ai-video-seedance), include the work of making that reference in the AI-assisted take. Keep the first attempt and the preferred version from each route. Set a limit on revisions before you see the results.\n\n[Download the 96-frame comparison sheet](/downloads/ai-blender/accuracy-96.csv). The score cells are deliberately blank. The two bottle views above come from Blender. We have no matching generated take to score against them.\n\n## Review at phone size and frame by frame\n\nAsk someone to name the product after one uninterrupted playback. Then hide the method names, call the takes A and B and open the approved still beside them.\n\n1. At 24 fps, use rows 1–96 for four seconds. If your editor starts at frame zero, subtract one from the sheet’s row number to find the frame in the editor.\n2. In each take, check the cap, label, fill line, base and shadow. Enter **pass**, **revise** or **unclear**. A reflection that hides text deserves a note even if the spelling underneath is correct.\n3. Inspect every frame in rows 73–96. Those 24 frames are the promised reading interval. A single altered letter during that hold is enough to send the shot back.\n4. Give the editor a repair instruction. For example, “B, frames 80–82, highlight crosses the final E. Move the reflection off the print and keep the bottle still.” This is a sample note for the sheet.\n\nCompare working time, render time, generation charges, rejected attempts and manual fixes separately. A faster first draft has little value if the next package revision requires starting over.\n\nIf the print is intact and the last letter disappears around the curve, [reduce the turn or adjust the camera](/blog/blender-camera-movement-product). For a longer sequence, carry the approved reading interval into the [12-second storyboard](/blog/ai-product-animation-blender) so a later edit cannot quietly cut it short."
+}

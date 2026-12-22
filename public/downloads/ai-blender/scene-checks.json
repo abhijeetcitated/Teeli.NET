@@ -1,0 +1,16 @@
+{
+  "codex-read": "Scene 'TEELI   /   Connection check' | 1 camera, 1 light, 1 mesh | active Opal-6902 | selected none | mode OBJECT",
+  "codex-light": "Scene 'TEELI   /   Connection check' | 1 camera, 1 light, 1 mesh | active Light | selected Light | mode OBJECT",
+  "claude-read": "Scene 'TEELI   /   Connection check' | 1 camera, 1 light, 1 mesh | active Opal-6902 | selected none | mode OBJECT",
+  "claude-light": "Scene 'TEELI   /   Connection check' | 1 camera, 1 light, 1 mesh | active Light | selected Light | mode OBJECT",
+  "claude-recovery": "Scene 'TEELI   /   Connection check' | 1 camera, 1 light, 1 mesh | active Kiwi-4551 | selected Kiwi-4551 | mode OBJECT",
+  "stopped": "Error getting scene info: Could not connect to Blender at localhost:9876",
+  "Codex live tool": [
+    "Scene 'TEELI   /   Connection check' | 1 camera, 1 light, 1 mesh | active Kiwi-4551 | selected Kiwi-4551 | mode OBJECT",
+    "Scene 'TEELI   /   Connection check' | 1 camera, 1 light, 1 mesh | active Light | selected Light | mode OBJECT"
+  ],
+  "Lab extension": [
+    "Papaya-7284 / MESH",
+    "Light / LIGHT"
+  ]
+}

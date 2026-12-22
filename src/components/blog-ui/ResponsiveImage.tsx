@@ -24,7 +24,7 @@ export default function ResponsiveImage({
 }: ResponsiveImageProps) {
   const path = src.split(/[?#]/)[0];
   // Keep the prepared lab captures and product lettering sharp through a single compression pass.
-  const prepared = path.startsWith('/blog/repair-lab/') || path.startsWith('/blog/orvene/');
+  const prepared = path.startsWith('/blog/repair-lab/') || path.startsWith('/blog/orvene/') || path.startsWith('/blog/ai-blender/');
   const optimisable = src.startsWith('/') && RASTER.test(path) && !prepared;
 
   if (!optimisable) {

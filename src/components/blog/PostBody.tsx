@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import preparedImages from '@/lib/ai-blender-images.json';
 import type { ContentNode } from '@/lib/markdown-parser';
 import { textLink } from '@/components/homepage/styles';
 import Callout from '@/components/blog-ui/Callout';
@@ -11,6 +12,9 @@ import VideoPlayer from '@/components/blog-ui/VideoPlayer';
 
 // Server-rendered article body: turns the markdown AST from src/lib/markdown-parser.ts into light-theme HTML.
 // Everything here ends up in the initial HTML; there is no client JS.
+
+const imageSizes: Record<string, { width: number; height: number }> = preparedImages;
+const localDownload = /^\/downloads\/(?:[\w-][\w.-]*\/)*[\w-][\w.-]*$/;
 
 const paragraph = 'mb-5 text-[17px] leading-[1.7] text-zinc-800 sm:text-lg';
 const listItem = 'pl-1 text-[17px] leading-[1.7] text-zinc-800 sm:text-lg';
@@ -42,22 +46,31 @@ export function renderInline(text: string): ReactNode {
         </code>,
       );
     } else if (linkText !== undefined && href !== undefined) {
-      parts.push(
-        href.startsWith('/') ? (
-          <Link key={key++} href={href} className={textLink}>
-            {renderInline(linkText)}
-          </Link>
-        ) : (
-          <a
-            key={key++}
-            href={href}
-            className={textLink}
-            {...(/^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          >
+      if (href.startsWith('/downloads/')) {
+        // Never send file downloads through the client-side router.
+        parts.push(localDownload.test(href) ? (
+          <a key={key++} href={href} download className={textLink}>
             {renderInline(linkText)}
           </a>
-        ),
-      );
+        ) : linkText);
+      } else {
+        parts.push(
+          href.startsWith('/') ? (
+            <Link key={key++} href={href} className={textLink}>
+              {renderInline(linkText)}
+            </Link>
+          ) : (
+            <a
+              key={key++}
+              href={href}
+              className={textLink}
+              {...(/^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {renderInline(linkText)}
+            </a>
+          ),
+        );
+      }
     } else if (em !== undefined) {
       parts.push(<em key={key++}>{renderInline(em)}</em>);
     }
@@ -111,10 +124,10 @@ function localFileExists(src: string): boolean {
   }
 }
 
-function TableOfContents({ headings }: { headings: { id: string; text: string }[] }) {
+function TableOfContents({ headings, title }: { title: string; headings: { id: string; text: string }[] }) {
   return (
-    <nav aria-label="On this page" className="my-8 rounded-xl border border-zinc-200 bg-zinc-50 p-5">
-      <p className="text-sm font-semibold text-zinc-900">On this page</p>
+    <nav aria-label={title} className="my-8 rounded-xl border border-zinc-200 bg-zinc-50 p-5">
+      <p className="text-sm font-semibold text-zinc-900">{title}</p>
       <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15px] text-zinc-700">
         {headings.map((h) => (
           <li key={h.id}>
@@ -137,14 +150,14 @@ function isListNode(node: ContentNode): node is ListNode {
   return node.type === 'icon-list-item' || node.type === 'icon-bullet' || node.type === 'icon-numbered';
 }
 
-function renderNode(node: ContentNode, key: number, headings: { id: string; text: string }[]): ReactNode {
+function renderNode(node: ContentNode, key: number, headings: { id: string; text: string }[], tocTitle: string): ReactNode {
   switch (node.type) {
     case 'h1':
       // The page header renders the post title as the only <h1>.
       return null;
 
     case 'toc-marker':
-      return headings.length >= 3 ? <TableOfContents key={key} headings={headings} /> : null;
+      return headings.length >= 3 ? <TableOfContents title={tocTitle} key={key} headings={headings} /> : null;
 
     case 'h2':
       return (
@@ -162,6 +175,13 @@ function renderNode(node: ContentNode, key: number, headings: { id: string; text
         <h3 key={key} id={node.id} className="mb-3 mt-8 scroll-mt-20 text-xl font-bold text-zinc-900">
           {renderInline(node.text)}
         </h3>
+      );
+
+    case 'code-block':
+      return (
+        <pre key={key} className="mb-6 max-w-full overflow-x-auto rounded-xl bg-zinc-900 p-4 text-sm leading-6 text-zinc-100">
+          <code>{node.text}</code>
+        </pre>
       );
 
     case 'paragraph':
@@ -223,7 +243,8 @@ function renderNode(node: ContentNode, key: number, headings: { id: string; text
           <ResponsiveImage
             src={node.src}
             alt={node.alt}
-            height={node.src === '/blog/orvene/bottle-cutaway.webp' ? 967 : undefined}
+            width={imageSizes[node.src]?.width}
+            height={imageSizes[node.src]?.height ?? (node.src === '/blog/orvene/bottle-cutaway.webp' ? 967 : undefined)}
           />
         </figure>
       );
@@ -290,7 +311,7 @@ function renderList(nodes: ListNode[], key: number): ReactNode {
   );
 }
 
-export default function PostBody({ nodes, deferSections = false }: { nodes: ContentNode[]; deferSections?: boolean }) {
+export default function PostBody({ nodes, deferSections = false, tocTitle = 'On this page' }: { tocTitle?: string; nodes: ContentNode[]; deferSections?: boolean }) {
   const headings = nodes
     .filter((n): n is Extract<ContentNode, { type: 'h2' }> => n.type === 'h2')
     .map((n) => ({ id: n.id, text: plainText(n.text) }));
@@ -315,7 +336,7 @@ export default function PostBody({ nodes, deferSections = false }: { nodes: Cont
       }
       out.push(renderList(group, i));
     } else {
-      out.push(renderNode(node, i, headings));
+      out.push(renderNode(node, i, headings, tocTitle));
     }
   }
 

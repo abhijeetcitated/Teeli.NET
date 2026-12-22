@@ -1,0 +1,25 @@
+TEELI / ORVÈNE camera note / 21 Dec 2026
+Blender 5.3.1 • Perspective • 90 mm • Square pixels
+Camera  03   /   Pan
+Control  Pan   /   Control
+Full output  1080 x 1920  •  Scene preview  50%
+Original shot  Frames 99 to 147
+
+The bottle stays fixed. The camera turns on its parent.
+The table shows the space on the right in percent of frame width.
+A negative value means geometry crosses the frame boundary.
+
+Frame   Parent Z    Bottle     Wordmark
+99      0.0 deg   20.5917%  27.1285%
+123     1.5 deg    8.9257%  15.5366%
+147     3.0 deg   -2.7965%   3.8980%
+
+Only these three frames were sampled for this note. Measurements
+come from projected mesh vertices, not a guess from cropped pixels.
+
+Question to ask
+Suggest one change to the final key of Pan / Control that keeps
+the bottle at least 5% inside both sides throughout the pan.
+Keep the opening key, camera position, focal length, object and
+lighting fixed. Explain how to check the proposed change in Blender.
+Do not assume unsampled frames passed.
