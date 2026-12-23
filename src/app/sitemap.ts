@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: '2026-12-20' },
     { url: `${baseUrl}/blog`, lastModified: newestPost },
+    { url: baseUrl + '/labs/vortex-92', lastModified: '2026-12-23' },
     { url: `${baseUrl}/docs`, lastModified: SITE_UPDATED },
     { url: `${baseUrl}/company/about`, lastModified: SITE_UPDATED },
     { url: `${baseUrl}/contact`, lastModified: SITE_UPDATED },

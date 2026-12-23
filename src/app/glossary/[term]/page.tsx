@@ -218,6 +218,9 @@ export default async function GlossaryTermPage({
                   <a href={handout} download className={secondaryButton}>
                     Download the one-page guide (PDF)
                   </a>
+                  <Link prefetch={false} href="/labs/vortex-92" data-step="vortex_lab" className={secondaryButton}>
+                    Try the wheel challenge
+                  </Link>
                   <details className="min-w-0 text-sm text-zinc-700">
                     <summary className={`${textLink} cursor-pointer py-3`}>Cite this diagram</summary>
                     <p className="max-w-lg select-all rounded-lg bg-zinc-50 p-3 leading-relaxed [overflow-wrap:anywhere]">
