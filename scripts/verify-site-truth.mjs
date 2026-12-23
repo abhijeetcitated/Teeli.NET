@@ -56,6 +56,7 @@ const LIGHTING_POSTS = [
 ];
 // Retired routes → permanent (308) redirect target.
 const RETIRED = {
+  '/blog/rendered-floor-plan-definition-benefits-workflow-2025': '/blog/rendered-floor-plan-definition-benefits-workflow-2027',
   '/blog/realistic-rooms-techniques-lighting-composition-realistic-renders-2025': LIGHTING_GUIDE,
   '/login': 'https://app.teeli.net/login',
   '/signup': 'https://app.teeli.net/signup',
