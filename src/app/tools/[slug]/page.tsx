@@ -195,7 +195,12 @@ export default async function ToolDetailPage({
             </ExampleActions>
           )}
 
-          <div className="mt-12 max-w-4xl space-y-14">
+          <div
+            className="mt-12 max-w-4xl space-y-14"
+            style={tool.slug === 'fix-non-manifold-stl'
+              ? { contentVisibility: 'auto', containIntrinsicSize: 'auto 2600px' }
+              : undefined}
+          >
             {tool.layout ? (
               tool.layout.map((section) => <LayoutSection key={section.id} tool={tool} section={section} />)
             ) : (
