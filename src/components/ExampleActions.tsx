@@ -5,7 +5,7 @@ import { trackEvent } from '@/lib/analytics-ga4';
 
 // These are interactions with an example. Never count them as completed repairs or confirmed downloads.
 export default function ExampleActions({ example, children }: {
-  example: 'floor_plan' | 'vortex';
+  example: 'floor_plan' | 'vortex' | 'edge_count';
   children: ReactNode;
 }) {
   return (
@@ -21,6 +21,8 @@ export default function ExampleActions({ example, children }: {
         const link = event.target.closest('a');
         if (link?.hasAttribute('download')) {
           trackEvent('example_download_click', { example, asset: link.pathname.split('.').pop() });
+        } else if (link?.dataset.step) {
+          trackEvent('glossary_next_step', { example, step: link.dataset.step });
         } else if (link?.dataset.view) {
           trackEvent('example_image_open', { example, view: link.dataset.view });
         }
