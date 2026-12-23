@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ExampleActions from '@/components/ExampleActions';
 import Footer from '@/components/FooterOptimized';
 import GlossaryMarkdown from '@/components/glossary/GlossaryMarkdown';
 import ResponsiveImage from '@/components/blog-ui/ResponsiveImage';
@@ -41,10 +42,14 @@ export async function generateMetadata({
       type: 'article',
       // Only the revision date is known for these terms.
       modifiedTime: data.updatedDate,
+      ...(data.diagram && {
+        images: [{ url: data.diagram.src, width: data.diagram.width, height: data.diagram.height, alt: data.diagram.alt }],
+      }),
       authors: [data.author.name],
     },
     twitter: {
       card: 'summary_large_image',
+      ...(data.diagram && { images: [data.diagram.src] }),
       title: data.metaTitle,
       description: data.metaDescription,
     },
@@ -75,6 +80,7 @@ export default async function GlossaryTermPage({
   const publishedSlugs = new Set(getAllGlossaryTerms().map((t) => t.slug));
   const relatedTerms = data.relatedTerms.filter((t) => publishedSlugs.has(t.slug));
   const relatedTools = data.relatedTools ?? [];
+  const handout = data.slug === 'non-manifold-edges' && data.diagram?.handout;
   const pageUrl = `https://teeli.net/glossary/${data.slug}`;
 
   // Structured data: Article + DefinedTerm (in the glossary's DefinedTermSet) + BreadcrumbList.
@@ -101,6 +107,14 @@ export default async function GlossaryTermPage({
           url: 'https://teeli.net',
           logo: { '@type': 'ImageObject', url: 'https://teeli.net/favicon.ico' },
         },
+        ...(handout && {
+          hasPart: {
+            '@type': 'DigitalDocument',
+            name: 'Non-manifold edges in STL files',
+            url: 'https://teeli.net' + handout,
+            encodingFormat: 'application/pdf',
+          },
+        }),
         about: { '@id': `${pageUrl}#term` },
         ...(data.diagram && { image: `https://teeli.net${data.diagram.src}` }),
       },
@@ -138,13 +152,13 @@ export default async function GlossaryTermPage({
             <nav aria-label="Breadcrumb" className="text-sm text-zinc-600">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
-                  <Link href="/" className="transition-colors duration-150 hover:text-orange-800">
+                  <Link href="/" prefetch={false} className="transition-colors duration-150 hover:text-orange-800">
                     Home
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <Link href="/glossary" className="transition-colors duration-150 hover:text-orange-800">
+                  <Link href="/glossary" prefetch={false} className="transition-colors duration-150 hover:text-orange-800">
                     Glossary
                   </Link>
                 </li>
@@ -184,7 +198,7 @@ export default async function GlossaryTermPage({
             </section>
 
             {data.diagram && (
-              <figure className="mt-6">
+              <figure id="face-count" className="mt-5 scroll-mt-20">
                 <ResponsiveImage
                   src={data.diagram.src}
                   width={data.diagram.width}
@@ -198,23 +212,60 @@ export default async function GlossaryTermPage({
               </figure>
             )}
 
-            <section aria-labelledby="check-title" className="mt-6 rounded-xl border border-zinc-200 bg-white p-6">
-              <h2 id="check-title" className="text-lg font-bold text-zinc-900">
-                Check your 3D file free
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-                Upload an STL, GLB or zipped OBJ file up to 200 MB. The check is free, needs no account and runs on
-                TEELI servers. Repair uses credits.
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-6">
-                <a href={`${APP_URL}/check?source=glossary:${data.slug}`} className={primaryButton}>
-                  Check my file free
-                </a>
-                <Link href="/tools/repair-stl-online" className={`${textLink} text-sm`}>
-                  Repair an STL file online
-                </Link>
-              </div>
-            </section>
+            {handout ? (
+              <ExampleActions example="edge_count">
+                <div className="mt-4 flex flex-wrap items-start gap-x-6 gap-y-3">
+                  <a href={handout} download className={secondaryButton}>
+                    Download the one-page guide (PDF)
+                  </a>
+                  <details className="min-w-0 text-sm text-zinc-700">
+                    <summary className={`${textLink} cursor-pointer py-3`}>Cite this diagram</summary>
+                    <p className="max-w-lg select-all rounded-lg bg-zinc-50 p-3 leading-relaxed [overflow-wrap:anywhere]">
+                      {data.author.name}. “{data.headline}” TEELI, {formatDate(data.updatedDate)}. {pageUrl}#face-count
+                    </p>
+                  </details>
+                </div>
+                <section aria-labelledby="check-title" className="mt-7 rounded-xl border border-zinc-200 p-5">
+                  <h2 id="check-title" className="text-lg font-bold text-zinc-900">Where did you spot the problem?</h2>
+                  <ul className="mt-3 space-y-3 text-base">
+                    <li>
+                      <Link prefetch={false} href="/blog/bambu-studio-non-manifold-edges-troubleshooting-2026" data-step="bambu" className={textLink}>
+                        Find the affected layer in Bambu Studio
+                      </Link>
+                    </li>
+                    <li>
+                      <Link prefetch={false} href="/blog/fix-non-manifold-edges-blender" data-step="blender" className={textLink}>
+                        Patch a missing triangle in Blender
+                      </Link>
+                    </li>
+                    <li>
+                      <Link prefetch={false} href="/tools/fix-non-manifold-stl" data-step="checker" className={textLink}>
+                        Check an STL for free
+                      </Link>
+                      <p className="mt-1 text-sm text-zinc-600">The check runs on TEELI servers. Repair uses credits.</p>
+                    </li>
+                  </ul>
+                </section>
+              </ExampleActions>
+            ) : (
+              <section aria-labelledby="check-title" className="mt-6 rounded-xl border border-zinc-200 bg-white p-6">
+                <h2 id="check-title" className="text-lg font-bold text-zinc-900">
+                  Check your 3D file free
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-700">
+                  Upload an STL, GLB or zipped OBJ file up to 200 MB. The check is free, needs no account and runs on
+                  TEELI servers. Repair uses credits.
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-6">
+                  <a href={`${APP_URL}/check?source=glossary:${data.slug}`} className={primaryButton}>
+                    Check my file free
+                  </a>
+                  <Link href="/tools/repair-stl-online" className={`${textLink} text-sm`}>
+                    Repair an STL file online
+                  </Link>
+                </div>
+              </section>
+            )}
 
             <div className="mt-4">
               <GlossaryMarkdown content={data.content} />

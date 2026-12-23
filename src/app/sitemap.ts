@@ -85,6 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const glossaryPages: MetadataRoute.Sitemap = glossaryTerms.map((t) => ({
     url: `${baseUrl}/glossary/${t.slug}`,
     lastModified: toDay(t.updatedDate),
+    images: t.diagram ? [baseUrl + t.diagram.src] : undefined,
   }));
 
   // Tools Pages

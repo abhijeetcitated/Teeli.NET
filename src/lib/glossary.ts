@@ -44,6 +44,7 @@ export interface GlossaryTerm {
     src: string;
     alt: string;
     caption: string;
+    handout?: string;
     width: number;
     height: number;
   };
