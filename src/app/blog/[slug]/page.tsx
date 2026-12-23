@@ -7,6 +7,7 @@ import { generateArticleSchema, generateBreadcrumbSchema, imageMimeType } from '
 import Breadcrumb from '@/components/blog/Breadcrumb';
 import PostBody from '@/components/blog/PostBody';
 import PortraitFilm from '@/components/blog/PortraitFilm';
+import FloorPlanStudy from '@/components/blog/FloorPlanStudy';
 import PostFAQ from '@/components/blog/PostFAQ';
 import { isoDate } from '@/components/blog/dates';
 import ResponsiveImage from '@/components/blog-ui/ResponsiveImage';
@@ -114,6 +115,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const nodes = parseMarkdownToAST(post.content);
   const project = post.projectFiles;
   const film = project?.portraitFilm;
+  const study = project?.comparison;
   const lesson = post.nextLesson;
   const [nextPost, ...furtherReading] = (lesson?.slugs ?? [])
     .map(getBlogPostBySlug)
@@ -126,7 +128,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <article lang={post.language} className="max-w-3xl">
         {film ? <link rel="preload" as="image" href={film.poster} fetchPriority="high" /> : null}
         <Breadcrumb
-          prefetch={film ? false : undefined}
+          prefetch={film || study ? false : undefined}
           items={[
             { label: 'Home', href: '/' },
             { label: 'Blog', href: '/blog' },
@@ -159,7 +161,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </p>
           </div>
         )}
-        {project && film ? (
+        {project && study && post.image ? (
+          <FloorPlanStudy
+            project={{ ...project, comparison: study }}
+            render={post.image}
+            renderAlt={post.imageAlt || post.title}
+          />
+        ) : project && film ? (
           <section id="project-files" aria-labelledby="project-name" className="mt-6 grid scroll-mt-24 grid-cols-[1fr_38%] items-center gap-4 rounded-2xl bg-orange-50 p-4 sm:grid-cols-[1fr_214px] sm:gap-x-7 sm:p-6">
             <div>
               <p id="project-name" className="text-lg font-bold leading-tight tracking-tight text-zinc-900 sm:text-xl">{project.name}</p>
@@ -189,7 +197,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </section>
         ) : null}
 
-        {post.image ? (
+        {post.image && !study ? (
           <div className="mt-8">
             <ResponsiveImage
               src={post.image}
@@ -201,12 +209,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         ) : null}
 
-        <PostBody tocTitle={post.language === 'de-DE' ? 'In diesem Artikel' : undefined} nodes={nodes} deferSections={!!film} />
+        <PostBody tocTitle={post.language === 'de-DE' ? 'In diesem Artikel' : undefined} nodes={nodes} deferSections={!!film || !!study} />
 
         <PostFAQ faq={post.faq} />
 
         {project ? (
-          <a href="#project-files" className={textLink}>Back to the project downloads ↑</a>
+          <a href="#project-files" className={textLink}>{study ? 'Compare the plans and download the files ↑' : 'Back to the project downloads ↑'}</a>
         ) : (
           lesson && nextPost && nextPost.slug === lesson.slugs[0] ? (
             <section className="mt-12 rounded-xl border border-zinc-200 bg-zinc-50 p-6" aria-labelledby="next-lesson">

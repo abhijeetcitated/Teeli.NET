@@ -5,9 +5,9 @@
   "action": "fix-non-manifold",
   "format": "stl",
   "headline": "Check your STL for non-manifold edges",
-  "metaTitle": "Free Non-Manifold STL Check | Repair With Credits",
-  "metaDescription": "Check an STL for non-manifold edges and open boundaries for free. No account needed. Repair uses credits. Compare the same layers before and after.",
-  "answerParagraph": "The check is free and runs on TEELI servers. Repair uses credits. Upload a copy of your STL to see which mesh checks failed, then decide whether to repair it here or edit the model yourself.",
+  "metaTitle": "Fix Non-Manifold Edges in STL Files | Free Check",
+  "metaDescription": "Check your STL for non-manifold edges for free. Compare a broken sample with its Blender fix. Manual steps are included. TEELI repair uses credits.",
+  "answerParagraph": "Upload a copy for a free check on TEELI servers. You can read the report without an account and fix the mesh yourself in Blender. TEELI repair uses credits.",
   "trustStrip": {
     "free": true,
     "noSignup": true,
@@ -230,5 +230,5 @@
       "href": "/blog/bambu-studio-non-manifold-edges-troubleshooting-2026"
     }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-23"
 }

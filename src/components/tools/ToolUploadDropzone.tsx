@@ -14,7 +14,11 @@ export default function ToolUploadDropzone({ slug = 'fix-non-manifold-stl', size
     <div className="my-6 w-full">
       <CheckCard embedUrl={`${APP_URL}/embed/check?source=${source}`} iframeTitle="Free 3D file check - TEELI" />
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-zinc-600">
-        <span>.STL · .GLB · .OBJ (zipped) · up to {sizeCapMB} MB · checked on TEELI servers</span>
+        {slug === 'fix-non-manifold-stl' ? (
+          <a href="#vortex-practice" className={textLink}>Try a broken sample without uploading ↓</a>
+        ) : (
+          <span>.STL · .GLB · .OBJ (zipped) · up to {sizeCapMB} MB · checked on TEELI servers</span>
+        )}
         <a href={`${APP_URL}/check?source=${source}`} target="_blank" rel="noopener noreferrer" className={textLink}>
           Open the checker in a new tab
         </a>
