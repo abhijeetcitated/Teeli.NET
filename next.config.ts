@@ -70,6 +70,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/blog/rendered-floor-plan-definition-benefits-workflow-2025',
+        destination: '/blog/rendered-floor-plan-definition-benefits-workflow-2027',
+        permanent: true,
+      },
+      {
         source: '/blog/realistic-rooms-techniques-lighting-composition-realistic-renders-2025',
         destination: '/blog/realistic-rooms-techniques-lighting-composition-photoreal-renders-2025',
         permanent: true,
