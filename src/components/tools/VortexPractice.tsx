@@ -33,7 +33,8 @@ export default function VortexPractice() {
         Which gap on the wheel would you close?
       </h2>
       <p className="mt-2 text-sm leading-relaxed">
-        Switch between two Blender captures of the same spoke. Watch the small triangle and the curved slot beside it.
+        <Link className={textLink} prefetch={false} href="/labs/vortex-92">Pick the gap on the full wheel</Link>
+        {' '}or compare the two close-ups below. Watch the small triangle and the curved slot beside it.
       </p>
       <fieldset className="mt-4 min-w-0">
         <legend className="sr-only">Compare the original STL and the Blender patch</legend>
