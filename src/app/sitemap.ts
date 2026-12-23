@@ -60,6 +60,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (post.image) {
       images.push(`https://teeli.net${post.image}`);
     }
+    if (post.projectFiles?.comparison) {
+      images.push(`https://teeli.net${post.projectFiles.comparison.plan}`);
+    }
     if (post.thumbnail && post.thumbnail !== post.image) {
       images.push(`https://teeli.net${post.thumbnail}`);
     }

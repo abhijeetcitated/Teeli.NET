@@ -68,6 +68,17 @@ export function generateArticleSchema(post: BlogPost, canonicalUrl: string) {
       "encodingFormat": imageMimeType(primaryImage),
     });
   }
+  const comparison = post.projectFiles?.comparison;
+  if (comparison) {
+    images.push({
+      "@type": "ImageObject",
+      "url": `https://teeli.net${comparison.plan}`,
+      "width": 1200,
+      "height": 900,
+      "caption": comparison.planAlt,
+      "encodingFormat": imageMimeType(comparison.plan),
+    });
+  }
   if (thumbnailImage && thumbnailImage !== primaryImage) {
     images.push({
       "@type": "ImageObject",

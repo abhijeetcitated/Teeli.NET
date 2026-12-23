@@ -5,6 +5,8 @@ import type { ReactNode } from 'react';
 import Footer from '@/components/FooterOptimized';
 import { textLink } from '@/components/homepage/styles';
 import ToolUploadDropzone from '@/components/tools/ToolUploadDropzone';
+import ExampleActions from '@/components/ExampleActions';
+import VortexPractice from '@/components/tools/VortexPractice';
 import { getAllTools, getToolBySlug, type ToolComparisonRow, type ToolPage, type ToolSection } from '@/lib/tools';
 
 export async function generateStaticParams() {
@@ -164,13 +166,13 @@ export default async function ToolDetailPage({
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-zinc-600">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="transition-colors duration-150 hover:text-orange-800">
+                <Link href="/" prefetch={tool.slug === 'fix-non-manifold-stl' ? false : undefined} className="transition-colors duration-150 hover:text-orange-800">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/tools" className="transition-colors duration-150 hover:text-orange-800">
+                <Link href="/tools" prefetch={tool.slug === 'fix-non-manifold-stl' ? false : undefined} className="transition-colors duration-150 hover:text-orange-800">
                   Tools
                 </Link>
               </li>
@@ -187,8 +189,18 @@ export default async function ToolDetailPage({
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-700 sm:text-lg">{tool.answerParagraph}</p>
 
           <ToolUploadDropzone slug={tool.slug} sizeCapMB={tool.trustStrip.sizeCapMB} />
+          {tool.slug === 'fix-non-manifold-stl' && (
+            <ExampleActions example="vortex">
+              <VortexPractice />
+            </ExampleActions>
+          )}
 
-          <div className="mt-12 max-w-4xl space-y-14">
+          <div
+            className="mt-12 max-w-4xl space-y-14"
+            style={tool.slug === 'fix-non-manifold-stl'
+              ? { contentVisibility: 'auto', containIntrinsicSize: 'auto 2600px' }
+              : undefined}
+          >
             {tool.layout ? (
               tool.layout.map((section) => <LayoutSection key={section.id} tool={tool} section={section} />)
             ) : (
@@ -479,6 +491,14 @@ function LayoutSection({ tool, section }: { tool: ToolPage; section: ToolSection
           {text}
         </p>
       ))}
+
+      {tool.slug === 'fix-non-manifold-stl' && section.id === 'blender' && (
+        <p className="mt-4">
+          <Link href="/blog/fix-non-manifold-edges-blender" className={textLink}>
+            Follow the wheel repair from edge selection to the final slice
+          </Link>
+        </p>
+      )}
 
       {table && keptRows.length > 0 && (
         <Table

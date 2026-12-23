@@ -43,6 +43,13 @@ export interface BlogPost {
     name: string;
     description: string;
     practiceNote?: string;
+    comparison?: {
+      plan: `/blog/${string}`;
+      mobileRender: `/blog/${string}`;
+      planAlt: string;
+      renderCaption: string;
+      planCaption: string;
+    };
     portraitFilm?: {
       src: `/blog/${string}.mp4`;
       poster: `/blog/${string}`;
