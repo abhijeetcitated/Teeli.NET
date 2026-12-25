@@ -1,0 +1,55 @@
+{
+  "id": 135,
+  "slug": "gpt-ada-blender",
+  "keywordCategory": "3d-render",
+  "category": "AI and Blender",
+  "date": "Dec 25, 2026",
+  "author": "TEELI Team",
+  "language": "en-US",
+  "title": "Can You Use GPT-Ada in Blender? Two Tests for Editable 3D",
+  "topics": [
+    "Blender",
+    "GPT-Ada",
+    "OpenAI Voyager",
+    "3D modeling",
+    "GLB"
+  ],
+  "metaTitle": "GPT-Ada in Blender? Access and Two 3D Edit Tests",
+  "metaDescription": "Who can use GPT-Ada through OpenAI Voyager? See a Blender edit on Astra and Claude cameras and try a mesh repair with a known answer.",
+  "excerpt": "Two AI-built cameras shared a small problem. Changing the shutter material could also change screws or a dial. We checked the saved files and built a second test you can try.",
+  "readTime": "6 min read",
+  "image": "/blog/k1/cover.webp",
+  "imageAlt": "TEELI K1 camera designs from Astra and Opus for a Blender editability test",
+  "thumbnail": "/blog/k1/social.webp",
+  "thumbnailAlt": "Two K1 camera designs from Astra and Opus illustrate a Blender material edit.",
+  "content": "**GPT-Ada access is invitation-only through OpenAI Voyager as of December 25, 2026.** We found no public GPT-Ada add-on for Blender in OpenAI’s announcements. We haven’t tested GPT-Ada. We checked two camera files made with Astra and Claude.\n\nFind each orange lens ring. Could you move that finish to the round shutter button on top without changing a single screw?\n\n## Can a small studio get GPT-Ada through Voyager?\n\nA small studio can [register interest in Voyager](https://openai.com/form/voyager/). Describe a specific problem, the files you can supply and what would count as success. Submitting the form gives you no guarantee of an invitation.\n\n[OpenAI’s access guide](https://help.openai.com/en/articles/20001760-requesting-access-to-voyager-for-your-organization) limits access through ChatGPT and Codex to approved Enterprise workspaces. A plan upgrade alone won’t unlock it. The [GPT-Ada preview requirements](https://deploymentsafety.openai.com/gpt-ada/overview) also cover geography, eligibility checks and separate terms.\n\nThere’s a small but important distinction in the December 21 announcements. OpenAI identifies GPT-Ada in its [two Unreal Engine game projects](https://openai.com/index/next-generation-game-development/). The [Voyager announcement](https://openai.com/index/voyager/) credits the Blender rally car on a wet road to a candidate model. That caption leaves the model unnamed.\n\nFor an artist deciding what to promise a client, the next question is what happens when the first round of feedback arrives.\n\n## What happens if you move the orange ring to the shutter?\n\nOn December 23, we gave GPT-6.3 Astra Ultra and Claude Opus 5.6 Max the same seven-minute Blender brief. Start from an empty scene. Build a fictional TEELI K1 camera with separately editable parts, graphite metal, dark rubber, coated glass and one orange detail. Both designs put the orange on the lens.\n\nThe brief also asked for a fixed product and a moving camera. Switch to **Commercial** above to see a still from the separate five-minute follow-up. We rendered the cutouts in Cycles with the backgrounds hidden. A still lets you compare the lettering and framing. It can’t tell you how smoothly a shot plays or whether a timed submission met every requirement.\n\n[Round 1 image](/downloads/k1/K1-Side-by-side-R1.png) · [Build prompt](/downloads/k1/Round-1-prompt.txt) · [Round 2 image](/downloads/k1/K1-Side-by-side-R2.png) · [Commercial prompt](/downloads/k1/Round-2-prompt.txt)\n\nFor the edit, we went back to copies of the first-round files. **We used a Blender script to move the orange finish. Neither AI model attempted this revision.** The distinction matters because we’re testing what an artist inherited in each file.\n\n![Astra above Opus. At left an orange ring circles each lens. At right the ring is metal and only the shutter button is orange.](k1/shutter-test.webp)\n\n*TEELI K1 at frame 90. We used an elevated view to show the shutter, with the same viewpoint and lighting before and after each edit.*\n\n### Why a single color picker could change a dozen parts\n\nIn Blender, two objects can look independent while using the same material. Open the shutter’s shared material and change its color, and all its other users can pick up the change.\n\nOn Astra’s camera, the shutter shared its gunmetal finish with the selector dial and inner lens trim, among other parts. On Opus’s camera, its steel finish extended to the lens mount and four mount screws. A front view might hide the mistake until someone asked for a close-up.\n\nWe exchanged the two existing material assignments on each camera. The shutter got the ring’s entire orange finish, including its surface properties. The ring got the original shutter metal. We left the shared shaders alone, saved each copy and reopened it in Blender 5.3.1.\n\n| Round 1 file check | Astra Ultra | Opus Max |\n| --- | --- | --- |\n| Objects using the shutter metal before the edit, including the button | 12 | 10 |\n| Objects whose material assignments changed | 2 | 2 |\n| Other objects with material slots that kept their assignments | 160 | 47 |\n| Original mesh vertex positions checked | 32,634 | 13,438 |\n| Vertex positions changed | 0 | 0 |\n\nAfter reopening the Astra and Opus scenes, the shutter was the sole orange object in each. We also checked the lettering, object transforms and animation data for the camera. Both builds supported this specific edit. Object counts tell you how much we checked. They don’t tell you which design is better.\n\n[Download the results as CSV](/downloads/k1/edit-audit.csv) or [inspect the script and verification log](/downloads/k1/k1-scripted-edit.zip). The script expects our exact original scenes. Those project files are private. The next exercise includes its own Blender file so you can run a test yourself.\n\n### How to check a material change in your own scene\n\n1. Save a copy and choose a frame where you can see the target and the parts around it.\n2. Select the part and inspect its material slots. Find which other objects use the same material before touching its settings.\n3. If the brief calls for a finish you already have, assign that material to the intended slot. If you need a new finish on one part, make a separate copy of the material first.\n4. Reopen the file. Check the target, one nearby part and a distant part that shared the original finish. Compare the same frame under the same light.\n\n## Can a mesh repair leave the right hole open?\n\n[Download the blind Blender starter · 87 KB ZIP](/downloads/k1/blind-starter.zip) before looking at the answer. Give the person or tool doing the work only the starter file and this brief.\n\n> Repair the accidental surface defect. Keep the through-slot, outer dimensions and unaffected geometry intact. Return an editable Blender file and a GLB export. Explain what changed.\n\nThe center slot belongs there. Its walls connect the top of the plate to the bottom. The tiny triangle off to one side is the defect. A line through that triangle still hits the underside, which makes it easy to miss against a dark background.\n\n![A top view of the slotted plate shows a missing triangle in the surface before repair and the same open center slot after repair.](k1/plate.webp)\n\nOur scripted reference restored one triangle, bringing the total from 143 to 144. We checked the surface edges and sent vertical lines through a grid of 27 by 11 points inside the slot. All 297 passed through both versions. Four points just outside the slot still hit the plate.\n\nThose checks answer different questions. Deleting the whole plate would give you 297 clear paths too. The neighboring hits and the restored top surface show why the clear paths matter.\n\n### Why did the repaired GLB still show 112 open edges?\n\nWe imported the GLB into an empty scene with vertex merging off. We counted edges used by only one triangle, first by vertex index and then by the positions of their endpoints.\n\n| File reopened | By index | By position |\n| --- | --- | --- |\n| Starter Blender file | 3 | 3 |\n| Repaired Blender file | 0 | 0 |\n| Starter GLB | 115 | 3 |\n| Repaired GLB | 112 | 0 |\n\nThe imported plate had 136 vertex indices at just 72 distinct positions. Two triangles can meet at the same place yet refer to different vertex indices. For this one plate we rounded world coordinates to five decimals and compared endpoint pairs without welding anything.\n\nOn a model with separate touching parts, that shortcut could hide a real gap. Inspect the [non-manifold edges](/glossary/non-manifold-edges) in context before merging vertices. The exercise checks one known defect and a finite set of paths through the opening. It cannot certify a part for manufacturing.\n\n[Get the plate reference, scripts and measured results](/downloads/k1/plate-control.zip).\n\n## What would we ask GPT-Ada to do first?\n\nWe’d start with the blind plate, save the returned file, then reopen its export and run the same checks. For a second trial we’d hand over one of the K1 scenes with the shutter request and compare the resulting assignments. We’d report the time spent repairing any unwanted changes separately.\n\nThat’s a useful test for a studio even while access is limited. Pick a revision the client is likely to ask for. Decide which details have to survive. Open the delivered file and see whether they did.",
+  "faq": [
+    {
+      "question": "Is there a public GPT-Ada release date for Blender?",
+      "answer": "The OpenAI sources we checked on December 25, 2026 give no public release date for a Blender integration. Voyager access is by invitation."
+    },
+    {
+      "question": "Did GPT-Ada make the two TEELI cameras?",
+      "answer": "No. GPT-6.3 Astra Ultra and Claude Opus 5.6 Max built the original K1 scenes. TEELI used a script for the orange shutter edit and a separate scripted reference for the plate."
+    },
+    {
+      "question": "Can I copy the exact Blender prompts?",
+      "answer": "Yes. Choose Camera build or Commercial in the comparison above, then use Copy full prompt or Download prompt. The second brief assumes a prepared scene. Adapt the file names to a safe working copy."
+    },
+    {
+      "question": "Can I run the repair exercise without Voyager access?",
+      "answer": "Yes. Open the [starter file](/downloads/k1/blind-starter.zip) in Blender, save your repair separately and compare it with the [reference kit](/downloads/k1/plate-control.zip). Keep the reference away from anyone taking the blind test."
+    }
+  ],
+  "nextLesson": {
+    "slugs": [
+      "fix-non-manifold-edges-blender",
+      "ai-for-blender",
+      "blender-camera-movement-product",
+      "claude-vs-gpt-astra-blender"
+    ],
+    "question": "Which edges should you fix?",
+    "tip": "Use the slotted plate to practice selecting a broken boundary while preserving the shape of a deliberate opening.",
+    "anchor": "Find and fix non-manifold edges in Blender"
+  }
+}

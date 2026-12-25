@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -6,6 +8,7 @@ import { parseMarkdownToAST } from '@/lib/markdown-parser';
 import { generateArticleSchema, generateBreadcrumbSchema, imageMimeType } from '@/lib/seo-schema';
 import Breadcrumb from '@/components/blog/Breadcrumb';
 import PostBody from '@/components/blog/PostBody';
+import K1Panel from '@/components/blog/K1Panel';
 import PortraitFilm from '@/components/blog/PortraitFilm';
 import FloorPlanStudy from '@/components/blog/FloorPlanStudy';
 import PostFAQ from '@/components/blog/PostFAQ';
@@ -85,6 +88,12 @@ function postSchemas(post: NonNullable<ReturnType<typeof getBlogPostBySlug>>) {
   const article: Record<string, unknown> = { ...generateArticleSchema(post, canonicalUrl) };
   delete article.speakable;
   delete article.backstory;
+  if (post.slug === 'gpt-ada-blender') {
+    article.citation = Array.from(
+      (post.content ?? '').matchAll(/\]\((https:\/\/(?:[\w-]+\.)*openai\.com\/[^)]+)\)/g),
+      match => match[1],
+    );
+  }
   const film = post.projectFiles?.portraitFilm;
   if (film) {
     article.video = {
@@ -113,6 +122,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   }
 
   const nodes = parseMarkdownToAST(post.content);
+  const panelIndex = slug === 'gpt-ada-blender' ? nodes.findIndex(node => node.type === 'toc-marker') : -1;
+  const readBrief = (round: 1 | 2) => readFileSync(join(process.cwd(), 'public', 'downloads', 'k1', `Round-${round}-prompt.txt`), 'utf8').trim();
   const project = post.projectFiles;
   const film = project?.portraitFilm;
   const study = project?.comparison;
@@ -128,7 +139,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <article lang={post.language} className="max-w-3xl">
         {film ? <link rel="preload" as="image" href={film.poster} fetchPriority="high" /> : null}
         <Breadcrumb
-          prefetch={film || study ? false : undefined}
+          prefetch={film || study || panelIndex >= 0 ? false : undefined}
           items={[
             { label: 'Home', href: '/' },
             { label: 'Blog', href: '/blog' },
@@ -197,7 +208,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </section>
         ) : null}
 
-        {post.image && !study ? (
+        {post.image && !study && panelIndex === -1 ? (
           <div className="mt-8">
             <ResponsiveImage
               src={post.image}
@@ -209,7 +220,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         ) : null}
 
-        <PostBody tocTitle={post.language === 'de-DE' ? 'In diesem Artikel' : undefined} nodes={nodes} deferSections={!!film || !!study} />
+        {panelIndex >= 0 ? (
+          <>
+            <PostBody nodes={nodes.slice(0, panelIndex)} />
+            <K1Panel prompts={[readBrief(1), readBrief(2)]} />
+          </>
+        ) : null}
+        <PostBody tocTitle={post.language === 'de-DE' ? 'In diesem Artikel' : undefined} nodes={panelIndex >= 0 ? nodes.slice(panelIndex) : nodes} deferSections={!!film || !!study || panelIndex >= 0} />
 
         <PostFAQ faq={post.faq} />
 

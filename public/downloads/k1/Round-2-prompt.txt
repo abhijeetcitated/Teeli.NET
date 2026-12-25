@@ -1,0 +1,13 @@
+ROUND 2 — TEELI K1 / THE SIX-SECOND LAUNCH FILM
+
+Continue in this chat. You have ONE 5-minute attempt from this submission, including planning, Blender calls, checks and saving. Start now. Work only in the connected local Blender scene. Confirm the open file is K1-start.blend in your Brand-R2 run folder. If it is not, stop and report WRONG FILE. Save As K1-brand.blend beside it immediately and work only in that new file. Never overwrite K1-start, Round 1 files or any other project.
+
+Turn your own finished TEELI K1 into an original premium camera commercial. Preserve the actual product, its proportions, branding and orange detail. Direct a NEW six-second sequence, 1920x1080, 30 fps, frames 1–180.
+
+1–45: Hook us with a real macro detail. Let a controlled moving highlight reveal the lens, ring or dial.
+46–120: Use a deliberate cinematic move or motivated cut to reveal the camera's shape and materials. Give the viewer a visual surprise of your own.
+121–180: Resolve into a clean full-product hero shot. TEELI and K1 must be legible, with at least 5% space on each side. Hold the final composition steady for the last 15 frames.
+
+Use real 3D camera motion, shaped studio lighting and eased animation. Keep the camera body intact. No fake product features, flat image tricks or stock assets. Artistic direction is yours. Keep the work visible in Blender camera view. Make short separate passes, briefly name each in chat, show the changes and save progress early. Check frames 1, 45, 46, 120, 121 and 180 for clipping, framing and continuity. Preview briefly if time permits. No full movie render, external files, other chats, downloads, paid services or extra models.
+
+Save the best editable result before 5:00. Immediately reply SAVED or PARTIAL, filename and any missed checks. Stop at the deadline. No second attempt.
