@@ -1,0 +1,3 @@
+scene,round,blender_version,edit_method,shutter_metal_objects_before_including_button,objects_with_slots,changed_assignments_objects,unchanged_assignments_objects,mesh_objects,raw_local_vertex_positions_checked,raw_local_vertex_positions_changed,orange_objects_after_reopen
+GPT-6.3 Astra Ultra,1,5.3.1,scripted slot swap,12,162,2,160,119,32634,0,1
+Claude Opus 5.6 Max,1,5.3.1,scripted slot swap,10,49,2,47,47,13438,0,1
