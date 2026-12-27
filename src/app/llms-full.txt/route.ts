@@ -2,6 +2,7 @@ import { getAllBlogPosts, getBlogPostBySlug } from '@/lib/blog';
 import { getToolListings } from '@/lib/tools';
 import { getAllGlossaryTerms } from '@/lib/glossary';
 import { getAllComparisons } from '@/lib/compare';
+import moves from '@/components/blog/camera-moves.json';
 
 /**
  * /llms-full.txt — full-text Markdown export of every Teeli guide, concatenated
@@ -180,6 +181,13 @@ Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + term
         project?.practiceNote ?? '',
         film ? `- [${film.title}](${SITE}${film.src}) — ${film.description} [Captions](${SITE}${film.captions})` : '',
         absolutizeLinks(full.content.trim(), url),
+        ...(meta.slug === 'blender-camera-skill-preset' ? [
+          '### Camera movement video guides',
+          'Each 10-second clip has a Codex and a Claude Code skill. The downloads include camera tracks for Blender.',
+          '- [Codex skills](' + SITE + '/camera-lab/codex.zip)',
+          '- [Claude Code skills](' + SITE + '/camera-lab/claude.zip)',
+          ...moves.map(move => '- [' + move.title + '](' + url + '/watch/' + move.id + ') · ' + move.settings + '. ' + move.watch),
+        ] : []),
         absolutizeLinks(faqBlock, url),
         ``,
         `---`,

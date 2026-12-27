@@ -3,6 +3,7 @@ import { getAllBlogPosts } from '@/lib/blog';
 import { getAllGlossaryTerms } from '@/lib/glossary';
 import { getToolListings } from '@/lib/tools';
 import { getAllComparisons } from '@/lib/compare';
+import moves from '@/components/blog/camera-moves.json';
 
 // Google uses <lastmod> only when it is "consistently and verifiably accurate" and
 // ignores <priority>/<changefreq>, so no entry carries the build time or those tags.
@@ -40,6 +41,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://teeli.net';
 
   const newestPost = newest(blogs.map((post) => toDay(post.dateModified ?? post.date)));
+  const cameraVideos: MetadataRoute.Sitemap = moves.map(({ id, title, summary }) => ({
+    url: baseUrl + '/blog/blender-camera-skill-preset/watch/' + id,
+    lastModified: '2026-12-27',
+    videos: [{
+      title: title + ' in Blender',
+      description: summary,
+      thumbnail_loc: baseUrl + '/camera-lab/' + id + '.webp',
+      content_loc: baseUrl + '/camera-lab/' + id + '.mp4',
+      duration: 10,
+    }],
+  }));
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -124,5 +136,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...compareIndex,
     ...comparePages,
     ...blogPages,
+    ...cameraVideos,
   ];
 }
