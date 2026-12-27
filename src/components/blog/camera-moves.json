@@ -1,0 +1,514 @@
+[
+  {
+    "id": "dolly-in",
+    "title": "Dolly in (push in)",
+    "category": "Dolly & track",
+    "summary": "A slow push across the court turns a full-body introduction into a portrait.",
+    "watch": "The white circle slips below the frame as the athlete’s face grows against the gate.",
+    "settings": "38 mm · about 5 m forward"
+  },
+  {
+    "id": "dolly-out",
+    "title": "Dolly out (pull back)",
+    "category": "Dolly & track",
+    "summary": "Pull away from the athlete to show where he stands on the court.",
+    "watch": "The shoes enter the shot before the entire centre circle comes into view.",
+    "settings": "42 mm · 6.5 m back along the court"
+  },
+  {
+    "id": "fast-dolly",
+    "title": "Fast dolly in",
+    "category": "Dolly & track",
+    "summary": "A sudden rush forward turns a quiet wide shot into a reaction shot.",
+    "watch": "The fence opens out fastest during the rush, then the view creeps closer.",
+    "settings": "Fixed lens · short burst of speed"
+  },
+  {
+    "id": "dolly-zoom",
+    "title": "Dolly zoom (Vertigo effect)",
+    "category": "Lens & focus",
+    "summary": "Back away while zooming in to make the school appear to close in behind the athlete.",
+    "watch": "The blue shirt stays almost the same size while the gateposts spread apart.",
+    "settings": "28.2 to 93 mm · 5.4 m back"
+  },
+  {
+    "id": "macro-eye",
+    "title": "Extreme close-up (eye push in)",
+    "category": "Lens & focus",
+    "summary": "Move from the whole face into the eye on the viewer’s right.",
+    "watch": "The other eye leaves the picture while the dark outline of the near eye grows to the edges.",
+    "settings": "48 to 57 mm · off-centre approach"
+  },
+  {
+    "id": "hyper-zoom",
+    "title": "Hyper zoom",
+    "category": "Lens & focus",
+    "summary": "Combine a descending push with a longer lens to jump from a wide court view to the athlete’s face.",
+    "watch": "The court markings and gateposts rush out of frame together.",
+    "settings": "Descending push · wide to telephoto"
+  },
+  {
+    "id": "over-shoulder",
+    "title": "Over-the-shoulder shot",
+    "category": "Dolly & track",
+    "summary": "Ease back from behind the athlete to reveal the space he is facing.",
+    "watch": "His blue shoulder moves toward the right edge as the brick building opens up on the left.",
+    "settings": "30 mm · camera height 1.68 m"
+  },
+  {
+    "id": "fisheye",
+    "title": "Fisheye move",
+    "category": "Lens & focus",
+    "summary": "A close, wide sweep exaggerates the athlete’s face and bends the court around him.",
+    "watch": "The fence curves toward the edges while the face stays near the middle.",
+    "settings": "10 mm · stylized radial distortion"
+  },
+  {
+    "id": "reveal",
+    "title": "Foreground reveal (wipe)",
+    "category": "Slide & orbit",
+    "summary": "Slide past a gatepost to uncover the athlete on the far side of the fence.",
+    "watch": "The dark bars clear the frame much faster than the buildings behind him.",
+    "settings": "46 mm · 2.55 m lateral slide"
+  },
+  {
+    "id": "through-shot",
+    "title": "Fly-through shot",
+    "category": "Dolly & track",
+    "summary": "Travel through the open gate toward the athlete at centre court.",
+    "watch": "Both sides of the gate sweep past the image edges before the athlete fills the frame.",
+    "settings": "32 mm · 11 m forward"
+  },
+  {
+    "id": "focus-reveal",
+    "title": "Focus reveal (blur to sharp)",
+    "category": "Lens & focus",
+    "summary": "Bring the athlete out of a soft image with a single change in focus distance.",
+    "watch": "The outline of the blue shirt sharpens while the frame boundaries stay still.",
+    "settings": "40 mm · focus from 0.34 to 3.8 m"
+  },
+  {
+    "id": "rack-focus",
+    "title": "Rack focus (focus pull)",
+    "category": "Lens & focus",
+    "summary": "Transfer attention from the athlete’s face to the school gate behind him.",
+    "watch": "As the eyes soften, the vertical bars in the opening become distinct.",
+    "settings": "38 mm · focus from 1.75 to 12.75 m"
+  },
+  {
+    "id": "tilt-up",
+    "title": "Tilt up",
+    "category": "Pan & tilt",
+    "summary": "Pitch the camera upward from the athlete’s shoes to his expression.",
+    "watch": "The view climbs past the waist while the white shoes disappear below the frame.",
+    "settings": "50 mm · fixed pivot 1.08 m high"
+  },
+  {
+    "id": "tilt-down",
+    "title": "Tilt down",
+    "category": "Pan & tilt",
+    "summary": "Start on the athlete’s face and tilt toward his stance on the centre line.",
+    "watch": "The blue shirt passes through the centre before the white shoes and painted line take over.",
+    "settings": "50 mm · fixed pivot 1.08 m high"
+  },
+  {
+    "id": "truck-left",
+    "title": "Truck left (lateral slide)",
+    "category": "Slide & orbit",
+    "summary": "Slide left across the court and let the athlete travel to the right side of the image.",
+    "watch": "The athlete starts near the left edge and crosses the frame without taking a step.",
+    "settings": "35 mm · 3.3 m left"
+  },
+  {
+    "id": "truck-right",
+    "title": "Truck right (lateral slide)",
+    "category": "Slide & orbit",
+    "summary": "Slide right past the athlete to shift the composition from one side of the court to the other.",
+    "watch": "The athlete moves from screen right to screen left while the fence stays level.",
+    "settings": "35 mm · 3.3 m right"
+  },
+  {
+    "id": "half-orbit",
+    "title": "Half orbit (180°)",
+    "category": "Slide & orbit",
+    "summary": "Circle the athlete from front to back to show what he can see across the court.",
+    "watch": "The blue shirt turns to a narrow profile halfway round, then the athlete’s back fills the centre.",
+    "settings": "34 mm · 180° at a 4.15 m radius"
+  },
+  {
+    "id": "orbit-360",
+    "title": "Orbit counterclockwise (360°)",
+    "category": "Slide & orbit",
+    "summary": "Travel all the way around the athlete at a steady pace to connect both sides of the court.",
+    "watch": "The back of his head faces the camera halfway through, then the gate returns to its opening position.",
+    "settings": "36 mm · 4.75 m radius · one turn"
+  },
+  {
+    "id": "slow-arc",
+    "title": "Arc right (slow arc)",
+    "category": "Slide & orbit",
+    "summary": "Cross the front of the athlete in a short curve to see both sides of his expression.",
+    "watch": "The gate slides behind the head as the face passes through a straight-on view.",
+    "settings": "43 mm · 84° arc · 2.65 m radius"
+  },
+  {
+    "id": "pedestal-down",
+    "title": "Pedestal down",
+    "category": "Aerial & crane",
+    "summary": "Lower a level camera from the athlete’s face to the way he plants his feet.",
+    "watch": "The white shoes enter from below as the blue shirt leaves the top of the frame.",
+    "settings": "45 mm · 1.19 m descent"
+  },
+  {
+    "id": "pedestal-up",
+    "title": "Pedestal up",
+    "category": "Aerial & crane",
+    "summary": "Rise from court level to introduce the athlete one detail at a time.",
+    "watch": "The white shoes slip below the frame before the face appears above the collar.",
+    "settings": "45 mm · 1.19 m rise"
+  },
+  {
+    "id": "crane-up",
+    "title": "Crane up",
+    "category": "Aerial & crane",
+    "summary": "Rise above the athlete and pull away to reveal the layout of the basketball court.",
+    "watch": "The white centre circle opens into a ring and the orange areas at both ends come into view.",
+    "settings": "30 mm · 13 m rise"
+  },
+  {
+    "id": "crane-down",
+    "title": "Crane down",
+    "category": "Aerial & crane",
+    "summary": "Descend from a high diagonal view to meet the player at eye level.",
+    "watch": "The gate rises into view behind the athlete as the blue court recedes toward the bottom edge.",
+    "settings": "32 mm · 12 m descent"
+  },
+  {
+    "id": "zoom-in",
+    "title": "Zoom in (optical)",
+    "category": "Lens & focus",
+    "summary": "Tighten a wide view into a portrait by changing the lens from one fixed position.",
+    "watch": "The white circle drops out of view while the face and gate enlarge together.",
+    "settings": "20 to 102 mm · fixed camera"
+  },
+  {
+    "id": "zoom-out",
+    "title": "Zoom out (optical)",
+    "category": "Lens & focus",
+    "summary": "Widen a portrait until the athlete’s position on the court is clear.",
+    "watch": "The shoes and centre circle return while the gate remains lined up behind the athlete.",
+    "settings": "102 to 20 mm · fixed camera"
+  },
+  {
+    "id": "crash-zoom",
+    "title": "Crash zoom (snap zoom)",
+    "category": "Lens & focus",
+    "summary": "Interrupt a held wide shot with a sudden jump in magnification for a reaction beat.",
+    "watch": "The court edges rush away in a brief burst, then the portrait holds still.",
+    "settings": "Locked camera · 0.6 s lens change"
+  },
+  {
+    "id": "drone-flyover",
+    "title": "Helicopter shot (drone flyover)",
+    "category": "Aerial & crane",
+    "summary": "Fly straight across the court to trace its length from one end to the other.",
+    "watch": "The white centre circle passes beneath the view between the two orange painted areas.",
+    "settings": "21 mm · 30 m flight"
+  },
+  {
+    "id": "drone-reveal",
+    "title": "Drone pull back (aerial reveal)",
+    "category": "Aerial & crane",
+    "summary": "Climb and retreat from the player to show the court enclosed by trees.",
+    "watch": "The athlete shrinks to a small blue figure as autumn foliage enters the edges of the frame.",
+    "settings": "24 mm · rising retreat"
+  },
+  {
+    "id": "drone-orbit",
+    "title": "Drone orbit",
+    "category": "Aerial & crane",
+    "summary": "Sweep around the court from above to show how the surrounding streets relate to the player.",
+    "watch": "The painted halfway line turns across the frame while the player stays at its centre.",
+    "settings": "29 mm · 215° aerial arc"
+  },
+  {
+    "id": "top-down",
+    "title": "Top-down shot (bird’s-eye view)",
+    "category": "Aerial & crane",
+    "summary": "Drop straight toward the centre circle while rotating the court beneath the viewer.",
+    "watch": "The white line swings diagonally as the circle gets larger around the athlete.",
+    "settings": "23 mm · 6 m descent · 75° roll"
+  },
+  {
+    "id": "fpv-dive",
+    "title": "FPV drone dive",
+    "category": "Aerial & crane",
+    "summary": "Bank into a steep dive from above the court and level out in front of the player.",
+    "watch": "The court fills the view during the dive before the distant skyline comes back above the athlete.",
+    "settings": "22 mm · bank up to 12° each way"
+  },
+  {
+    "id": "handheld",
+    "title": "Handheld camera",
+    "category": "Handheld",
+    "summary": "Give a steady portrait the small shifts of a camera held by a breathing operator.",
+    "watch": "The fence leans a fraction from side to side as the framing drifts around the blue shirt.",
+    "settings": "41 mm · vertical sway of ±4.8 cm"
+  },
+  {
+    "id": "whip-pan",
+    "title": "Whip pan right",
+    "category": "Pan & tilt",
+    "summary": "Swing from the empty end of the court to the athlete in one quick turn.",
+    "watch": "The player enters from the right and settles near the middle as the fence stops sweeping past.",
+    "settings": "34 mm · 65° burst over 0.75 s"
+  },
+  {
+    "id": "dutch-roll",
+    "title": "Dutch angle (camera roll)",
+    "category": "Effects",
+    "summary": "Tip a level portrait into a slanted composition while holding the athlete in place.",
+    "watch": "The top rail of the fence slopes down to the right as the player leans across the image.",
+    "settings": "34 mm · 26° roll"
+  },
+  {
+    "id": "leading",
+    "title": "Reverse tracking (leading shot)",
+    "category": "Dolly & track",
+    "summary": "Move backwards just ahead of the walking athlete to keep his expression in view.",
+    "watch": "The orange paint recedes behind the player while his shoulders stay nearly the same width.",
+    "settings": "28 mm · 3.55 m ahead · 1.2 m/s"
+  },
+  {
+    "id": "following",
+    "title": "Follow shot (forward tracking)",
+    "category": "Dolly & track",
+    "summary": "Follow the athlete from behind as he walks toward the far basket.",
+    "watch": "The back of the blue shirt stays in view while the orange area under the hoop grows larger.",
+    "settings": "29 mm · 3.8 m behind · 1.2 m/s"
+  },
+  {
+    "id": "side-tracking",
+    "title": "Side tracking shot",
+    "category": "Dolly & track",
+    "summary": "Travel alongside the athlete so the full rhythm of his stride reads in profile.",
+    "watch": "The gate slides left behind the player as his shoes cross the white halfway line.",
+    "settings": "34 mm · 4.35 m to the side · 1.2 m/s"
+  },
+  {
+    "id": "pov-walk",
+    "title": "POV walking shot",
+    "category": "Handheld",
+    "summary": "Walk toward the hoop from the athlete’s point of view.",
+    "watch": "The backboard bobs gently above the orange paint as it gets closer.",
+    "settings": "22 mm · 1.67 m eye height · 2 steps/s"
+  },
+  {
+    "id": "hyperlapse",
+    "title": "Hyperlapse",
+    "category": "Effects",
+    "summary": "Compress a trip across the road and through the gate into one fast approach to the athlete.",
+    "watch": "White crossing stripes flash underneath before the gate frames the blue shirt.",
+    "settings": "22 mm · 34 m forward"
+  },
+  {
+    "id": "barrel-roll",
+    "title": "Barrel roll (360°)",
+    "category": "Effects",
+    "summary": "Push toward the athlete while turning the whole view upside down and upright again.",
+    "watch": "The shoes point upward halfway through and return to the bottom in a closer view.",
+    "settings": "25 mm · 360° roll · 2.4 m push"
+  },
+  {
+    "id": "bullet-time",
+    "title": "Bullet time (frozen orbit)",
+    "category": "Effects",
+    "summary": "Circle a single instant of the athlete’s stride to inspect the pose from several angles.",
+    "watch": "One heel stays lifted as the scenery turns behind the stationary player.",
+    "settings": "37 mm · 192° arc · 4.55 m radius"
+  },
+  {
+    "id": "low-tracking",
+    "title": "Low-angle tracking (shoe level)",
+    "category": "Dolly & track",
+    "summary": "Follow the walk close to the court to show the transfer of weight between the shoes.",
+    "watch": "A white sole lifts clear of the blue surface as the other shoe takes the weight.",
+    "settings": "Low side view · 1.2 m/s"
+  },
+  {
+    "id": "pan-right",
+    "title": "Pan right",
+    "category": "Pan & tilt",
+    "summary": "Turn from the left basket across the athlete to the opposite end of the court.",
+    "watch": "The first orange area slips left before the player passes through the centre of the image.",
+    "settings": "32 mm · 116° right"
+  },
+  {
+    "id": "pan-left",
+    "title": "Pan left",
+    "category": "Pan & tilt",
+    "summary": "Sweep back from the right basket past the athlete toward the left end of the court.",
+    "watch": "The player enters from screen left and leaves to the right as the second basket comes into view.",
+    "settings": "32 mm · 116° left"
+  },
+  {
+    "id": "locked-off",
+    "title": "Locked-off shot (static camera)",
+    "category": "Dolly & track",
+    "summary": "Hold a wide view and let the player’s walk provide all the movement.",
+    "watch": "The player crosses from left to right while the white halfway line stays fixed on screen.",
+    "settings": "22 mm · fixed wide view · 1.2 m/s walk"
+  },
+  {
+    "id": "crane-orbit",
+    "title": "Crane orbit (rising arc)",
+    "category": "Aerial & crane",
+    "summary": "Rise and spiral away from a side view of the player to reveal the court from above.",
+    "watch": "The centre circle opens beneath the athlete as the halfway line swings across the frame.",
+    "settings": "33 mm · 160° arc · 8.5 m rise"
+  },
+  {
+    "id": "whip-pan-left",
+    "title": "Whip pan left",
+    "category": "Pan & tilt",
+    "summary": "Whip away from the right end of the court to pick up the player at the centre spot.",
+    "watch": "The fence streaks to the right just before the blue shirt comes in from the left.",
+    "settings": "34 mm · 65° burst over 0.8 s"
+  },
+  {
+    "id": "fast-zoom-in",
+    "title": "Fast zoom in",
+    "category": "Lens & focus",
+    "summary": "Close in on the player’s expression in one brisk lens change, then hold for the reaction.",
+    "watch": "The opening between the gateposts expands behind the player as the frame tightens around his face.",
+    "settings": "24 to 73 mm · 2.6 s lens change"
+  },
+  {
+    "id": "fast-zoom-out",
+    "title": "Fast zoom out",
+    "category": "Lens & focus",
+    "summary": "Quickly widen the portrait to show more of the player and the court around him.",
+    "watch": "The player’s shoulders shrink as more of the black fence appears on both sides.",
+    "settings": "73 to 24 mm · 2.8 s lens change"
+  },
+  {
+    "id": "crash-zoom-out",
+    "title": "Crash zoom out (snap out)",
+    "category": "Lens & focus",
+    "summary": "Break a long close-up with a split-second jump to a wider view.",
+    "watch": "A large strip of blue court appears below the player in about half a second.",
+    "settings": "73 to 24 mm · 12-frame snap"
+  },
+  {
+    "id": "slider-right",
+    "title": "Slider right",
+    "category": "Slide & orbit",
+    "summary": "Slide a short distance right while turning gently to keep the athlete’s face centred.",
+    "watch": "The gate shifts right behind the face as a little more of one cheek comes into view.",
+    "settings": "44 mm · 84 cm right"
+  },
+  {
+    "id": "slider-left",
+    "title": "Slider left",
+    "category": "Slide & orbit",
+    "summary": "Glide left across a close portrait to shift the background without losing the face.",
+    "watch": "The fence moves left behind the player while the blue collar stays near the middle.",
+    "settings": "44 mm · 84 cm left"
+  },
+  {
+    "id": "push-past",
+    "title": "Push past the subject",
+    "category": "Dolly & track",
+    "summary": "Travel past the athlete and continue toward the open gate beyond him.",
+    "watch": "The blue shirt sweeps out on the left while the white line leads on toward the gate.",
+    "settings": "24 mm · 9 m forward"
+  },
+  {
+    "id": "arc-left",
+    "title": "Arc left",
+    "category": "Slide & orbit",
+    "summary": "Move left around the front of the athlete to shift from one three-quarter view to the other.",
+    "watch": "The face passes through a straight-on view as the gate crosses behind the head.",
+    "settings": "38 mm · 92° arc · 3.1 m radius"
+  },
+  {
+    "id": "clockwise",
+    "title": "Orbit clockwise (360°)",
+    "category": "Slide & orbit",
+    "summary": "Make a full clockwise circuit to show the entire space around a standing athlete.",
+    "watch": "The brick wall replaces the gate behind the player’s back before the gate returns.",
+    "settings": "42 mm · 5.25 m radius · one turn"
+  },
+  {
+    "id": "tracking",
+    "title": "Tracking shot (three-quarter view)",
+    "category": "Dolly & track",
+    "summary": "Travel a few steps ahead and to one side so the walk shows both the face and the stride.",
+    "watch": "The athlete stays in a three-quarter view as the white stripe passes between his shoes.",
+    "settings": "29 mm · 2.15 m ahead · 3.1 m to the side"
+  },
+  {
+    "id": "vehicle-tracking",
+    "title": "Vehicle tracking shot",
+    "category": "Dolly & track",
+    "summary": "Pace the red car from beside the road to show its movement against the school grounds.",
+    "watch": "The zebra crossing slides under the red car while the car holds its place in the frame.",
+    "settings": "34 mm · 32 m road pass"
+  },
+  {
+    "id": "chase",
+    "title": "Chase shot",
+    "category": "Handheld",
+    "summary": "Pursue the runner at street level with a small side-to-side weave.",
+    "watch": "The crossing passes under the runner as the horizon rocks gently behind his shoulders.",
+    "settings": "26 mm · about 3.6 m behind · 1.35° peak roll"
+  },
+  {
+    "id": "snorricam",
+    "title": "SnorriCam (body-mounted shot)",
+    "category": "Handheld",
+    "summary": "Hold the face close to the lens while the court appears to sway around the walker.",
+    "watch": "The trees rock from side to side behind a face that barely shifts in the frame.",
+    "settings": "28 mm · 97 cm ahead · 2.3° peak roll"
+  },
+  {
+    "id": "drone-push",
+    "title": "Drone push in",
+    "category": "Aerial & crane",
+    "summary": "Descend from behind the player and steer toward the centre spot for a closer overhead view.",
+    "watch": "The white circle grows around the player’s back as the orange ends disappear.",
+    "settings": "32 mm · 9 m descent"
+  },
+  {
+    "id": "tilt-shift",
+    "title": "Tilt-shift miniature effect",
+    "category": "Effects",
+    "summary": "Slide above the court and soften the top and bottom of the image to make the scene look miniature.",
+    "watch": "The centre spot stays in a narrow band of sharp detail as the court turns beneath it.",
+    "settings": "29 mm · 6 m slide · selective blur"
+  },
+  {
+    "id": "infinite-zoom",
+    "title": "Infinite zoom",
+    "category": "Effects",
+    "summary": "Dive into the centre spot and reveal a second copy of the same court inside the first.",
+    "watch": "A tiny white circle grows out of the middle of the painted line as the outer circle leaves the image.",
+    "settings": "28 mm · 75° roll · nested overhead views"
+  },
+  {
+    "id": "earth-zoom-out",
+    "title": "Earth zoom out",
+    "category": "Effects",
+    "summary": "Pull up from the basketball court into a view of Earth through a two-stage transition.",
+    "watch": "The white centre circle shrinks away before the curved edge of the globe comes into view.",
+    "settings": "32 mm opening · globe transition at 3 s"
+  },
+  {
+    "id": "time-lapse",
+    "title": "Time-lapse",
+    "category": "Effects",
+    "summary": "Hold a wide view as repeated walks and changing colour compress a day on the court.",
+    "watch": "The white halfway line stays still through several crossings as the court brightens and then darkens.",
+    "settings": "21 mm · locked frame · 7× walk speed"
+  }
+]

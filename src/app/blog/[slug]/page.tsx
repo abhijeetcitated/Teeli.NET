@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { notFound } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getBlogPostBySlug, getAllBlogPosts, getRelatedBlogPosts } from '@/lib/blog';
@@ -17,6 +18,10 @@ import ResponsiveImage from '@/components/blog-ui/ResponsiveImage';
 import CTASection from '@/components/blog-ui/CTASection';
 import { primaryButton, secondaryButton, textLink } from '@/components/homepage/styles';
 import RelatedPosts from './RelatedPosts';
+
+const CameraLab = dynamic(() => import('@/components/blog/CameraLab'));
+const CharacterLab = dynamic(() => import('@/components/blog/CameraLab').then(mod => mod.CharacterLab));
+const cameraPost = 'blender-camera-skill-preset';
 
 // Fully server-rendered post page. The blog layout provides the page's single <main>; this renders inside it.
 
@@ -110,6 +115,22 @@ function postSchemas(post: NonNullable<ReturnType<typeof getBlogPostBySlug>>) {
       duration: film.duration,
     };
   }
+  if (post.slug === cameraPost) {
+    const moves: { id: string; title: string }[] = JSON.parse(
+      readFileSync(join(process.cwd(), 'src/components/blog/camera-moves.json'), 'utf8'),
+    );
+    const guides = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      '@id': canonicalUrl + '#camera-lab',
+      name: 'Blender camera movement video guides',
+      numberOfItems: moves.length,
+      itemListElement: moves.map(({ id, title }, index) => ({
+        '@type': 'ListItem', position: index + 1, name: title, url: canonicalUrl + '/watch/' + id,
+      })),
+    };
+    return [article, guides, generateBreadcrumbSchema(post)];
+  }
   return [article, generateBreadcrumbSchema(post)];
 }
 
@@ -122,6 +143,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   }
 
   const nodes = parseMarkdownToAST(post.content);
+  const lab = slug === cameraPost;
+  const introEnd = lab ? nodes.findIndex(node => node.type === 'toc-marker') : -1;
+  const characterEnd = lab ? nodes.findIndex(node => node.type === 'h2' && node.id === 'how-we-made-the-camera-examples') : -1;
+  if (lab && (introEnd <= 0 || characterEnd <= introEnd)) {
+    throw new Error('Check the camera gallery and character section positions in the article.');
+  }
   const panelIndex = slug === 'gpt-ada-blender' ? nodes.findIndex(node => node.type === 'toc-marker') : -1;
   const readBrief = (round: 1 | 2) => readFileSync(join(process.cwd(), 'public', 'downloads', 'k1', `Round-${round}-prompt.txt`), 'utf8').trim();
   const project = post.projectFiles;
@@ -136,18 +163,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
-      <article lang={post.language} className="max-w-3xl">
+      <article lang={post.language} className={lab ? 'max-w-5xl' : 'max-w-3xl'}>
         {film ? <link rel="preload" as="image" href={film.poster} fetchPriority="high" /> : null}
         <Breadcrumb
-          prefetch={film || study || panelIndex >= 0 ? false : undefined}
+          prefetch={lab || film || study || panelIndex >= 0 ? false : undefined}
           items={[
             { label: 'Home', href: '/' },
             { label: 'Blog', href: '/blog' },
-            { label: post.title },
+            { label: lab ? 'Camera animation' : post.title },
           ]}
         />
 
-        <header className="mt-6">
+        <header className={lab ? 'mt-4' : 'mt-6'}>
           <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-4xl">
             {post.title}
           </h1>
@@ -155,10 +182,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {post.language === 'de-DE' ? 'Von' : 'By'} <span className="font-semibold text-zinc-700">{post.author}</span>
             {' · '}
             <time dateTime={published}>{post.language === 'de-DE' && published ? new Date(published).toLocaleDateString('de-DE', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }) : post.date}</time>
-            {project && post.dateModified ? (
+            {(project || lab) && post.dateModified ? (
               <> · Updated <time dateTime={post.dateModified}>{new Date(post.dateModified).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })}</time></>
             ) : null}
-            {post.readTime ? <> · {post.readTime}</> : null}
+            {post.readTime ? <span className={lab ? 'hidden sm:inline' : undefined}> · {post.readTime}</span> : null}
           </p>
         </header>
 
@@ -208,7 +235,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </section>
         ) : null}
 
-        {post.image && !study && panelIndex === -1 ? (
+        {post.image && !lab && !study && panelIndex === -1 ? (
           <div className="mt-8">
             <ResponsiveImage
               src={post.image}
@@ -226,7 +253,28 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <K1Panel prompts={[readBrief(1), readBrief(2)]} />
           </>
         ) : null}
-        <PostBody tocTitle={post.language === 'de-DE' ? 'In diesem Artikel' : undefined} nodes={panelIndex >= 0 ? nodes.slice(panelIndex) : nodes} deferSections={!!film || !!study || panelIndex >= 0} />
+        {lab ? (
+          <>
+            <PostBody nodes={nodes.slice(0, introEnd)} />
+            <CameraLab />
+            <nav aria-label="Camera tutorial sections" className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+              <a className={textLink} href="#how-to-animate-a-camera-in-blender">Camera basics</a>
+              <a className={textLink} href="#ai-camera-movement-prompts-for-codex-and-claude-code">Use the skills</a>
+              <a className={textLink} href="#character-lab">Character skill</a>
+              <a className={textLink} href="#product-framing">Product framing</a>
+            </nav>
+            <div className="max-w-3xl">
+              <PostBody nodes={nodes.slice(introEnd + 1, characterEnd)} deferSections />
+            </div>
+            <CharacterLab />
+            <div className="max-w-3xl">
+              <PostBody nodes={nodes.slice(characterEnd)} deferSections />
+              <a className={textLink} href="#camera-lab">Back to the camera moves ↑</a>
+            </div>
+          </>
+        ) : (
+          <PostBody tocTitle={post.language === 'de-DE' ? 'In diesem Artikel' : undefined} nodes={panelIndex >= 0 ? nodes.slice(panelIndex) : nodes} deferSections={!!film || !!study || panelIndex >= 0} />
+        )}
 
         <PostFAQ faq={post.faq} />
 
