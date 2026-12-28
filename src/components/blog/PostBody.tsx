@@ -14,6 +14,8 @@ import VideoPlayer from '@/components/blog-ui/VideoPlayer';
 // Everything here ends up in the initial HTML; there is no client JS.
 
 const imageSizes: Record<string, { width: number; height: number }> = preparedImages;
+// Static media URLs have no React Server Component route to prefetch.
+const localMedia = /^\/[^?#]+\.(?:webp|avif|jpe?g|png|svg|gif|mp4|webm)(?:[?#]|$)/i;
 const localDownload = /^\/downloads\/(?:[\w-][\w.-]*\/)*[\w-][\w.-]*$/;
 
 const paragraph = 'mb-5 text-[17px] leading-[1.7] text-zinc-800 sm:text-lg';
@@ -55,7 +57,7 @@ export function renderInline(text: string): ReactNode {
         ) : linkText);
       } else {
         parts.push(
-          href.startsWith('/') ? (
+          href.startsWith('/') && !localMedia.test(href) ? (
             <Link key={key++} href={href} className={textLink}>
               {renderInline(linkText)}
             </Link>
