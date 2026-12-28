@@ -3,6 +3,7 @@ import { getAllBlogPosts } from '@/lib/blog';
 import { getAllGlossaryTerms } from '@/lib/glossary';
 import { getToolListings } from '@/lib/tools';
 import { getAllComparisons } from '@/lib/compare';
+import { kabirFilm, kabirSlug } from '@/lib/kabir';
 import moves from '@/components/blog/camera-moves.json';
 
 // Google uses <lastmod> only when it is "consistently and verifiably accurate" and
@@ -73,6 +74,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (post.image) {
       images.push(`https://teeli.net${post.image}`);
     }
+    if (post.slug === kabirSlug) {
+      for (const file of ['classroom', 'opus-pose', 'ultra-portrait', 'outfits']) {
+        images.push(baseUrl + '/blog/kabir/' + file + '.webp');
+      }
+    }
     if (post.projectFiles?.comparison) {
       images.push(`https://teeli.net${post.projectFiles.comparison.plan}`);
     }
@@ -84,6 +90,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/blog/${post.slug}`,
       lastModified: toDay(post.dateModified ?? post.date),
       images: images.length > 0 ? images : undefined,
+      videos: post.slug === kabirSlug ? [{
+        title: kabirFilm.title,
+        description: kabirFilm.description,
+        thumbnail_loc: baseUrl + kabirFilm.poster,
+        content_loc: baseUrl + kabirFilm.src,
+        duration: kabirFilm.seconds,
+      }] : undefined,
     };
   });
 

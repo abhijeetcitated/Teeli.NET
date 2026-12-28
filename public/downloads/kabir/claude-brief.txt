@@ -1,0 +1,5 @@
+Initial character brief
+Recreate the character in this image as closely as possible in Blender. Build and rig a 3D model at 4K quality or higher. Match the hair and clothes, put him in jeans and make him walk. Import the fabric or clothing textures from BlenderKit. If the hands, legs or anything else still move unnaturally after rigging, check whether Blender already has a ready-made rig we can put our character into for realistic animation. Start now without wasting time.
+
+Walk and run follow-up
+What are you making now? We already have a map and location. Leave that for later. Finish Kabir so he can move naturally and show me a walk and a run.

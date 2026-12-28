@@ -9,6 +9,8 @@ import { parseMarkdownToAST } from '@/lib/markdown-parser';
 import { generateArticleSchema, generateBreadcrumbSchema, imageMimeType } from '@/lib/seo-schema';
 import Breadcrumb from '@/components/blog/Breadcrumb';
 import PostBody from '@/components/blog/PostBody';
+import { kabirFilm, kabirSlug } from '@/lib/kabir';
+import KabirStudy from '@/components/blog/KabirStudy';
 import K1Panel from '@/components/blog/K1Panel';
 import PortraitFilm from '@/components/blog/PortraitFilm';
 import FloorPlanStudy from '@/components/blog/FloorPlanStudy';
@@ -115,6 +117,21 @@ function postSchemas(post: NonNullable<ReturnType<typeof getBlogPostBySlug>>) {
       duration: film.duration,
     };
   }
+  if (post.slug === kabirSlug) {
+    article.video = {
+      '@type': 'VideoObject',
+      '@id': canonicalUrl + '#motion',
+      name: kabirFilm.title,
+      description: kabirFilm.description,
+      contentUrl: new URL(kabirFilm.src, canonicalUrl).href,
+      encodingFormat: 'video/mp4',
+      width: 772,
+      height: 808,
+      thumbnailUrl: new URL(kabirFilm.poster, canonicalUrl).href,
+      uploadDate: kabirFilm.uploadDate,
+      duration: 'PT' + kabirFilm.seconds + 'S',
+    };
+  }
   if (post.slug === cameraPost) {
     const moves: { id: string; title: string }[] = JSON.parse(
       readFileSync(join(process.cwd(), 'src/components/blog/camera-moves.json'), 'utf8'),
@@ -144,6 +161,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const nodes = parseMarkdownToAST(post.content);
   const lab = slug === cameraPost;
+  const kabir = slug === kabirSlug;
   const introEnd = lab ? nodes.findIndex(node => node.type === 'toc-marker') : -1;
   const characterEnd = lab ? nodes.findIndex(node => node.type === 'h2' && node.id === 'how-we-made-the-camera-examples') : -1;
   if (lab && (introEnd <= 0 || characterEnd <= introEnd)) {
@@ -163,18 +181,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
-      <article lang={post.language} className={lab ? 'max-w-5xl' : 'max-w-3xl'}>
+      <article lang={post.language} className={lab || kabir ? 'max-w-5xl' : 'max-w-3xl'}>
         {film ? <link rel="preload" as="image" href={film.poster} fetchPriority="high" /> : null}
         <Breadcrumb
-          prefetch={lab || film || study || panelIndex >= 0 ? false : undefined}
+          prefetch={lab || kabir || film || study || panelIndex >= 0 ? false : undefined}
           items={[
             { label: 'Home', href: '/' },
             { label: 'Blog', href: '/blog' },
-            { label: lab ? 'Camera animation' : post.title },
+            { label: lab ? 'Camera animation' : kabir ? 'Claude vs Astra in Blender' : post.title },
           ]}
         />
 
-        <header className={lab ? 'mt-4' : 'mt-6'}>
+        <header className={lab || kabir ? 'mt-4' : 'mt-6'}>
           <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-4xl">
             {post.title}
           </h1>
@@ -182,10 +200,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {post.language === 'de-DE' ? 'Von' : 'By'} <span className="font-semibold text-zinc-700">{post.author}</span>
             {' · '}
             <time dateTime={published}>{post.language === 'de-DE' && published ? new Date(published).toLocaleDateString('de-DE', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }) : post.date}</time>
-            {(project || lab) && post.dateModified ? (
+            {(project || lab || kabir) && post.dateModified ? (
               <> · Updated <time dateTime={post.dateModified}>{new Date(post.dateModified).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })}</time></>
             ) : null}
-            {post.readTime ? <span className={lab ? 'hidden sm:inline' : undefined}> · {post.readTime}</span> : null}
+            {post.readTime ? <span className={lab || kabir ? 'hidden sm:inline' : undefined}> · {post.readTime}</span> : null}
           </p>
         </header>
 
@@ -235,7 +253,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </section>
         ) : null}
 
-        {post.image && !lab && !study && panelIndex === -1 ? (
+        {post.image && !lab && !kabir && !study && panelIndex === -1 ? (
           <div className="mt-8">
             <ResponsiveImage
               src={post.image}
@@ -253,7 +271,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <K1Panel prompts={[readBrief(1), readBrief(2)]} />
           </>
         ) : null}
-        {lab ? (
+        {kabir ? <KabirStudy nodes={nodes} /> : lab ? (
           <>
             <PostBody nodes={nodes.slice(0, introEnd)} />
             <CameraLab />
@@ -285,7 +303,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <section className="mt-12 rounded-xl border border-zinc-200 bg-zinc-50 p-6" aria-labelledby="next-lesson">
               <h2 id="next-lesson" className="text-2xl font-bold tracking-tight text-zinc-900">{lesson.question}</h2>
               <p className="my-4 leading-relaxed text-zinc-700">{lesson.tip}</p>
-              <Link href={'/blog/' + nextPost.slug} className={textLink}>{lesson.anchor} →</Link>
+              <Link href={'/blog/' + nextPost.slug + (slug === 'blender-camera-movement-product' && nextPost.slug === kabirSlug ? '#earlier-camera-test-with-claude-opus-55-and-gpt-63-astra' : '')} className={textLink}>{lesson.anchor} →</Link>
             </section>
           ) : <CTASection />
         )}
