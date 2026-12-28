@@ -1,0 +1,5 @@
+Initial cast brief
+All right, let’s do it. Work through them one at a time, starting from the beginning. Don’t remake the animated characters we’ve already built. Copy and reuse them. Take the fastest route. You can use BlenderKit for textures or clothing. Use all the images in the reference folder as visual references for the characters. Don’t spend all our time making a huge crowd. Build just enough people for it to read as a crowd. Look through the images and work out the rest. The crowd should be much smaller than in the references. Work quickly.
+
+Later appearance revision
+The characters look poor and the quality needs work. You could import better-fitting hair from BlenderKit. Start by copying the hero, then change the face and adjust the body. Use the clothing to distinguish the characters. Import free fabric textures from BlenderKit. Vary height and width too. Work quickly.

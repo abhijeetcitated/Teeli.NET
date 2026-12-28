@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // These clips are served directly from public. No server route reads their bytes.
+  outputFileTracingExcludes: {
+    '/*': ['public/camera-lab/*.mp4', 'public/blog/kabir/*.mp4'],
+  },
+
   /* Performance-optimized config */
   compress: true, // Enable gzip compression
   poweredByHeader: false, // Remove X-Powered-By header

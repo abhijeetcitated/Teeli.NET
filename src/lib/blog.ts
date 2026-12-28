@@ -148,8 +148,8 @@ function extractFAQFromContent(content: string): { faqItems: FAQItem[], cleanedC
   return { faqItems, cleanedContent };
 }
 
-// Recursive function to find blog post by slug in nested folders
-function findBlogPostBySlug(dir: string, slug: string): string | null {
+// Read while traversing the blog directory so tracing stays scoped to the content tree.
+function readBlogPostBySlug(dir: string, slug: string): string | null {
   try {
     const items = fs.readdirSync(dir, { withFileTypes: true });
     
@@ -158,10 +158,10 @@ function findBlogPostBySlug(dir: string, slug: string): string | null {
       
       if (item.isDirectory()) {
         // Recursively search in subdirectories
-        const found = findBlogPostBySlug(fullPath, slug);
-        if (found) return found;
+        const found = readBlogPostBySlug(fullPath, slug);
+        if (found !== null) return found;
       } else if (item.isFile() && item.name === `${slug}.json`) {
-        return fullPath;
+        return fs.readFileSync(fullPath, 'utf-8');
       }
     }
   } catch (error) {
@@ -175,13 +175,9 @@ function findBlogPostBySlug(dir: string, slug: string): string | null {
 export function getBlogPostBySlug(slug: string): BlogPost | null {
   try {
     const blogDir = path.join(process.cwd(), 'content', 'blog');
-    const filePath = findBlogPostBySlug(blogDir, slug);
-    
-    if (!filePath || !fs.existsSync(filePath)) {
-      return null;
-    }
+    let fileContent = readBlogPostBySlug(blogDir, slug);
+    if (fileContent === null) return null;
 
-    let fileContent = fs.readFileSync(filePath, 'utf-8');
     // Remove BOM if present (check if file has content first)
     if (fileContent.length > 0 && fileContent.charCodeAt(0) === 0xFEFF) {
       fileContent = fileContent.slice(1);

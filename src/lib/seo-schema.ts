@@ -40,7 +40,8 @@ export function imageMimeType(path: string): string | undefined {
 
 // Hero image height: the site OG image (next/og, /opengraph-image) is 1200 × 630; post heroes are 1200 × 900.
 function heroImageHeight(path: string): number {
-  return path.split(/[?#]/)[0].endsWith('/opengraph-image') ? 630 : 900;
+  const src = path.split(/[?#]/)[0];
+  return src.endsWith('/opengraph-image') || src.endsWith('/blog/kabir/cover.webp') ? 630 : 900;
 }
 
 // Generate Article schema

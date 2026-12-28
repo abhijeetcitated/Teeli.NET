@@ -2,6 +2,7 @@ import { getAllBlogPosts, getBlogPostBySlug } from '@/lib/blog';
 import { getToolListings } from '@/lib/tools';
 import { getAllGlossaryTerms } from '@/lib/glossary';
 import { getAllComparisons } from '@/lib/compare';
+import { kabirFilm, kabirSlug } from '@/lib/kabir';
 import moves from '@/components/blog/camera-moves.json';
 
 /**
@@ -181,6 +182,15 @@ Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + term
         project?.practiceNote ?? '',
         film ? `- [${film.title}](${SITE}${film.src}) — ${film.description} [Captions](${SITE}${film.captions})` : '',
         absolutizeLinks(full.content.trim(), url),
+        ...(meta.slug === kabirSlug ? [
+          '### Kabir motion and character skills',
+          '- [' + kabirFilm.title + '](' + SITE + kabirFilm.src + ') — ' + kabirFilm.description,
+          ...['claude', 'codex'].map(client => {
+            const base = SITE + '/downloads/kabir/' + client;
+            return '- ' + (client === 'claude' ? 'Claude Code' : 'Codex') +
+              ' [translated prompts](' + base + '-brief.txt) · [skill](' + base + '.md) · [Blender checker and skill](' + base + '.zip)';
+          }),
+        ] : []),
         ...(meta.slug === 'blender-camera-skill-preset' ? [
           '### Camera movement video guides',
           'Each 10-second clip has a Codex and a Claude Code skill. The downloads include camera tracks for Blender.',
