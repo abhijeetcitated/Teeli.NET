@@ -113,7 +113,7 @@ export function generateArticleSchema(post: BlogPost, canonicalUrl: string) {
       "url": "https://teeli.net",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://teeli.net/teeli-logo.svg",
+        "url": "https://teeli.net/teeli-logo.png",
         "width": 512,
         "height": 512
       },
@@ -197,7 +197,7 @@ export function generateVideoObjectSchema(post: BlogPost, canonicalUrl: string) 
       "name": "TEELI.NET",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://teeli.net/teeli-logo.svg"
+        "url": "https://teeli.net/teeli-logo.png"
       }
     },
     "author": {
@@ -253,7 +253,7 @@ export function generateContentVideoSchemas(post: BlogPost, canonicalUrl: string
         "name": "TEELI.NET",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://teeli.net/teeli-logo.svg"
+          "url": "https://teeli.net/teeli-logo.png"
         }
       },
       "author": {

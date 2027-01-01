@@ -105,7 +105,7 @@ export default async function GlossaryTermPage({
           '@type': 'Organization',
           name: 'TEELI',
           url: 'https://teeli.net',
-          logo: { '@type': 'ImageObject', url: 'https://teeli.net/favicon.ico' },
+          logo: { '@type': 'ImageObject', url: 'https://teeli.net/teeli-logo.png' },
         },
         ...(handout && {
           hasPart: {

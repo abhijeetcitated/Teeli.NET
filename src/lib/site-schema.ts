@@ -30,8 +30,8 @@ export function generateSiteSchemaGraph(): object {
     logo: {
       '@type': 'ImageObject',
       '@id': `${SITE_URL}/#logo`,
-      url: `${SITE_URL}/teeli-logo.svg`,
-      contentUrl: `${SITE_URL}/teeli-logo.svg`,
+      url: `${SITE_URL}/teeli-logo.png`,
+      contentUrl: `${SITE_URL}/teeli-logo.png`,
       caption: 'TEELI.NET',
     },
     image: { '@id': `${SITE_URL}/#logo` },
