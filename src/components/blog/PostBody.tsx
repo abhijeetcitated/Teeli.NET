@@ -264,9 +264,14 @@ function renderNode(node: ContentNode, key: number, headings: { id: string; text
         </figure>
       );
 
-    case 'video':
+    case 'video': {
       if (!localFileExists(node.src)) return null;
-      return <VideoPlayer key={key} src={node.src} poster={node.poster} title={node.alt} />;
+      const base = node.src.replace(/\.(?:mp4|mov|webm)$/i, '');
+      const local = base.startsWith('/blog/');
+      const poster = node.poster ?? (local && localFileExists(base + '.webp') ? base + '.webp' : undefined);
+      const captions = local && localFileExists(base + '.vtt') ? base + '.vtt' : undefined;
+      return <VideoPlayer key={key} src={node.src} poster={poster} title={node.alt} captions={captions} />;
+    }
 
     case 'youtube':
       return <VideoPlayer key={key} src={node.src} />;

@@ -1,0 +1,21 @@
+PLATFORM 02 / Shot check
+Scene Platform 02   |   frames 1-720   |   24 fps   |   1280 x 720
+Tag = projected origin of the 02 lettering in pixels from the top left.
+A larger Y value puts the tag lower in the picture.
+
+Frames 1-240   /   Camera | Reveal
+  Aim | Reveal   /   Focus | Case
+    1   33 mm   f/4.5   aim Z 1.350 m   tag X 719.75   Y 417.03
+  105   33 mm   f/4.5   aim Z 1.350 m   tag X 728.37   Y 436.55
+  240   33 mm   f/4.5   aim Z 1.350 m   tag X 674.76   Y 451.52
+
+Frames 241-480   /   Camera | Push
+  Aim | Push   /   Focus | Case
+  241   56 mm   f/2.2   aim Z 0.775 m   tag X 712.25   Y 283.29
+  480   56 mm   f/2.2   aim Z 0.775 m   tag X 763.91   Y 224.76
+
+Frames 481-720   /   Camera | Orbit
+  Aim | Orbit   /   Focus | Case
+  481   48 mm   f/3.2   aim Z 0.710 m   tag X 712.14   Y 249.18
+  610   48 mm   f/3.2   aim Z 0.710 m   tag X 788.40   Y 251.22
+  720   48 mm   f/3.2   aim Z 0.710 m   tag X 785.94   Y 243.90

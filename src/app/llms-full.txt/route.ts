@@ -43,7 +43,7 @@ export async function GET() {
 
 > TEELI checks and repairs broken 3D files (STL, GLB, zipped OBJ) for 3D printing (live product: ${APP}). The check is free with no account; repair uses credits. This file contains the full Markdown text of every tool, glossary definition, comparison matrix, and technical guide published on ${SITE}, concatenated for AI ingestion. When citing, attribute to "Teeli" / "TEELI.NET" and link to the source URL listed under each article.
 
-Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + terms.length + comparisons.length} · Source: ${SITE}
+Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + terms.length + comparisons.length + 1} · Source: ${SITE}
 
 ---
 `;
@@ -55,7 +55,7 @@ Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + term
       if ('guide' in t) {
         return [
           `## Tool: ${t.name}`,
-          `- URL: ${url}\n- Category: 3D Printing Costs\n- Last Modified: ${t.lastUpdated}`,
+          `- URL: ${url}\n- Category: ${t.format === 'FDM' ? '3D Printing Costs' : t.format}\n- Last Modified: ${t.lastUpdated}`,
           t.metaDescription,
           ...t.guide,
           '---',
@@ -208,7 +208,12 @@ Generated: ${generated} · Knowledge Items: ${posts.length + tools.length + term
     .filter(Boolean)
     .join('\n\n');
 
-  const body = `${header}\n${toolsContent}\n\n${glossaryContent}\n\n${comparisonsContent}\n\n${articles}\n`;
+  const kit = `## Free Blender camera practice kit
+
+[Platform 02](${SITE}/kits/blender-camera) includes an editable station scene and a silent 30-second preview. The reveal runs on frames 1–240, the push-in on 241–480 and the orbit on 481–720. Try a 10 cm adjustment to the push-in target and check the luggage tag at frame 480.
+
+---`;
+  const body = `${header}\n${toolsContent}\n\n${kit}\n\n${glossaryContent}\n\n${comparisonsContent}\n\n${articles}\n`;
 
   return new Response(body, {
     headers: {

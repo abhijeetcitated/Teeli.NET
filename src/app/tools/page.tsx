@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/FooterOptimized';
-import { textLink } from '@/components/homepage/styles';
 import { getToolListings } from '@/lib/tools';
 
-const TITLE = '3D Printing Tools for STL Repair and Cost Estimates';
+const TITLE = 'Blender Animation, 3D Printing and STL Repair Tools';
 const DESCRIPTION =
-  'Estimate 3D printing costs and quote repeat orders. Check STL, GLB or zipped OBJ files for free without an account. Repair uses credits.';
+  'Plan Blender shots, check dubbing sync, estimate render time or quote a print. Check STL, GLB or zipped OBJ files for free. Repair uses credits.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,17 +15,36 @@ export const metadata: Metadata = {
   },
 };
 
+function Cards({ tools }: { tools: ReturnType<typeof getToolListings> }) {
+  return (
+    <ul className="mt-5 grid gap-4 md:grid-cols-3">
+      {tools.map(tool => (
+        <li key={tool.slug}>
+          <Link prefetch={false} href={`/tools/${tool.slug}`}
+            className="group flex h-full flex-col rounded-lg border border-[#d8dfda] bg-white p-6 transition-colors hover:border-[#08624f] focus-visible:outline-2 focus-visible:outline-[#08624f]">
+            <h3 className="text-xl font-bold leading-tight tracking-tight text-[#172521] group-hover:text-[#08624f]">
+              {tool.name}
+            </h3>
+            <p className="mb-6 mt-3 text-[15px] leading-relaxed text-zinc-700">{tool.metaDescription}</p>
+            <span className="mt-auto text-sm font-semibold text-[#08624f]">Open tool →</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function ToolsIndexPage() {
   const tools = getToolListings();
 
   return (
     <>
-      <main className="min-h-screen bg-white pt-16 text-zinc-700">
-        <div className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+      <main className="min-h-screen bg-[#fcfcf9] pt-16 text-zinc-700">
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-zinc-600">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="transition-colors duration-150 hover:text-orange-800">
+                <Link href="/" className="transition-colors duration-150 hover:text-[#08624f]">
                   Home
                 </Link>
               </li>
@@ -37,27 +55,25 @@ export default function ToolsIndexPage() {
             </ol>
           </nav>
 
-          <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-5xl">
-            3D printing and file repair tools
+          <h1 className="text-4xl font-bold leading-tight tracking-tight text-[#172521] sm:text-5xl">
+            Blender and 3D printing tools
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-700">
+          <section className="mt-10 border-t border-[#d8dfda] pt-7" aria-labelledby="animation">
+            <h2 id="animation" className="text-2xl font-bold tracking-tight text-[#172521]">Animation</h2>
+            <p className="mt-2 leading-relaxed">Try the examples or use your own numbers and files. All three tools run in your browser.</p>
+            <Cards tools={tools.filter(tool => tool.format === 'Animation')} />
+            <Link href="/kits/blender-camera" className="mt-5 inline-block font-semibold text-[#08624f] underline underline-offset-4">
+              Practise three camera moves in a free Blender scene →
+            </Link>
+          </section>
+          <section className="mt-10 border-t border-[#d8dfda] pt-7" aria-labelledby="printing">
+            <h2 id="printing" className="text-2xl font-bold tracking-tight text-[#172521]">3D printing and file repair</h2>
+            <p className="mt-2 max-w-3xl leading-relaxed">
             Price an FDM print using your slicer estimates, with no upload. To check a file, send an STL,
             GLB or zipped OBJ up to 200 MB to TEELI servers. Checks are free without an account. Repair uses credits.
-          </p>
-
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {tools.map((tool) => (
-              <li key={tool.slug} className="rounded-xl border border-zinc-200 bg-zinc-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-zinc-600">{tool.format.toUpperCase()}</p>
-                <h2 className="mt-1 text-xl font-bold text-zinc-900">
-                  <Link href={`/tools/${tool.slug}`} className={textLink}>
-                    {tool.name}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-700">{tool.metaDescription}</p>
-              </li>
-            ))}
-          </ul>
+            </p>
+            <Cards tools={tools.filter(tool => tool.format !== 'Animation')} />
+          </section>
         </div>
       </main>
       <Footer />

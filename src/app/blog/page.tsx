@@ -1,71 +1,81 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+import Image from 'next/image';
 import { getAllBlogPosts } from '@/lib/blog';
-import { textLink } from '@/components/homepage/styles';
 import { isoDate } from '@/components/blog/dates';
+import GuideIndex from './GuideIndex';
+import s from './index.module.css';
 
-const TITLE = '3D File Repair, AI and Blender Guides';
-const DESCRIPTION =
-  'Fix 3D printing files, set up Blender MCP and check AI-assisted camera work with editable projects, screenshots and measured examples.';
-
+const title = 'Blender Animation, AI Workflows & 3D File Repair Guides';
+const description = 'Go inside a Blender film, download an editable camera scene, compare two character rigs or find a fix for a 3D print that won’t slice.';
+const image = '/blog/100-points/ring-poster.webp';
+const film = '/blog/claude-blender-animation#ring-breakdown';
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title, description,
   alternates: { canonical: '/blog' },
-  openGraph: { type: 'website', url: 'https://teeli.net/blog', title: TITLE, description: DESCRIPTION },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  openGraph: { type: 'website', url: 'https://teeli.net/blog', title, description, images: [image] },
+  twitter: { card: 'summary_large_image', title, description, images: [image] },
 };
 
-// Server-rendered list of every post (newest first). No client JS.
+const features = [
+  ['/blog/claude-vs-gpt-astra-blender', '/blog/kabir/cover.webp', 'The reference and two versions of Kabir', 'Character test', 'Claude vs Astra in Blender', 'Compare the blinks, then see how steady each wrist stayed over 24 frames.'],
+  ['/kits/blender-camera', '/downloads/camera-practice/platform-02.webp', 'Red suitcase on a station platform', 'Free Blender file', 'One suitcase, three camera moves', 'Watch the reveal, push and orbit. Then open the scene and move the target yourself.'],
+  ['/blog/blender-animation-sound-sync', '/blog/100-points/sound-sync.webp', 'A mosquito wakes the student before the alarm', 'Sound edit  /  0:44', 'Why the glass hit comes late', 'Take the voice out of three scenes. Hear the gap between the wrist flick and the ring landing.'],
+];
+
 export default function BlogPage() {
-  const posts = getAllBlogPosts();
-
+  const entries = getAllBlogPosts().map(({slug,title,category,excerpt,date,dateModified,language}) => ({
+    slug,title,category,excerpt,language,iso:dateModified || isoDate(date) || '',
+    date:dateModified ? new Date(dateModified).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}) : date,
+  })).sort((a,b)=>b.iso.localeCompare(a.iso));
+  const schema = { '@context':'https://schema.org','@type':'CollectionPage',url:'https://teeli.net/blog',name:title,description,
+    mainEntity:{'@type':'ItemList',numberOfItems:entries.length,itemListElement:entries.map((item,index)=>({
+      '@type':'ListItem',position:index+1,url:'https://teeli.net/blog/'+item.slug,name:item.title,
+    }))}};
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
-      <h1 className="text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl">Blog</h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-700">
-        Guides to fixing 3D files that will not slice or load: non-manifold edges, open holes, flipped normals and slicer
-        errors. Explore 3D rendering with a{' '}
-        <Link href="/blog/3d-product-rendering-process-tools-visualization" className={textLink}>
-          Blender product lighting project
-        </Link>{' '}
-        you can download and edit.
-      </p>
-
-      <nav aria-label="Popular guides" className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-        <Link href="/blog/mesh-repair" className={textLink}>Repair a mesh</Link>
-        <Link href="/blog/ai-for-blender" className={textLink}>Choose an AI workflow</Link>
-        <Link href="/blog/blender-mcp-setup" className={textLink}>Connect Blender MCP</Link>
-        <Link href="/blog/blender-camera-movement-product" className={textLink}>Practise camera moves</Link>
-        <Link href="/blog/blender-ki-claude-verbinden" lang="de" className={textLink}>Anleitung auf Deutsch</Link>
-      </nav>
-
-      <ul className="mt-10 grid gap-4 md:grid-cols-2">
-        {posts.map((post) => (
-          <li key={post.slug} className="flex flex-col rounded-xl border border-zinc-200 bg-zinc-50 p-5">
-            <p className="text-sm text-zinc-600">
-              <time dateTime={isoDate(post.date)}>{post.date}</time>
-              {post.category ? <> · {post.category}</> : null}
-            </p>
-            <h2 lang={post.language} className="mt-2 text-lg font-bold leading-snug text-zinc-900">
-              <Link
-                href={`/blog/${post.slug}`}
-                className="transition-colors duration-150 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
-              >
-                {post.title}
-              </Link>
-            </h2>
-            {post.excerpt ? <p lang={post.language} className="mt-2 text-sm leading-relaxed text-zinc-700">{post.excerpt}</p> : null}
-            <Link
-              href={`/blog/${post.slug}`}
-              className={`${textLink} mt-4 self-start text-sm`}
-              aria-label={`Read: ${post.title}`}
-            >
-              Read the article
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className={s.paper}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}} />
+      <div className={s.wrap}>
+        <section className={s.hero}>
+          <div>
+            <p className={s.tag}>TEELI field notes &nbsp; / &nbsp; 100 Points</p>
+            <h1>Inside a Blender film.</h1>
+            <p className={s.dek}>On frame 3353 the ring is still in his hand. One frame later it’s in flight. See how the rig, camera and cut work together in our 18-minute animation.</p>
+            <div className={s.actions}>
+              <a className={s.primary} href={film}>Watch the breakdown <span>→</span></a>
+              <a className={s.more} href="#all-guides">All {entries.length} guides ↓</a>
+            </div>
+          </div>
+          <figure>
+            <a href={film} aria-label="Watch the 50-second Blender breakdown">
+              <Image src={image} alt="Skeleton, wireframe and shaded material passes of the ring throw" width={1280} height={720} priority unoptimized />
+              <span>▶ &nbsp; 0:50</span>
+            </a>
+            <figcaption>Three views of the same throw at the college fair.</figcaption>
+          </figure>
+        </section>
+        <section className={s.shelf}>
+          <div className={s.heading}><h2>From the studio</h2><Link prefetch={false} className={s.more} href="/blog/blender-ai-addons-agents-python">Inside the Blender AI agent →</Link></div>
+          <div className={s.cards}>
+            {features.map(([url,picture,alt,tag,name,copy])=>(
+              <a href={url} key={url}>
+                <Image src={picture} alt={alt} width={640} height={360} unoptimized />
+                <div className={s.tag}>{tag}</div>
+                <h3>{name}</h3><p>{copy}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+        <nav className={s.paths} aria-label="Popular guides">
+          <Link prefetch={false} href="/blog/ai-for-blender">Blender AI</Link>
+          <Link prefetch={false} href="/blog/blender-camera-skill-preset">Camera moves</Link>
+          <Link prefetch={false} href="/blog/blender-mcp-setup">Connect Blender MCP</Link>
+          <Link prefetch={false} href="/blog/mesh-repair">Repair a mesh</Link>
+          <Link prefetch={false} href="/blog/3d-product-rendering-process-tools-visualization">Product lighting</Link>
+          <Link prefetch={false} href="/blog/blender-ki-claude-verbinden" lang="de">Anleitung auf Deutsch</Link>
+        </nav>
+        <GuideIndex entries={entries} />
+      </div>
     </div>
   );
 }

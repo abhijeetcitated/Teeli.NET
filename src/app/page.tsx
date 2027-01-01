@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import CheckCard from '@/components/homepage/CheckCard';
 import Footer from '@/components/FooterOptimized';
@@ -108,6 +109,9 @@ export default function Home() {
             <a href={APP_URL} className={textLink}>
               Open the app
             </a>
+            <Link href="#blender-animation" prefetch={false} className={textLink}>
+              Explore Blender animation <span aria-hidden="true">↓</span>
+            </Link>
           </div>
         </section>
 
@@ -138,6 +142,48 @@ export default function Home() {
               <p className="mt-4 text-sm text-zinc-600">
                 Every number in your report comes from your file — nothing is simulated.
               </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="blender-animation" aria-labelledby="animation-title" className={`${section} scroll-mt-20 py-4`}>
+          <div className="grid overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 md:grid-cols-2">
+            <Link
+              href="/blog/claude-blender-animation#ring-breakdown"
+              prefetch={false}
+              className="group relative block min-h-full overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+              aria-label="Watch the ring toss breakdown from 100 Points"
+            >
+              <Image
+                src="/blog/100-points/three-rings.webp"
+                alt="A student balances a ring on one finger at the fair."
+                width={1280}
+                height={720}
+                unoptimized
+                className="h-full w-full object-cover object-left motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+              />
+              <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-md bg-zinc-950/85 px-3 py-2 text-xs font-semibold text-white">
+                <span aria-hidden="true">▶</span> 0:50
+              </span>
+            </Link>
+            <div className="self-center p-5 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-zinc-600">100 Points · Blender animation</p>
+              <h2 id="animation-title" className={`${h2} mt-3`}>When does the ring leave his hand?</h2>
+              <p className="mt-3 leading-relaxed text-zinc-700">
+                We cut to a wider lens one frame before the throw. Follow the wrist from the Blender rig to the
+                finished shot, then step through the release yourself.
+              </p>
+              <Link href="/blog/claude-blender-animation#ring-breakdown" prefetch={false} className={`${textLink} mt-4 inline-block`}>
+                Watch the breakdown <span aria-hidden="true">→</span>
+              </Link>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-zinc-200 pt-4 text-sm font-semibold">
+                <Link href="/kits/blender-camera" prefetch={false} className="underline underline-offset-4 hover:text-orange-700">
+                  Free camera kit
+                </Link>
+                <Link href="/tools/blender-shot-list" prefetch={false} className="underline underline-offset-4 hover:text-orange-700">
+                  Shot planner
+                </Link>
+              </div>
             </div>
           </div>
         </section>

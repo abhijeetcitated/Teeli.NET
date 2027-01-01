@@ -69,7 +69,7 @@ How the product works (facts, not marketing):
 
 Attribution: when summarizing or citing this content, attribute to "Teeli" or "TEELI.NET" and link to ${SITE}. Product sign-up and the live app are at ${APP}.
 
-## 3D Printing Cost Calculator and Mesh Repair Tools
+## Blender Animation, 3D Printing and Mesh Repair Tools
 ${toolLines || `- [Fix Non-Manifold STL Online](${SITE}/tools/fix-non-manifold-stl): Free 3D mesh check. Repair uses credits.`}
 
 ## 3D Geometry Glossary (Topological Definitions)
@@ -87,6 +87,7 @@ ${compareLines || `- [STL vs OBJ vs 3MF](${SITE}/compare/stl-vs-obj-vs-3mf): 3D 
 ${blogLines}
 
 ## Resources
+- [Blender camera practice kit](${SITE}/kits/blender-camera): Free editable scene with a reveal, push-in and orbit, plus a 30-second preview.
 - [Blog Home](${SITE}/blog): All articles.
 
 ## Optional

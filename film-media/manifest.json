@@ -1,0 +1,30 @@
+{
+  "public/blog/100-points/fair-cut.mp4": {
+    "count": 15,
+    "sha256": "4fe38b7380c1a41140078d7cb5079ae7ea46d191ab05b8ed0902f8865537d9de"
+  },
+  "public/blog/100-points/fair-short.mp4": {
+    "count": 12,
+    "sha256": "1aa523c1c92b350efbc421fea0e2877ef9870cdf8e25b1118d195276e89c7695"
+  },
+  "public/blog/100-points/ring-breakdown.mp4": {
+    "count": 39,
+    "sha256": "ae8f92d1365df92332e95a8b00be1f0a013e5e51c000ab22e91084e95923cd81"
+  },
+  "public/blog/100-points/sound-effects.mp4": {
+    "count": 18,
+    "sha256": "5782c3afe71085590409b5661e36d1330db1ae7e3b5477c023abde4b3a8f8450"
+  },
+  "public/blog/100-points/sound-sync.mp4": {
+    "count": 18,
+    "sha256": "b666eb8a2ee4f67e944a5899c23d38b96abbca151d55f24777560a869bb76283"
+  },
+  "public/blog/100-points/three-rings.mp4": {
+    "count": 18,
+    "sha256": "807003f2389cd9ef5c7cb9f7f3cdeed8bad8276a6729fff29bde8b374bcced29"
+  },
+  "public/downloads/camera-practice/platform-02.mp4": {
+    "count": 31,
+    "sha256": "708f311a23a2078357a46d1c794dfe45daca1380d08b9fdfa5da9f8134308c14"
+  }
+}

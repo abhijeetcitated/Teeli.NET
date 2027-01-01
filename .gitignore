@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Film clips assembled locally from verified source parts
+/public/blog/100-points/fair-cut.mp4
+/public/blog/100-points/fair-short.mp4
+/public/blog/100-points/ring-breakdown.mp4
+/public/blog/100-points/sound-effects.mp4
+/public/blog/100-points/sound-sync.mp4
+/public/blog/100-points/three-rings.mp4
+/public/downloads/camera-practice/platform-02.mp4

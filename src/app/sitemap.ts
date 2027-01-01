@@ -41,6 +41,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Base URLs
   const baseUrl = 'https://teeli.net';
 
+  const lessons: Record<string, { title: string; clip: string; poster: string; seconds: number }> = {
+    'blender-animation-sound-sync': {
+      title: 'Sound cues in 100 Points with Hindi narration',
+      clip: '100-points/sound-sync', poster: '100-points/sound-sync', seconds: 44,
+    },
+    'claude-blender-animation': {
+      title: 'From Blender rig to the three-ring throw in 100 Points',
+      clip: '100-points/ring-breakdown', poster: '100-points/ring-poster', seconds: 50,
+    },
+    'blender-free-camera-navigation': {
+      title: 'Why the camera resets when you scrub the timeline',
+      clip: 'free-camera-navigation/camera-snap', poster: 'free-camera-navigation/camera-snap', seconds: 30,
+    },
+  };
+
   const newestPost = newest(blogs.map((post) => toDay(post.dateModified ?? post.date)));
   const cameraVideos: MetadataRoute.Sitemap = moves.map(({ id, title, summary }) => ({
     url: baseUrl + '/blog/blender-camera-skill-preset/watch/' + id,
@@ -56,7 +71,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: '2026-12-20' },
+    { url: baseUrl, lastModified: '2026-12-31' },
+    {
+      url: baseUrl + '/kits/blender-camera',
+      lastModified: '2026-12-31',
+      images: [baseUrl + '/downloads/camera-practice/platform-02.webp'],
+      videos: [{
+        title: 'Platform 02 • Three camera moves in Blender',
+        description: 'Follow a red suitcase through a reveal, push-in and orbit in an editable station scene.',
+        thumbnail_loc: baseUrl + '/downloads/camera-practice/platform-02.webp',
+        content_loc: baseUrl + '/downloads/camera-practice/platform-02.mp4',
+        duration: 30,
+      }],
+    },
     { url: `${baseUrl}/blog`, lastModified: newestPost },
     { url: baseUrl + '/labs/vortex-92', lastModified: '2026-12-23' },
     { url: `${baseUrl}/docs`, lastModified: SITE_UPDATED },
@@ -86,6 +113,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images.push(`https://teeli.net${post.thumbnail}`);
     }
 
+    const lesson = lessons[post.slug];
     return {
       url: `${baseUrl}/blog/${post.slug}`,
       lastModified: toDay(post.dateModified ?? post.date),
@@ -96,6 +124,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         thumbnail_loc: baseUrl + kabirFilm.poster,
         content_loc: baseUrl + kabirFilm.src,
         duration: kabirFilm.seconds,
+      }] : lesson ? [{
+        title: lesson.title,
+        description: post.metaDescription || post.excerpt,
+        thumbnail_loc: baseUrl + '/blog/' + lesson.poster + '.webp',
+        content_loc: baseUrl + '/blog/' + lesson.clip + '.mp4',
+        duration: lesson.seconds,
       }] : undefined,
     };
   });

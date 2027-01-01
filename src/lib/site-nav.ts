@@ -19,6 +19,7 @@ export type FloatingNavItem = {
 /** Top-level links on the site navbar (logo, these, then "Open app"). /compare and the old Pipeline pages stay
  * live but are no longer in the navbar. */
 export const floatingNavItems: FloatingNavItem[] = [
+  { label: "Blender AI", href: "/blog/ai-for-blender" },
   { label: "Tools", href: "/tools" },
   { label: "Glossary", href: "/glossary" },
   { label: "Blog", href: "/blog" },

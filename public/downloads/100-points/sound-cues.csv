@@ -1,0 +1,31 @@
+film_frame_1_based,cue_seconds_in_film,clip_frame_1_based,cue_seconds_in_clip,sound,cue
+23,0.92,23,0.92,pillow,head settles
+107,4.42,107,4.42,wing2,mosquito approaches left ear
+177,7.34,177,7.34,wing2,last buzz before palm closes
+190,7.88,190,7.88,cloth,arm lifts
+195,8.067,195,8.067,pillow,hand covers left ear
+211,8.74,211,8.74,wing2,cross to right ear
+3005,125.175,270,11.21667,chalk,rings in palm
+3009,125.313,274,11.35467,chalk,rings in palm
+3012,125.451,277,11.49267,chalk,rings in palm
+3138,130.72,403,16.76167,swipe,ring spins on finger
+3145,130.99,410,17.03167,swipe,ring spins on finger
+3175,132.23,440,18.27167,air,wind direction
+3203,133.43,468,19.47167,ui,angle locks
+3303,137.58,568,23.62167,pulse,focus
+3353,139.67,618,25.71167,swipe,release ring 1
+3360,139.97,625,26.01167,glass,ring on bottle 1
+3362,140.046,627,26.08767,chalk,wood settles
+3570,148.725,835,34.76667,swipe,release ring 2
+3576,148.967,841,35.00867,swipe,release ring 3
+3578,149.025,843,35.06667,glass,ring on bottle 2
+3579,149.101,844,35.14267,chalk,wood settles
+3583,149.267,848,35.30867,glass,ring on bottle 3
+3585,149.343,850,35.38467,chalk,wood settles
+3628,151.135,893,37.17667,applause,claps for third ring
+4774,198.86,909,37.81833,cloth,on bed
+4786,199.39,921,38.34833,elastic,band tension
+4805,200.158,940,39.11633,elastic,band snaps
+4844,201.81,979,40.76833,swipe,rubber band reaches switch
+4848,201.971,983,40.92933,switch,lights out
+4879,203.26,1014,42.21833,cloth,hands rise in dark

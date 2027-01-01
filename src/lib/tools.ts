@@ -126,6 +126,34 @@ export const PRINT_CALCULATOR = {
   ],
 };
 
+// These tools use their own routes, separate from the file upload template.
+const animationTools = [
+  {
+    slug: 'blender-shot-list',
+    name: 'Blender shot list planner',
+    metaDescription: 'Mark cuts and voice cues. Find missing frames and changes in screen direction before you export the shot list as a CSV.',
+    guide: [
+      'Start with the opening or fair scene from 100 Points, or type your own shot ranges. Blender includes both end frames. A shot ending at 210 should be followed by one starting at 211.',
+    ],
+  },
+  {
+    slug: 'dubbing-sync-checker',
+    name: 'Dubbing sync checker',
+    metaDescription: 'Two takes can end together while a line lands late. Compare audio lengths and SRT cues to find the offset in frames.',
+    guide: [
+      'Compare the cue starts and ends at the frame rate of the edit. Check flagged lines against the picture. Matching file durations alone cannot establish lip sync.',
+    ],
+  },
+  {
+    slug: 'blender-render-time-calculator',
+    name: 'Blender render time calculator',
+    metaDescription: 'Try a crowd shot and a ceiling shot, then enter your own test times to estimate the wait and cost on a render farm.',
+    guide: [
+      'Time representative frames at your delivery resolution and quality. Compare the estimated finish time with the deadline and include retries when budgeting for a farm.',
+    ],
+  },
+].map(tool => ({ ...tool, format: 'Animation', lastUpdated: '2026-12-31' }));
+
 export function getToolListings() {
-  return [PRINT_CALCULATOR, ...getAllTools()];
+  return [...animationTools, PRINT_CALCULATOR, ...getAllTools()];
 }

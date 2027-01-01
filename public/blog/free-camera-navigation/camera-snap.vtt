@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+In our camera test, a closer crop vanished when we returned to frame 49.
+
+00:00:05.000 --> 00:00:10.000
+Auto Keying off. The camera starts with identical Location keys on frames 1 and 49.
+
+00:00:10.000 --> 00:00:15.000
+At frame 49, move the camera 24.23 mm closer. Leave the key unchanged.
+
+00:00:15.000 --> 00:00:20.000
+Scrub to frame 1 and return to 49. The bottle shrinks to 79.76% of the frame height.
+
+00:00:20.000 --> 00:00:25.000
+Repeat the move. Hover over Location and press I. Play from the start.
+
+00:00:25.000 --> 00:00:30.000
+Render frame 49. The bottle now holds at 86.96% with the same 90 mm lens.

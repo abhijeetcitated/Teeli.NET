@@ -8,6 +8,7 @@ import { getBlogPostBySlug, getAllBlogPosts, getRelatedBlogPosts } from '@/lib/b
 import { parseMarkdownToAST } from '@/lib/markdown-parser';
 import { generateArticleSchema, generateBreadcrumbSchema, imageMimeType } from '@/lib/seo-schema';
 import Breadcrumb from '@/components/blog/Breadcrumb';
+import FilmGuide, { filmRoutes } from '@/components/blog/FilmGuide';
 import PostBody from '@/components/blog/PostBody';
 import { kabirFilm, kabirSlug } from '@/lib/kabir';
 import KabirStudy from '@/components/blog/KabirStudy';
@@ -21,6 +22,7 @@ import CTASection from '@/components/blog-ui/CTASection';
 import { primaryButton, secondaryButton, textLink } from '@/components/homepage/styles';
 import RelatedPosts from './RelatedPosts';
 
+const ConnectionCheck = dynamic(() => import('@/components/blog/ConnectionCheck'));
 const CameraLab = dynamic(() => import('@/components/blog/CameraLab'));
 const CharacterLab = dynamic(() => import('@/components/blog/CameraLab').then(mod => mod.CharacterLab));
 const cameraPost = 'blender-camera-skill-preset';
@@ -160,6 +162,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   }
 
   const nodes = parseMarkdownToAST(post.content);
+  if (filmRoutes.includes('/blog/' + slug)) {
+    return (
+      <>
+        <FilmGuide post={post} nodes={nodes} />
+        {postSchemas(post).map((schema, i) => (
+          <script key={i} type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
+        ))}
+      </>
+    );
+  }
   const lab = slug === cameraPost;
   const kabir = slug === kabirSlug;
   const introEnd = lab ? nodes.findIndex(node => node.type === 'toc-marker') : -1;
@@ -253,7 +266,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </section>
         ) : null}
 
-        {post.image && !lab && !kabir && !study && panelIndex === -1 ? (
+        {slug === 'blender-mcp-connection-errors' ? <ConnectionCheck /> : post.image && !lab && !kabir && !study && panelIndex === -1 ? (
           <div className="mt-8">
             <ResponsiveImage
               src={post.image}

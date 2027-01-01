@@ -1,9 +1,27 @@
 import type { NextConfig } from "next";
 
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
+import clips from './film-media/manifest.json';
+
+// Assemble the editorial MP4s before Next inventories public files.
+for (const [target, { count, sha256 }] of Object.entries(clips)) {
+  const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex');
+  if (existsSync(target) && digest(readFileSync(target)) === sha256) continue;
+  const parts = Array.from({ length: count }, (_, index) =>
+    readFileSync(join(process.cwd(), 'film-media', basename(target) + '.' + index + '.part'))
+  );
+  const video = Buffer.concat(parts);
+  if (digest(video) !== sha256) throw new Error('Invalid film data for ' + target);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, video);
+}
+
 const nextConfig: NextConfig = {
   // These clips are served directly from public. No server route reads their bytes.
   outputFileTracingExcludes: {
-    '/*': ['public/camera-lab/*.mp4', 'public/blog/kabir/*.mp4'],
+    '/*': ['public/camera-lab/*.mp4', 'public/blog/kabir/*.mp4', 'film-media/**', 'public/blog/100-points/*.mp4', 'public/downloads/camera-practice/*.mp4'],
   },
 
   /* Performance-optimized config */

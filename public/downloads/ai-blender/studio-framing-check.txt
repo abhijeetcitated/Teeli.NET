@@ -1,0 +1,37 @@
+TEELI Studio / private pilot / Blender 5.3.1
+D1 still framing test, 31 December 2026
+Abridged local observations. No source file paths or account data.
+The harness set subject choices. The window test used clicks for preview
+and save and a key event to confirm. It made no model request.
+
+PASS  Starts in D1 with 204 parts and local chat
+PASS  Whole product preview by click
+PASS  No save without confirmation
+PASS  Cancel restores camera
+PASS  Explicit selection only
+PASS  Changed selection invalidates save
+PASS  Changed camera invalidates save
+PASS  Cancel preserves new manual shift
+PASS  Set backdrop rejected
+PASS  Named part picked independently of selection
+PASS  Moved part invalidates save
+PASS  Manual save handler clears preview
+PASS  Centred with safe margin
+PASS  Save dialog waits for confirmation
+PASS  Verification can be cancelled
+PASS  Retry matches first preview
+PASS  Verified copy saved after confirmation
+PASS  Workspace restored with original selection
+
+Reopened copy / whole product / frame 1
+camera = D1 hero
+projection = ORTHO
+meshes = 198
+labels = 6
+width = 0.9399999938905239
+height = 0.8499079272150993
+center = [0.49999997206032276, 0.4999999739229679]
+margin = 0.029999975115060806
+Dimensions = 960 x 720
+Width, height, centre and margin are fractions of the frame.
+No animation, occlusion or final-pixel check.

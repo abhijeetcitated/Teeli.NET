@@ -1,0 +1,25 @@
+{
+  "checked": "2026-12-31",
+  "environment": {
+    "client": "Independent local MCP client",
+    "application": "Blender 5.3.1",
+    "package": "mcp-for-blender 2.7.1",
+    "serverInfo": {
+      "name": "MCP for Blender",
+      "version": "1.30.0"
+    },
+    "addon": "2.12",
+    "addon_protocol": 23
+  },
+  "method": "get_scene_info",
+  "arguments": {
+    "fields": [
+      "settings"
+    ],
+    "limit": 6
+  },
+  "listener_off_first_sentence": "Error getting scene info: Could not connect to Blender at 127.0.0.1:61009.",
+  "omitted": "Private file location, install suggestion and related setup notes in the failure response omitted.",
+  "listener_on": "Scene 'Seat check' | 1 camera, 1 light, 1 mesh | active Moss-347 | selected Moss-347 | mode OBJECT\n(unsaved) | engine BLENDER_EEVEE | frames 1-250 (now 1) at 24 fps | 1920x1080 | camera Stall-156 | HDRI none | unit scale 1.0\n\nShowing 3 of 3 (name | type):\nMoss-347 | mesh\nLight | light\nStall-156 | camera",
+  "renamed_without_saving": "Scene 'Seat check' | 1 camera, 1 light, 1 mesh | active Ochre-821 | selected Ochre-821 | mode OBJECT\n(unsaved) | engine BLENDER_EEVEE | frames 1-250 (now 1) at 24 fps | 1920x1080 | camera Fair-932 | HDRI none | unit scale 1.0\n\nShowing 3 of 3 (name | type):\nOchre-821 | mesh\nLight | light\nFair-932 | camera"
+}

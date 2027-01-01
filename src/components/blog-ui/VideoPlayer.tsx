@@ -1,6 +1,7 @@
 interface VideoPlayerProps {
   src: string;
   poster?: string;
+  captions?: string;
   title?: string;
 }
 
@@ -14,7 +15,7 @@ function embedUrl(src: string): string | null {
 
 // Server component: YouTube/Vimeo links become a lazy iframe, hosted files a native <video> with controls
 // (no autoplay, nothing downloaded until the reader presses play).
-export default function VideoPlayer({ src, poster, title }: VideoPlayerProps) {
+export default function VideoPlayer({ src, poster, title, captions }: VideoPlayerProps) {
   const embed = embedUrl(src);
 
   if (embed) {
@@ -36,6 +37,7 @@ export default function VideoPlayer({ src, poster, title }: VideoPlayerProps) {
     <div className="my-8 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
       <video controls playsInline preload="none" poster={poster} className="h-auto w-full" aria-label={title}>
         <source src={src} type="video/mp4" />
+        {captions && <track kind="captions" src={captions} srcLang="en" label="English" />}
       </video>
     </div>
   );

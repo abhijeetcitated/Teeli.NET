@@ -1,0 +1,4 @@
+Shot,Part,First frame (1-based),Last frame (inclusive),Move,Lens (mm),Framing,Camera travel,Frames,FPS,Editorial cue
+S26,2,2118,2204,CRANE,28,full body,"forward 3.54 m, left 0.49 m, down 2.20 m, tilt 15°",87,24,Locate the stall before the question
+S27,2,2205,2265,PUSH,42,waist,forward 0.53 m,61,24,Follow the students gaze
+S28,2,2266,2325,PUSH,75,chest,forward 0.44 m,60,24,Hold long enough to see the turn
