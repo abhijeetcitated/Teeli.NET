@@ -1,0 +1,3446 @@
+/* Base layout and components */
+@font-face {
+  font-family: TeeliInter;
+  src: url(/landing/v4/400.woff) format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: TeeliInter;
+  src: url(/landing/v4/700.woff) format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+.teeliV4 {
+  --navy: #0b162d;
+  --blue: #174ee6;
+  --hover: #103bb8;
+  --ice: #f3f7ff;
+  --body: #48576e;
+  --line: #dfe6ef;
+  --soft: #f5f8fc;
+  --shadow: 0 12px 40px #17376616;
+}
+.teeliV4 * {
+  box-sizing: border-box;
+}
+html:has(.teeliV4) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+.teeliV4 {
+  margin: 0;
+  background: #fff;
+  color: var(--navy);
+  font: 16px/1.55 TeeliInter, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body:has(.teeliV4 dialog[open]) {
+  overflow: hidden;
+}
+.teeliV4 button,
+.teeliV4 input,
+.teeliV4 textarea {
+  font: inherit;
+  color: inherit;
+}
+.teeliV4 button,
+.teeliV4 summary {
+  cursor: pointer;
+}
+.teeliV4 button {
+  padding: 0;
+  background: none;
+  border: 0;
+  line-height: 1.3;
+}
+.teeliV4 a,
+.teeliV4 button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s, border-color 0.18s, transform 0.18s;
+}
+.teeliV4 a {
+  color: inherit;
+  text-decoration: none;
+}
+.teeliV4 a:hover {
+  color: var(--blue);
+}
+.teeliV4 a:focus-visible,
+.teeliV4 button:focus-visible,
+.teeliV4 input:focus-visible,
+.teeliV4 summary:focus-visible,
+.teeliV4 textarea:focus-visible {
+  outline: 3px solid #4778ff;
+  outline-offset: 4px;
+}
+.teeliV4 h1,
+.teeliV4 h2,
+.teeliV4 h3,
+.teeliV4 p,
+.teeliV4 figure {
+  margin: 0;
+}
+.teeliV4 h2,
+.teeliV4 h3 {
+  line-height: 1.13;
+}
+.teeliV4 h2 {
+  font-size: clamp(32px, 2.85vw, 43px);
+  letter-spacing: -0.052em;
+}
+.teeliV4 h3 {
+  font-size: 21px;
+  letter-spacing: -0.037em;
+}
+.teeliV4 p {
+  color: var(--body);
+  line-height: 1.6;
+}
+.teeliV4 img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.teeliV4 [hidden],
+.teeliV4 .defs {
+  display: none !important;
+}
+.teeliV4 .ico {
+  width: 1.23em;
+  height: 1.23em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  vertical-align: middle;
+}
+.teeliV4 .wrap {
+  width: min(88%, 1320px);
+  margin-inline: auto;
+}
+.teeliV4 .skip {
+  position: absolute;
+  top: -100px;
+  z-index: 10;
+  background: white;
+  padding: 10px;
+}
+.teeliV4 .skip:focus {
+  top: 10px;
+}
+.teeliV4 .btn,
+.teeliV4 .round,
+.teeliV4 .modes,
+.teeliV4 .modes button,
+.teeliV4 .options button,
+.teeliV4 .kicker,
+.teeliV4 .more,
+.teeliV4 .actions,
+.teeliV4 .spec,
+.teeliV4 .navact,
+.teeliV4 .navtoggle,
+.teeliV4 .drop > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.teeliV4 .btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  min-height: 54px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  padding: 0 23px;
+  gap: 10px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.teeliV4 .btn .ico {
+  font-size: 17px;
+}
+.teeliV4 .primary,
+.teeliV4 .primary:visited {
+  color: #fff;
+  background: var(--blue);
+  box-shadow: inset 0 1px 0 #ffffff24, 0 3px 8px #174ee61a;
+}
+.teeliV4 .primary:hover {
+  background: var(--hover);
+  color: #fff;
+  box-shadow: 0 4px 14px #174ee633;
+}
+.teeliV4 .secondary {
+  background: #fff;
+  border-color: #ccd7e7;
+  box-shadow: 0 2px 4px #14223808;
+}
+.teeliV4 .secondary:hover {
+  border-color: #86a8fa;
+  color: var(--blue);
+}
+.teeliV4 .btn:active {
+  transform: scale(0.98);
+}
+.teeliV4 .round {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 19px;
+  flex: none;
+}
+.teeliV4 .round:hover {
+  background: var(--ice);
+  color: var(--blue);
+}
+.teeliV4 .textlink,
+.teeliV4 .more,
+.teeliV4 .answers a,
+.teeliV4 .dialog-content p a {
+  color: var(--blue);
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.teeliV4 .more {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  text-decoration: none;
+  font-size: 15px;
+}
+.teeliV4 .more:hover,
+.teeliV4 .textlink:hover,
+.teeliV4 .answers a:hover,
+.teeliV4 .dialog-content p a:hover {
+  color: var(--hover);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.teeliV4 header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fff;
+  border-bottom: 1px solid #14234710;
+}
+.teeliV4 .topbar {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.teeliV4 .brand {
+  width: 158px;
+  display: inline-block;
+  flex: none;
+}
+.teeliV4 nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.55vw, 42px);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.teeliV4 nav > a,
+.teeliV4 .navtoggle {
+  padding: 14px 0;
+}
+.teeliV4 .navtoggle {
+  gap: 8px;
+  letter-spacing: inherit;
+}
+.teeliV4 .navtoggle .ico {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.5;
+}
+.teeliV4 .navtoggle:hover,
+.teeliV4 .navtoggle[aria-expanded='true'] {
+  color: var(--blue);
+}
+.teeliV4 .navtoggle[aria-expanded='true'] .ico,
+.teeliV4 details[open] summary .ico {
+  transform: rotate(180deg);
+}
+.teeliV4 .group {
+  position: relative;
+}
+.teeliV4 .drop {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: -16px;
+  min-width: 246px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  padding: 7px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+.teeliV4 .drop > * {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  letter-spacing: -0.02em;
+  font-size: 15px;
+  line-height: 1.38;
+}
+.teeliV4 .drop .ico {
+  color: var(--blue);
+}
+.teeliV4 .drop > *:hover {
+  background: var(--soft);
+  color: var(--blue);
+}
+.teeliV4 .navact {
+  gap: 20px;
+}
+.teeliV4 .mobile {
+  display: none;
+}
+.teeliV4 .openapp {
+  min-height: 43px;
+  font-size: 15px;
+  padding: 0 18px;
+  gap: 10px;
+  border-radius: 9px;
+}
+.teeliV4 .openapp .ico {
+  font-size: 14px;
+}
+.teeliV4 .hero {
+  background: linear-gradient(109deg, #f8fbff 2%, #edf6ff 53%, #ebf6ff 80%, #e2f0ff);
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid #e1eaf5;
+}
+.teeliV4 .hero-inner {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-height: clamp(490px, 41.75vw, 640px);
+}
+.teeliV4 .intro {
+  position: relative;
+  z-index: 1;
+  width: 50%;
+  padding: 60px 0 62px;
+}
+.teeliV4 h1 {
+  font-size: clamp(56px, 5.87vw, 90px);
+  line-height: 1.025;
+  letter-spacing: -0.059em;
+  margin-left: -0.047em;
+}
+.teeliV4 h1 span {
+  color: var(--blue);
+}
+.teeliV4 .intro p {
+  font-size: clamp(18px, 1.42vw, 21px);
+  letter-spacing: -0.019em;
+  line-height: 1.52;
+  margin-top: 24px;
+  text-wrap: pretty;
+  max-width: min(93%, 470px);
+  color: #3c4e66;
+}
+.teeliV4 .actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.teeliV4 .spec {
+  font-size: 13px;
+  color: #526581;
+  margin-top: 19px;
+  gap: 10px;
+  letter-spacing: -0.005em;
+}
+.teeliV4 .spec i {
+  display: block;
+  width: 3px;
+  height: 3px;
+  background: #788dac;
+  border-radius: 50%;
+}
+.teeliV4 .visual {
+  position: absolute;
+  right: -4.1%;
+  width: 60%;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-bottom: 52px;
+}
+.teeliV4 .coast {
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 96.4%, transparent);
+  isolation: isolate;
+}
+.teeliV4 .coast img {
+  aspect-ratio: 1.5;
+  mask-image: linear-gradient(180deg, #000 0%, #000 95.6%, transparent);
+  mix-blend-mode: multiply;
+}
+.teeliV4 .modes {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 100px;
+  background: #ffffffeb;
+  box-shadow: 0 3px 13px #123a7c12, 0 0 0 1px #233e7410;
+  padding: 4px;
+  gap: 1px;
+  white-space: nowrap;
+}
+.teeliV4 .modes button {
+  height: 34px;
+  gap: 7px;
+  color: var(--body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.016em;
+  border-radius: 20px;
+  padding: 0 14px;
+}
+.teeliV4 .modes button .ico {
+  font-size: 14px;
+}
+.teeliV4 .modes button[aria-pressed='true'] {
+  background: #e9f1ff;
+  color: var(--blue);
+}
+.teeliV4 .modes button:hover {
+  color: var(--blue);
+}
+.teeliV4 .block {
+  padding-block: 76px;
+}
+.teeliV4 .headrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 29px;
+}
+.teeliV4 .headrow .more {
+  margin-top: 6px;
+  flex: none;
+}
+.teeliV4 .tools {
+  padding-block: 56px 70px;
+  border-bottom: 1px solid var(--line);
+}
+.teeliV4 .toolgrid,
+.teeliV4 .products,
+.teeliV4 .lessons {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.teeliV4 .tool {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  align-items: flex-start;
+  padding: 29px 0 27px 7%;
+  border-radius: 18px;
+  isolation: isolate;
+  border: 1px solid #dae4f3;
+  background: linear-gradient(117deg, #fbfdff, #f1f6ff);
+  min-height: 207px;
+}
+.teeliV4 .tool:hover {
+  transform: translateY(-3px);
+  border-color: #b4caf8;
+  box-shadow: 0 8px 16px #1d4d9d0c;
+}
+.teeliV4 .tool strong {
+  font-size: clamp(19px, 1.6vw, 24px);
+  letter-spacing: -0.045em;
+}
+.teeliV4 .tool span {
+  margin: 10px 0 22px;
+  width: 54%;
+  font-size: 16px;
+  letter-spacing: -0.018em;
+  line-height: 1.46;
+  color: var(--body);
+}
+.teeliV4 .tool b {
+  font-size: 15px;
+  color: var(--blue);
+  margin-top: auto;
+  letter-spacing: -0.022em;
+}
+.teeliV4 .tool img {
+  position: absolute;
+  top: 50%;
+  right: 0.8%;
+  width: 43%;
+  transform: translateY(-50%);
+  z-index: -1;
+  mix-blend-mode: multiply;
+}
+.teeliV4 .tool:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.teeliV4 .shop .headrow {
+  margin-bottom: 10px;
+}
+.teeliV4 .lead {
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+.teeliV4 .options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 28px;
+}
+.teeliV4 .options button {
+  letter-spacing: -0.02em;
+  min-height: 40px;
+  font-size: 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  padding: 0 18px;
+  gap: 7px;
+  font-weight: 700;
+  color: #36465b;
+}
+.teeliV4 .options button:hover {
+  border-color: #b5c9f6;
+  color: var(--blue);
+}
+.teeliV4 .options button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.teeliV4 .options button[data-collection='4'] {
+  margin-left: auto;
+}
+.teeliV4 .products,
+.teeliV4 .lessons {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.teeliV4 .product,
+.teeliV4 .card {
+  position: relative;
+  min-width: 0;
+}
+.teeliV4 .product > button:first-child,
+.teeliV4 .card {
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+.teeliV4 .thumb {
+  display: block;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ice);
+}
+.teeliV4 .thumb img {
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.teeliV4 .product > button:hover img,
+.teeliV4 .card:hover img {
+  transform: scale(1.04);
+}
+.teeliV4 .type {
+  display: block;
+  color: #56667e;
+  font-size: 13px;
+  margin: 17px 0 6px;
+  line-height: 1.5;
+}
+.teeliV4 .card b,
+.teeliV4 .product b {
+  display: block;
+  line-height: 1.35;
+  font-size: 20px;
+  letter-spacing: -0.038em;
+}
+.teeliV4 .product > button:first-child:hover,
+.teeliV4 .card:hover {
+  color: var(--blue);
+}
+.teeliV4 .pin {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  background: #ffffffed;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  box-shadow: 0 1px 10px #10244211;
+}
+.teeliV4 .pin[aria-pressed='true'] {
+  color: var(--blue);
+}
+.teeliV4 .pin[aria-pressed='true'] .ico {
+  fill: currentColor;
+}
+.teeliV4 .empty {
+  grid-column: 1/-1;
+  border-radius: 16px;
+  background: var(--ice);
+  text-align: center;
+  padding: 34px;
+}
+.teeliV4 .empty p {
+  margin: 8px 0 20px;
+}
+.teeliV4 .case {
+  background: var(--navy);
+  color: white;
+  padding: 68px 0;
+}
+.teeliV4 .filmwrap {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: 7%;
+}
+.teeliV4 .still {
+  position: relative;
+  border-radius: 17px;
+  overflow: hidden;
+}
+.teeliV4 .still img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.teeliV4 .still span {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #081531cf;
+  padding: 8px 14px;
+  border-radius: 12px;
+  color: white;
+  font-size: 14px;
+}
+.teeliV4 .kicker {
+  font-size: 14px;
+  font-weight: 700;
+  gap: 9px;
+  color: #a8c6ff;
+  margin-bottom: 18px;
+}
+.teeliV4 .case h2 {
+  font-size: clamp(36px, 3.3vw, 52px);
+}
+.teeliV4 .case p {
+  color: #c6d3e7;
+  margin-top: 19px;
+  max-width: 490px;
+  font-size: 17px;
+  letter-spacing: -0.012em;
+}
+.teeliV4 .case .actions {
+  align-items: center;
+  gap: 26px;
+}
+.teeliV4 .case .textlink {
+  color: #fff;
+  font-size: 15px;
+}
+.teeliV4 .lessons .thumb img {
+  aspect-ratio: 1.78;
+}
+.teeliV4 .card .type {
+  color: var(--blue);
+  font-weight: 700;
+}
+.teeliV4 .faq {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+}
+.teeliV4 .faq p {
+  margin-top: 17px;
+}
+.teeliV4 summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  gap: 14px;
+  list-style: none;
+}
+.teeliV4 summary::-webkit-details-marker {
+  display: none;
+}
+.teeliV4 summary:hover,
+.teeliV4 details[open] summary {
+  color: var(--blue);
+}
+.teeliV4 details {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.teeliV4 details:first-child {
+  padding-top: 4px;
+}
+.teeliV4 details p {
+  max-width: 660px;
+  padding-right: 28px;
+}
+.teeliV4 footer {
+  background: #f4f8fd;
+  padding-top: 58px;
+}
+.teeliV4 .footgrid {
+  display: grid;
+  grid-template-columns: 1.55fr 1.12fr 1fr 1.04fr 0.55fr;
+  gap: 25px;
+}
+.teeliV4 .footgrid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.teeliV4 .footgrid strong {
+  margin-bottom: 7px;
+  letter-spacing: -0.02em;
+}
+.teeliV4 .footgrid a:not(.brand),
+.teeliV4 .fine,
+.teeliV4 footer p {
+  font-size: 14px;
+  color: #465873;
+  line-height: 1.62;
+}
+.teeliV4 footer p {
+  max-width: 226px;
+  margin-top: 6px;
+}
+.teeliV4 .footgrid a:hover:not(.brand) {
+  color: var(--blue);
+}
+.teeliV4 .fine {
+  display: flex;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  margin-top: 52px;
+  padding: 24px 0;
+}
+.teeliV4 .fine span {
+  margin-right: auto;
+}
+.teeliV4 dialog {
+  width: min(92vw, 560px);
+  max-width: none;
+  max-height: 88dvh;
+  padding: 0;
+  border-radius: 22px;
+  border: 0;
+  box-shadow: 0 24px 85px #0517373d;
+  color: var(--navy);
+}
+.teeliV4 dialog::backdrop {
+  background: #08163188;
+  backdrop-filter: blur(5px);
+}
+.teeliV4 .close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f4f7fc;
+  z-index: 2;
+}
+.teeliV4 .detail {
+  padding: 35px;
+}
+.teeliV4 .detail h2 {
+  font-size: 30px;
+  padding-right: 27px;
+}
+.teeliV4 .detail p {
+  margin-top: 14px;
+}
+.teeliV4 .detail .kicker {
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.teeliV4 .detail .actions {
+  margin-top: 24px;
+  gap: 10px;
+}
+.teeliV4 .detail .btn {
+  min-height: 48px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.teeliV4 .detail .note {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.teeliV4 .detail textarea,
+.teeliV4 .recipe {
+  background: #f3f7ff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 17px;
+  width: 100%;
+  margin-top: 14px;
+  line-height: 1.55;
+  font-size: 16px;
+}
+.teeliV4 .detail textarea {
+  resize: vertical;
+  min-height: 200px;
+}
+.teeliV4 .cover {
+  aspect-ratio: 1.94;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.teeliV4 .detail ul {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  display: grid;
+  gap: 7px;
+  font-size: 15px;
+}
+.teeliV4 .detail li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.teeliV4 .detail li .ico {
+  color: var(--blue);
+}
+.teeliV4 .detail a.textlink {
+  display: inline-block;
+  font-size: 15px;
+  margin-top: 18px;
+}
+.teeliV4 .finder {
+  padding: 28px;
+}
+.teeliV4 .finder h2 {
+  font-size: 25px;
+}
+.teeliV4 .finder input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #bdccdf;
+  padding: 13px 16px;
+  margin: 24px 0 14px;
+}
+.teeliV4 .results {
+  max-height: 48dvh;
+  overflow-y: auto;
+}
+.teeliV4 .results > * {
+  padding: 13px 11px;
+  display: flex;
+  text-align: left;
+  width: 100%;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+  align-items: center;
+  border-radius: 9px;
+}
+.teeliV4 .results a:hover,
+.teeliV4 .results button:hover {
+  background: var(--ice);
+  color: var(--blue);
+}
+.teeliV4 .results span {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--body);
+  flex: none;
+}
+.teeliV4 .toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 11px 18px;
+  color: white;
+  background: var(--navy);
+  border-radius: 11px;
+  z-index: 6;
+  transition: all 0.16s;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.teeliV4 .toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (min-width: 1540px) {
+  .teeliV4 .visual {
+    right: -3.9%;
+  }
+  .teeliV4 .hero {
+    background: linear-gradient(110deg, #f8fbff, #ecf6ff 62%, #ebf6ff);
+  }
+}
+@media (max-width: 1200px) {
+  .teeliV4 .wrap {
+    width: 90%;
+  }
+  .teeliV4 .topbar {
+    height: 72px;
+  }
+  .teeliV4 .intro {
+    padding: 52px 0;
+  }
+  .teeliV4 .intro p {
+    max-width: 400px;
+    font-size: 17px;
+  }
+  .teeliV4 .actions {
+    gap: 10px;
+  }
+  .teeliV4 .btn {
+    padding: 0 18px;
+    min-height: 50px;
+    font-size: 15px;
+  }
+  .teeliV4 .spec {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .teeliV4 .navact {
+    gap: 12px;
+  }
+  .teeliV4 .openapp {
+    min-height: 42px;
+  }
+  .teeliV4 .brand {
+    width: 143px;
+  }
+  .teeliV4 .visual {
+    right: -4%;
+    width: 59%;
+  }
+  .teeliV4 .toolgrid,
+  .teeliV4 .products,
+  .teeliV4 .lessons {
+    gap: 16px;
+  }
+  .teeliV4 .tool span {
+    width: 59%;
+    font-size: 15px;
+  }
+  .teeliV4 .tool img {
+    width: 39%;
+  }
+  .teeliV4 .tool {
+    min-height: 182px;
+    padding: 24px 0 24px 6%;
+  }
+  .teeliV4 .case .actions {
+    gap: 16px;
+  }
+  .teeliV4 .filmwrap {
+    gap: 5%;
+  }
+  .teeliV4 nav {
+    gap: 24px;
+    font-size: 14px;
+  }
+  .teeliV4 .block {
+    padding-block: 58px;
+  }
+  .teeliV4 .tools {
+    padding-top: 46px;
+  }
+  .teeliV4 .card b,
+  .teeliV4 .product b {
+    font-size: 18px;
+  }
+}
+@media (max-width: 980px) {
+  .teeliV4 .topbar {
+    height: 68px;
+  }
+  .teeliV4 .mobile {
+    display: flex;
+  }
+  .teeliV4 .navact {
+    gap: 8px;
+  }
+  .teeliV4 .topbar {
+    gap: 8px;
+  }
+  .teeliV4 nav {
+    display: none;
+  }
+  .teeliV4 .navtoggle {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .teeliV4 .drop {
+    position: static;
+    border: 0;
+    background: var(--soft);
+    box-shadow: none;
+  }
+  .teeliV4 .hero-inner {
+    min-height: 420px;
+  }
+  .teeliV4 .intro {
+    padding: 46px 0;
+    width: 52%;
+  }
+  .teeliV4 .intro p {
+    font-size: 16px;
+    margin-top: 18px;
+    max-width: 94%;
+  }
+  .teeliV4 h1 {
+    font-size: 5.98vw;
+  }
+  .teeliV4 .btn {
+    font-size: 14px;
+    min-height: 46px;
+    padding: 0 14px;
+    gap: 7px;
+  }
+  .teeliV4 .actions {
+    margin-top: 24px;
+  }
+  .teeliV4 .openapp {
+    min-height: 39px;
+  }
+  .teeliV4 .visual {
+    width: 56%;
+    right: -4.5%;
+  }
+  .teeliV4 .spec {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .teeliV4 .modes {
+    bottom: 6px;
+  }
+  .teeliV4 .intro p {
+    max-width: 88%;
+  }
+  .teeliV4 .tool {
+    padding: 18px 18px 24px;
+    align-items: center;
+    text-align: center;
+  }
+  .teeliV4 .tool img {
+    position: static;
+    transform: none;
+    width: 62%;
+    margin-bottom: 7px;
+  }
+  .teeliV4 .tool span {
+    width: auto;
+    max-width: 240px;
+  }
+  .teeliV4 .products,
+  .teeliV4 .lessons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+  }
+  .teeliV4 .casecopy h2 {
+    font-size: 31px;
+  }
+  .teeliV4 .casecopy p {
+    font-size: 15px;
+  }
+  .teeliV4 .case .textlink {
+    font-size: 14px;
+  }
+  .teeliV4 .case .actions {
+    gap: 14px;
+  }
+  .teeliV4 .still img {
+    aspect-ratio: 1.15;
+  }
+  .teeliV4 .faq {
+    grid-template-columns: 34% 1fr;
+  }
+  .teeliV4 .footgrid {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+  .teeliV4 .footgrid > div:first-child {
+    grid-column: 1/-1;
+    margin-bottom: 12px;
+  }
+  .teeliV4 footer p {
+    max-width: 100%;
+  }
+  .teeliV4 .options button {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 760px) {
+  html:has(.teeliV4) {
+    scroll-padding-top: 78px;
+  }
+  .teeliV4 .wrap {
+    width: 89%;
+  }
+  .teeliV4 .topbar {
+    height: 64px;
+  }
+  .teeliV4 .brand {
+    width: 130px;
+  }
+  .teeliV4 .topbar.wrap {
+    width: 92%;
+  }
+  .teeliV4 .round {
+    width: 39px;
+    height: 39px;
+  }
+  .teeliV4 .mobile {
+    margin-right: -6px;
+  }
+  .teeliV4 .navact {
+    gap: 4px;
+  }
+  .teeliV4 .navact .ico {
+    font-size: 18px;
+  }
+  .teeliV4 .openapp {
+    min-height: 37px;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 0 14px;
+  }
+  .teeliV4 .openapp .ico {
+    display: none;
+  }
+  .teeliV4 .hero {
+    background: linear-gradient(#f8fbff, #edf6ff 55%, #ebf6ff);
+  }
+  .teeliV4 .hero-inner {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .teeliV4 .intro {
+    width: 100%;
+    text-align: center;
+    padding: 42px 0 0;
+  }
+  .teeliV4 .intro .actions {
+    justify-content: center;
+  }
+  .teeliV4 h1 {
+    font-size: clamp(44px, 11.2vw, 65px);
+    letter-spacing: -0.064em;
+  }
+  .teeliV4 .intro p {
+    margin: 16px auto 0;
+    max-width: 455px;
+    line-height: 1.5;
+    font-size: 16px;
+  }
+  .teeliV4 .intro .actions {
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .teeliV4 .btn {
+    font-size: 15px;
+    min-height: 48px;
+    padding: 0 16px;
+  }
+  .teeliV4 .actions .ico {
+    font-size: 15px;
+  }
+  .teeliV4 .spec {
+    font-size: 12px;
+    margin-top: 14px;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .teeliV4 .visual {
+    width: min(107%, 520px);
+    position: relative;
+    inset: auto;
+    transform: none;
+    margin-top: 23px;
+    padding-bottom: 59px;
+  }
+  .teeliV4 .modes {
+    bottom: 21px;
+  }
+  .teeliV4 .modes button {
+    font-size: 12px;
+    height: 31px;
+    padding: 0 13px;
+  }
+  .teeliV4 h2 {
+    font-size: 29px;
+  }
+  .teeliV4 .headrow {
+    margin-bottom: 22px;
+    gap: 8px;
+  }
+  .teeliV4 .headrow .more {
+    font-size: 14px;
+    margin-top: 2px;
+  }
+  .teeliV4 .block {
+    padding-block: 42px;
+  }
+  .teeliV4 .tools {
+    padding-top: 36px;
+  }
+  .teeliV4 .toolgrid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .teeliV4 .tool {
+    padding: 23px 0 23px 6%;
+    min-height: 166px;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .teeliV4 .tool img {
+    position: absolute;
+    transform: translateY(-50%);
+    width: 39%;
+    right: 2%;
+    max-width: 160px;
+  }
+  .teeliV4 .tool strong {
+    font-size: 20px;
+  }
+  .teeliV4 .tool span {
+    width: 56%;
+    margin: 8px 0 18px;
+  }
+  .teeliV4 .shop .headrow {
+    display: contents;
+  }
+  .teeliV4 .shop {
+    display: flex;
+    flex-direction: column;
+  }
+  .teeliV4 .shop .more {
+    order: 5;
+    align-self: center;
+    margin-top: 28px;
+  }
+  .teeliV4 .lead {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .teeliV4 .options {
+    gap: 7px;
+    margin: 21px 0 22px;
+  }
+  .teeliV4 .options button {
+    padding: 0 13px;
+    min-height: 37px;
+    font-size: 13px;
+  }
+  .teeliV4 .options button[data-collection='4'] {
+    margin-left: 0;
+  }
+  .teeliV4 .products,
+  .teeliV4 .lessons {
+    gap: 24px 14px;
+  }
+  .teeliV4 .thumb {
+    border-radius: 12px;
+  }
+  .teeliV4 .thumb img {
+    aspect-ratio: 1.1;
+  }
+  .teeliV4 .pin {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    top: 8px;
+    right: 8px;
+    font-size: 14px;
+  }
+  .teeliV4 .type {
+    margin: 11px 0 4px;
+    font-size: 12px;
+  }
+  .teeliV4 .card b,
+  .teeliV4 .product b {
+    font-size: 17px;
+  }
+  .teeliV4 .case {
+    padding: 42px 0;
+  }
+  .teeliV4 .filmwrap {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .teeliV4 .still img {
+    aspect-ratio: 1.78;
+  }
+  .teeliV4 .still span {
+    bottom: 12px;
+    left: 12px;
+    font-size: 12px;
+  }
+  .teeliV4 .casecopy p {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  .teeliV4 .casecopy h2 {
+    font-size: 33px;
+  }
+  .teeliV4 .case .actions {
+    gap: 19px;
+  }
+  .teeliV4 .kicker {
+    margin-bottom: 12px;
+  }
+  .teeliV4 .case .btn {
+    font-size: 14px;
+  }
+  .teeliV4 .guides .options {
+    margin-top: 17px;
+  }
+  .teeliV4 .faq {
+    display: block;
+  }
+  .teeliV4 .faq p {
+    margin-top: 11px;
+  }
+  .teeliV4 .answers {
+    margin-top: 30px;
+  }
+  .teeliV4 summary {
+    font-size: 16px;
+  }
+  .teeliV4 details {
+    padding: 20px 0;
+  }
+  .teeliV4 details p {
+    padding-right: 0;
+  }
+  .teeliV4 .footgrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 15px;
+  }
+  .teeliV4 .footgrid > div:first-child {
+    margin: 0;
+  }
+  .teeliV4 .fine {
+    gap: 12px;
+    font-size: 12px;
+    margin-top: 32px;
+  }
+  .teeliV4 .detail,
+  .teeliV4 .finder {
+    padding: 25px 22px;
+  }
+  .teeliV4 .detail h2 {
+    font-size: 26px;
+  }
+  .teeliV4 .detail .btn {
+    padding: 0 13px;
+    font-size: 14px;
+  }
+  .teeliV4 .close {
+    top: 10px;
+    right: 10px;
+  }
+  .teeliV4 .results > * {
+    font-size: 14px;
+    gap: 7px;
+    padding-inline: 4px;
+  }
+  .teeliV4 .cover {
+    aspect-ratio: 1.62;
+  }
+  .teeliV4 .finder input {
+    padding: 12px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 510px) {
+  .teeliV4 .lessons {
+    grid-template-columns: 1fr;
+  }
+  .teeliV4 .lessons .card {
+    display: grid;
+    grid-template-columns: 33% 1fr;
+    gap: 2px 14px;
+    align-items: center;
+  }
+  .teeliV4 .lessons .thumb {
+    grid-row: span 2;
+  }
+  .teeliV4 .lessons .thumb img {
+    aspect-ratio: 1.23;
+  }
+  .teeliV4 .lessons .type {
+    margin: 0;
+    align-self: end;
+  }
+  .teeliV4 .lessons b {
+    align-self: start;
+    font-size: 16px;
+  }
+  .teeliV4 .intro .btn {
+    font-size: 14px;
+    flex: 1;
+    padding-inline: 4px;
+    max-width: 176px;
+  }
+  .teeliV4 .intro .spec {
+    font-size: 12px;
+    letter-spacing: -0.015em;
+    gap: 6px;
+  }
+  .teeliV4 .openapp {
+    font-size: 13px;
+    min-height: 36px;
+    padding: 0 12px;
+  }
+  .teeliV4 .shop .type {
+    font-size: 12px;
+  }
+  .teeliV4 .shop .type .attr {
+    display: none;
+  }
+  .teeliV4 .guides .options button {
+    padding: 0 11px;
+  }
+  .teeliV4 .guides .headrow h2 {
+    font-size: clamp(23px, 6.8vw, 29px);
+  }
+}
+@media (max-width: 380px) {
+  .teeliV4 .brand {
+    width: 115px;
+  }
+  .teeliV4 .intro .btn {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .teeliV4 .intro .spec {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .teeliV4 .topbar .round {
+    width: 34px;
+  }
+  .teeliV4 .actions .ico {
+    font-size: 13px;
+  }
+  .teeliV4 .case .actions {
+    gap: 12px;
+  }
+  .teeliV4 .case .btn {
+    padding: 0 11px;
+  }
+  .teeliV4 .fine {
+    flex-wrap: wrap;
+  }
+  .teeliV4 .options button {
+    font-size: 12px;
+  }
+  .teeliV4 .guide-title {
+    font-size: 21px;
+  }
+  .teeliV4 .guides .options button {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.teeliV4) {
+    scroll-behavior: auto;
+  }
+  .teeliV4 * {
+    transition: none !important;
+  }
+}
+@media (min-width: 981px) {
+  .teeliV4 .hero-inner {
+    min-height: clamp(490px, 42.35vw, 640px);
+  }
+}
+@media (min-width: 761px) and (max-width: 825px) {
+  .teeliV4 .spec {
+    font-size: 11px;
+  }
+}
+@media (max-width: 350px) {
+  .teeliV4 .intro .spec {
+    white-space: normal;
+  }
+  .teeliV4 .intro .btn .ico {
+    display: none;
+  }
+}
+
+/* Video planner and film direction */
+/* Creator home */
+.teeliV4 {
+  --sea: #e5f4ff;
+  --edge: #bed3f3;
+}
+.teeliV4 .hero {
+  background: linear-gradient(110deg, #f8fbff 0%, #ebf6ff 37%, var(--sea) 62%);
+}
+.teeliV4 .intro {
+  width: 46%;
+}
+.teeliV4 .hero-note {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--blue);
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+.teeliV4 .hero-note .ico {
+  width: 20px;
+  height: 20px;
+}
+.teeliV4 .intro p {
+  max-width: min(96%, 460px);
+}
+.teeliV4 .intro .spec {
+  font-size: 0.9rem;
+  gap: 6px;
+  letter-spacing: -0.02em;
+}
+.teeliV4 .coast {
+  mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent);
+}
+.teeliV4 .coast img {
+  mix-blend-mode: normal;
+  mask-image: linear-gradient(to bottom, transparent, #000 2%, #000 95%, transparent);
+}
+.teeliV4 .coast[data-layer='set'],
+.teeliV4 .coast[data-layer='mesh'] {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.teeliV4 .modes button {
+  font-size: 14px;
+}
+.teeliV4 .storyboard .headrow,
+.teeliV4 #planner .headrow {
+  margin-bottom: 14px;
+}
+.teeliV4 .storyboard {
+  padding-top: 58px;
+}
+.teeliV4 .storyboard .lead,
+.teeliV4 #planner .lead {
+  max-width: 760px;
+  line-height: 1.55;
+}
+.teeliV4 #view-direction {
+  gap: 8px;
+}
+.teeliV4 .movie-demo {
+  display: grid;
+  grid-template-columns: 1.73fr 1fr;
+  gap: 0 clamp(28px, 4vw, 62px);
+  align-items: center;
+  margin-top: 32px;
+}
+.teeliV4 .screen {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--navy);
+  color: white;
+}
+.teeliV4 .screen > img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.teeliV4 .movie-title,
+.teeliV4 .movie-controls {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+}
+.teeliV4 .movie-title {
+  top: 0;
+  justify-content: space-between;
+  background: linear-gradient(#020b1f99, transparent);
+  padding: 22px 24px 53px;
+  font-size: 1rem;
+  pointer-events: none;
+}
+.teeliV4 .movie-title span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 0 1px 6px #0718309e;
+}
+.teeliV4 .movie-title span:last-child {
+  font-size: 0.81rem;
+  font-weight: 400;
+}
+.teeliV4 .movie-controls {
+  bottom: 0;
+  gap: 14px;
+  padding: 45px 23px 20px;
+  background: linear-gradient(transparent, #06152add);
+}
+.teeliV4 .play {
+  background: #fff;
+  color: var(--blue);
+  width: 41px;
+  height: 41px;
+}
+.teeliV4 .play:hover {
+  background: var(--blue);
+  color: white;
+}
+.teeliV4 .play .ico {
+  width: 21px;
+}
+.teeliV4 .movie-controls time,
+.teeliV4 .beat time,
+.teeliV4 .timecode {
+  font-size: 0.81rem;
+  font-variant-numeric: tabular-nums;
+}
+.teeliV4 #seek {
+  appearance: none;
+  flex: 1;
+  cursor: pointer;
+  min-width: 0;
+  height: 28px;
+  background: transparent;
+  outline-offset: 1px;
+}
+.teeliV4 #seek::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #477bff var(--pos, 0%), #ffffff80 var(--pos, 0%));
+  height: 4px;
+  border-radius: 8px;
+}
+.teeliV4 #seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px #0003;
+}
+.teeliV4 #seek::-moz-range-track {
+  background: linear-gradient(to right, #477bff var(--pos, 0%), #ffffff80 var(--pos, 0%));
+  height: 4px;
+  border-radius: 8px;
+}
+.teeliV4 #seek::-moz-range-thumb {
+  background: #fff;
+  border: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.teeliV4 .beats {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: space-between;
+  gap: 5px;
+}
+.teeliV4 .beats-title,
+.teeliV4 .beat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+}
+.teeliV4 .beats-title {
+  padding: 0 11px 5px;
+  font-size: clamp(19px, 1.7vw, 24px);
+  letter-spacing: -0.04em;
+}
+.teeliV4 .beats-title small,
+.teeliV4 .beat small,
+.teeliV4 .beat time {
+  color: #52637d;
+  font-size: 0.87rem;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+.teeliV4 .beat {
+  gap: 15px;
+  padding: 11px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  letter-spacing: -0.023em;
+}
+.teeliV4 .beat img {
+  width: 26%;
+  border-radius: 8px;
+  aspect-ratio: 1.78;
+  object-fit: cover;
+  flex: none;
+}
+.teeliV4 .beat > span {
+  flex: 1;
+}
+.teeliV4 .beat strong,
+.teeliV4 .beat small {
+  display: block;
+}
+.teeliV4 .beat strong {
+  font-size: clamp(1rem, 1.27vw, 1.2rem);
+}
+.teeliV4 .beat small {
+  margin-top: 5px;
+}
+.teeliV4 .beat time {
+  font-size: 0.81rem;
+}
+.teeliV4 .beat:hover {
+  background: var(--soft);
+}
+.teeliV4 .beat[aria-pressed='true'] {
+  color: var(--blue);
+  border-color: #b6ccff;
+  background: var(--ice);
+}
+.teeliV4 .director {
+  grid-column: 1/-1;
+  margin-top: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.teeliV4 .director p {
+  max-width: 860px;
+  min-height: 51px;
+  line-height: 1.55;
+}
+.teeliV4 .timecode {
+  display: inline-flex;
+  align-items: center;
+  color: var(--blue);
+  font-weight: 700;
+  gap: 9px;
+  font-size: 0.93rem;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+.teeliV4 .timecode .ico {
+  width: 22px;
+  height: 20px;
+}
+.teeliV4 .flow {
+  padding: 76px 0;
+  background: linear-gradient(115deg, #f4f8ff, #eaf4ff);
+}
+.teeliV4 .pipeline {
+  display: grid;
+  grid-template-columns: 0.96fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.teeliV4 .how > p {
+  font-size: 1.06rem;
+  letter-spacing: -0.012em;
+  margin-top: 18px;
+}
+.teeliV4 .how h2 {
+  font-size: clamp(29px, 2.75vw, 42px);
+}
+.teeliV4 .branch-info {
+  border-left: 3px solid var(--blue);
+  padding: 0 12px 0 21px;
+  margin-top: 31px;
+  min-height: 160px;
+}
+.teeliV4 .branch-info h3 {
+  margin-bottom: 10px;
+  font-size: 1.27rem;
+}
+.teeliV4 .branch-info p {
+  line-height: 1.52;
+  letter-spacing: -0.01em;
+}
+.teeliV4 .branch-info button {
+  margin-top: 14px;
+  text-align: left;
+}
+.teeliV4 .tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 0;
+  position: relative;
+  isolation: isolate;
+}
+.teeliV4 .tree:before {
+  content: '';
+  position: absolute;
+  inset: -10px -2%;
+  background: radial-gradient(#b3cdf5 0.95px, transparent 1.05px) 0 0/17px 17px;
+  mask-image: radial-gradient(#000 58%, transparent 83%);
+  z-index: -1;
+}
+.teeliV4 .node {
+  font-weight: 700;
+  background: white;
+  font-size: 1rem;
+  border: 1px solid #d3dff0;
+  box-shadow: 0 6px 22px #1338790d;
+  letter-spacing: -0.025em;
+  border-radius: 14px;
+}
+.teeliV4 .node:hover,
+.teeliV4 .node[aria-pressed='true'] {
+  color: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #174ee613, 0 8px 24px #12377410;
+}
+.teeliV4 .node.root {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 15px 23px;
+}
+.teeliV4 .node.root .ico {
+  color: var(--blue);
+}
+.teeliV4 .branches {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+}
+.teeliV4 .fork {
+  padding: 7px;
+  position: relative;
+}
+.teeliV4 .fork span,
+.teeliV4 .review > span:last-child {
+  display: block;
+  text-align: center;
+  margin: 10px 0 4px;
+}
+.teeliV4 .fork img {
+  aspect-ratio: 1.52;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.teeliV4 .rail {
+  height: 54px;
+  width: 70%;
+  position: relative;
+  display: flex;
+  align-items: end;
+}
+.teeliV4 .rail:before {
+  content: '';
+  height: 100%;
+  background: #7ba6f4;
+  width: 2px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.teeliV4 .rail i {
+  display: block;
+  width: 100%;
+  height: 51%;
+  border: 2px solid #7ba6f4;
+  border-bottom: 0;
+  border-radius: 13px 13px 0 0;
+}
+.teeliV4 .rail.down {
+  transform: rotate(180deg);
+}
+.teeliV4 .review {
+  width: 62%;
+  max-width: 364px;
+  padding: 8px;
+}
+.teeliV4 .frames {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  overflow: hidden;
+  border-radius: 7px;
+}
+.teeliV4 .frames img {
+  aspect-ratio: 1.55;
+  object-fit: cover;
+}
+.teeliV4 #planner {
+  border-bottom: 1px solid var(--line);
+}
+.teeliV4 .formats {
+  margin: 28px 0 24px;
+}
+.teeliV4 .formats button {
+  gap: 9px;
+  min-height: 44px;
+  font-size: 15px;
+}
+.teeliV4 .plan-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.02fr;
+  gap: 5%;
+  align-items: stretch;
+}
+.teeliV4 .fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 18px;
+  margin-top: 21px;
+}
+.teeliV4 .parameters {
+  padding: 16px 0;
+}
+.teeliV4 .parameters h3 {
+  font-size: clamp(22px, 1.85vw, 27px);
+}
+.teeliV4 .parameters p {
+  margin-top: 12px;
+}
+.teeliV4 .fields label,
+.teeliV4 .brief label {
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  min-width: 0;
+}
+.teeliV4 .fields input,
+.teeliV4 .fields select {
+  font: 400 1rem TeeliInter, Arial, sans-serif;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  background: #fff;
+  border: 1px solid #cdd8e6;
+  border-radius: 9px;
+  padding: 0 13px;
+  color: var(--navy);
+}
+.teeliV4 .fields select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 34px;
+}
+.teeliV4 .fields input:invalid {
+  border-color: #af243a;
+}
+.teeliV4 .selection {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.teeliV4 .selection .ico {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  width: 16px;
+}
+.teeliV4 .calc-note {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.teeliV4 .parameters .calc-note {
+  margin-top: 17px;
+}
+.teeliV4 .estimate {
+  background: #f2f7ff;
+  border: 1px solid #d8e6fb;
+  border-radius: 20px;
+  padding: clamp(23px, 2.7vw, 45px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.teeliV4 .est-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--blue);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.teeliV4 #ratio {
+  margin-left: auto;
+  color: var(--body);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+.teeliV4 .credit-total {
+  display: flex;
+  gap: 13px;
+  align-items: baseline;
+  letter-spacing: -0.025em;
+  margin-top: 20px;
+  font-size: 1.23rem;
+}
+.teeliV4 .credit-total strong {
+  font-size: clamp(45px, 4vw, 64px);
+  line-height: 1.14;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.teeliV4 #calculation {
+  margin-top: 6px;
+  color: var(--body);
+  letter-spacing: -0.012em;
+}
+.teeliV4 .bar {
+  margin-top: 24px;
+  border-radius: 7px;
+  height: 10px;
+  background: #9ab7ff;
+  overflow: hidden;
+}
+.teeliV4 .bar div {
+  width: 33.33%;
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.3s;
+}
+.teeliV4 .legend {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 17px;
+  gap: 9px;
+  flex-wrap: wrap;
+  line-height: 1.5;
+  font-size: 0.875rem;
+  color: #36455e;
+}
+.teeliV4 .legend span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.teeliV4 .legend span:before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.teeliV4 .legend span + span:before {
+  background: #9ab7ff;
+}
+.teeliV4 .estimate .actions {
+  align-items: center;
+  margin-top: 21px;
+  gap: 20px;
+}
+.teeliV4 .estimate .btn {
+  min-height: 48px;
+  font-size: 15px;
+  padding-inline: 17px;
+}
+.teeliV4 .estimate button[disabled] {
+  background: #687b96;
+  cursor: default;
+}
+.teeliV4 .estimate .more {
+  text-align: left;
+  font-size: 0.92rem;
+}
+.teeliV4 .brief label {
+  flex-direction: row;
+  margin: 20px 0 0;
+}
+.teeliV4 .brief label span {
+  color: var(--body);
+  font-weight: 400;
+}
+.teeliV4 .brief textarea {
+  min-height: 124px;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+.teeliV4 .brief summary {
+  font-size: 1rem;
+}
+.teeliV4 .brief details {
+  padding: 18px 0 12px;
+}
+.teeliV4 .brief .more,
+.teeliV4 .return-kit {
+  margin-top: 18px;
+}
+.teeliV4 .recipe {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.teeliV4 .brief .recipe {
+  max-height: 250px;
+  overflow: auto;
+}
+.teeliV4 .shop .headrow h2 {
+  font-size: clamp(28px, 2.8vw, 42px);
+}
+.teeliV4 .casecopy p + p {
+  margin-top: 12px;
+}
+.teeliV4 .casecopy h2 {
+  font-size: clamp(32px, 3.1vw, 48px);
+}
+.teeliV4 .casecopy .actions {
+  margin-top: 23px;
+}
+.teeliV4 .tools {
+  padding-block: 70px;
+}
+@media (min-width: 981px) and (max-width: 1190px) {
+  .teeliV4 nav {
+    gap: 19px;
+  }
+  .teeliV4 .navact {
+    gap: 9px;
+  }
+  .teeliV4 .intro .btn {
+    padding: 0 14px;
+  }
+  .teeliV4 .intro p {
+    max-width: 95%;
+    font-size: 17px;
+  }
+  .teeliV4 .estimate .actions {
+    gap: 14px;
+  }
+  .teeliV4 .estimate .btn {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 1100px) {
+  .teeliV4 .movie-demo {
+    grid-template-columns: 1.52fr 1fr;
+    column-gap: 25px;
+  }
+  .teeliV4 .beat {
+    padding: 8px;
+    gap: 11px;
+  }
+  .teeliV4 .beat small {
+    margin-top: 3px;
+  }
+  .teeliV4 .beat time {
+    font-size: 0.75rem;
+  }
+  .teeliV4 .flow {
+    padding: 56px 0;
+  }
+  .teeliV4 .pipeline {
+    gap: 4%;
+  }
+  .teeliV4 .node {
+    font-size: 0.88rem;
+  }
+  .teeliV4 .branches {
+    gap: 3.5%;
+  }
+  .teeliV4 .fork {
+    padding: 5px;
+  }
+  .teeliV4 .how > p {
+    font-size: 1rem;
+  }
+  .teeliV4 .formats button {
+    font-size: 0.9rem;
+  }
+  .teeliV4 .plan-grid {
+    gap: 3%;
+  }
+  .teeliV4 .estimate {
+    padding: 24px;
+  }
+  .teeliV4 .fields {
+    gap: 14px;
+  }
+}
+@media (max-width: 980px) {
+  .teeliV4 .intro {
+    width: 49%;
+  }
+  .teeliV4 .intro p {
+    font-size: 1rem;
+    max-width: 92%;
+  }
+  .teeliV4 .intro .btn {
+    padding-inline: 12px;
+  }
+  .teeliV4 .intro .spec {
+    font-size: 0.83rem;
+  }
+  .teeliV4 .hero-note {
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+  }
+  .teeliV4 .modes button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .teeliV4 .movie-demo {
+    column-gap: 20px;
+    grid-template-columns: 1.48fr 1fr;
+  }
+  .teeliV4 .beat img {
+    width: 22%;
+  }
+  .teeliV4 .beat time {
+    display: none;
+  }
+  .teeliV4 .beat small {
+    font-size: 0.8rem;
+  }
+  .teeliV4 .beat strong {
+    font-size: 0.94rem;
+  }
+  .teeliV4 .beat {
+    padding: 5px;
+    gap: 9px;
+  }
+  .teeliV4 .movie-controls {
+    padding: 38px 15px 12px;
+  }
+  .teeliV4 .movie-title {
+    padding: 14px 16px 32px;
+    font-size: 14px;
+  }
+  .teeliV4 .movie-title span:last-child {
+    font-size: 12px;
+  }
+  .teeliV4 .pipeline {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .teeliV4 .how {
+    display: contents;
+  }
+  .teeliV4 .how > .hero-note {
+    margin-bottom: -11px;
+  }
+  .teeliV4 .how > p {
+    margin-top: -12px;
+    max-width: 640px;
+  }
+  .teeliV4 .tree {
+    width: min(100%, 630px);
+    justify-self: center;
+    padding: 0;
+  }
+  .teeliV4 .branch-info {
+    order: 5;
+    margin-top: 0;
+    min-height: 0;
+    max-width: 660px;
+    justify-self: center;
+  }
+  .teeliV4 .how h2 br {
+    display: none;
+  }
+  .teeliV4 .how h2 br:after {
+    content: ' ';
+  }
+  .teeliV4 .node {
+    font-size: 0.95rem;
+  }
+  .teeliV4 .fork {
+    padding: 7px;
+  }
+  .teeliV4 .estimate {
+    padding: 20px;
+  }
+  .teeliV4 .estimate .actions {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+  }
+  .teeliV4 .legend {
+    font-size: 0.81rem;
+  }
+  .teeliV4 .fields label {
+    font-size: 14px;
+  }
+  .teeliV4 .fields input,
+  .teeliV4 .fields select {
+    padding-left: 10px;
+  }
+  .teeliV4 .fields {
+    gap: 13px;
+  }
+  .teeliV4 .formats {
+    gap: 8px;
+  }
+  .teeliV4 .formats button {
+    padding-inline: 14px;
+    font-size: 0.85rem;
+  }
+  .teeliV4 .credit-total {
+    gap: 9px;
+  }
+  .teeliV4 .parameters {
+    padding: 8px 0;
+  }
+}
+@media (max-width: 760px) {
+  .teeliV4 .hero {
+    background: linear-gradient(#f9fcff, var(--sea) 65%);
+  }
+  .teeliV4 .intro {
+    width: 100%;
+    padding-top: 33px;
+  }
+  .teeliV4 .intro p {
+    max-width: 470px;
+    font-size: 1rem;
+  }
+  .teeliV4 .intro .spec {
+    font-size: 0.87rem;
+    gap: 5px;
+  }
+  .teeliV4 .hero-note {
+    justify-content: center;
+    font-size: 0.875rem;
+  }
+  .teeliV4 .intro .hero-note {
+    margin-bottom: 12px;
+  }
+  .teeliV4 .intro .actions {
+    gap: 10px;
+  }
+  .teeliV4 .intro .btn {
+    padding-inline: 13px;
+  }
+  .teeliV4 .visual {
+    width: min(108%, 500px);
+    margin-top: 18px;
+    padding-bottom: 60px;
+  }
+  .teeliV4 .modes {
+    bottom: 21px;
+    gap: 0;
+  }
+  .teeliV4 .modes button {
+    font-size: 0.805rem;
+    padding: 0 12px;
+    height: 34px;
+    gap: 6px;
+  }
+  .teeliV4 .modes button .ico {
+    font-size: 13px;
+  }
+  .teeliV4 .storyboard {
+    padding-top: 40px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .teeliV4 .storyboard .headrow {
+    display: contents;
+  }
+  .teeliV4 .storyboard h2 {
+    order: -1;
+    max-width: 440px;
+  }
+  .teeliV4 .storyboard .headrow button {
+    order: 3;
+    justify-content: flex-start;
+    align-self: flex-start;
+    margin-top: 17px;
+  }
+  .teeliV4 .storyboard .lead {
+    margin-top: 13px;
+  }
+  .teeliV4 .movie-demo {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .teeliV4 .screen {
+    border-radius: 14px;
+  }
+  .teeliV4 .movie-controls time {
+    font-size: 0.75rem;
+  }
+  .teeliV4 .beats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .teeliV4 .beats-title,
+  .teeliV4 .beat small {
+    display: none;
+  }
+  .teeliV4 .beat {
+    display: block;
+    padding: 4px 4px 8px;
+    border-radius: 9px;
+    text-align: center;
+  }
+  .teeliV4 .beat img {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .teeliV4 .beat strong {
+    font-size: 0;
+    letter-spacing: 0;
+  }
+  .teeliV4 .beat small {
+    display: block;
+    font-size: 0.8125rem;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+  .teeliV4 .beat[aria-pressed='true'] small {
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .teeliV4 .director {
+    display: block;
+    margin: 2px 0 0;
+  }
+  .teeliV4 .director .timecode {
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+  }
+  .teeliV4 .director p {
+    min-height: 0;
+  }
+  .teeliV4 .play {
+    width: 35px;
+    height: 35px;
+  }
+  .teeliV4 .play .ico {
+    width: 17px;
+  }
+  .teeliV4 .movie-title {
+    font-size: 0.85rem;
+  }
+  .teeliV4 .movie-title span {
+    gap: 6px;
+  }
+  .teeliV4 .movie-controls {
+    gap: 10px;
+    padding: 36px 14px 13px;
+  }
+  .teeliV4 .flow,
+  .teeliV4 .tools {
+    padding-block: 42px;
+  }
+  .teeliV4 .pipeline .hero-note {
+    justify-content: start;
+  }
+  .teeliV4 .how h2 {
+    font-size: clamp(26px, 6vw, 32px);
+  }
+  .teeliV4 .node {
+    font-size: 0.9rem;
+  }
+  .teeliV4 .branch-info {
+    padding: 0 0 0 16px;
+  }
+  .teeliV4 .branch-info h3 {
+    font-size: 1.16rem;
+  }
+  .teeliV4 .branch-info p {
+    font-size: 1rem;
+  }
+  .teeliV4 .rail {
+    height: 38px;
+  }
+  .teeliV4 .branches {
+    gap: 3%;
+  }
+  .teeliV4 .node.root {
+    padding: 12px 17px;
+  }
+  .teeliV4 .fork {
+    padding: 5px;
+  }
+  .teeliV4 .fork span {
+    margin-top: 7px;
+  }
+  .teeliV4 .frames img {
+    aspect-ratio: 1.33;
+  }
+  .teeliV4 .review {
+    width: 72%;
+  }
+  .teeliV4 #planner h2 {
+    max-width: 480px;
+  }
+  .teeliV4 .formats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 20px 0 22px;
+  }
+  .teeliV4 .formats button {
+    font-size: 14px;
+    padding: 6px 7px;
+    line-height: 1.25;
+    border-radius: 10px;
+    gap: 6px;
+  }
+  .teeliV4 .formats button .ico {
+    font-size: 14px;
+  }
+  .teeliV4 .plan-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .teeliV4 .parameters {
+    padding: 0;
+  }
+  .teeliV4 .parameters h3 {
+    font-size: 1.26rem;
+  }
+  .teeliV4 .parameters p {
+    margin-top: 9px;
+  }
+  .teeliV4 .estimate {
+    padding: 24px;
+    border-radius: 17px;
+  }
+  .teeliV4 .estimate .actions {
+    align-items: center;
+    flex-direction: row;
+    gap: 18px;
+  }
+  .teeliV4 .credit-total {
+    margin-top: 13px;
+    font-size: 1.125rem;
+  }
+  .teeliV4 .credit-total strong {
+    font-size: clamp(34px, 10vw, 48px);
+  }
+  .teeliV4 .bar {
+    margin-top: 17px;
+  }
+  .teeliV4 .legend {
+    margin-top: 10px;
+  }
+  .teeliV4 .calc-note {
+    font-size: 14px;
+  }
+  .teeliV4 .fields {
+    column-gap: 12px;
+  }
+  .teeliV4 .fields select {
+    padding-right: 26px;
+  }
+  .teeliV4 .selection .ico {
+    right: 8px;
+    width: 15px;
+  }
+  .teeliV4 .shop .headrow .more {
+    margin-top: 22px;
+  }
+  .teeliV4 .shop .headrow h2 {
+    font-size: 28px;
+  }
+  .teeliV4 .casecopy h2 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 510px) {
+  .teeliV4 .intro .btn {
+    font-size: 0.875rem;
+    padding: 0 4px;
+    gap: 7px;
+  }
+  .teeliV4 .intro .actions {
+    gap: 9px;
+  }
+  .teeliV4 .intro h1 {
+    font-size: clamp(46px, 12vw, 60px);
+  }
+  .teeliV4 .intro p {
+    font-size: 1rem;
+    letter-spacing: -0.019em;
+  }
+  .teeliV4 .estimate .actions {
+    gap: 14px;
+  }
+  .teeliV4 .estimate .btn {
+    justify-content: center;
+    width: 100%;
+  }
+  .teeliV4 .estimate .more {
+    margin-inline: auto;
+  }
+  .teeliV4 .estimate {
+    padding: 20px;
+  }
+  .teeliV4 .fields label {
+    font-size: 0.855rem;
+  }
+  .teeliV4 .fields input,
+  .teeliV4 .fields select {
+    height: 45px;
+  }
+  .teeliV4 .fork {
+    font-size: 0.785rem;
+  }
+  .teeliV4 .node {
+    border-radius: 10px;
+  }
+  .teeliV4 .review {
+    width: 76%;
+  }
+  .teeliV4 .modes button {
+    padding-inline: 9px;
+  }
+  .teeliV4 .beat small {
+    font-size: 0;
+  }
+  .teeliV4 .beat small:before {
+    content: attr(data-name);
+    font-size: 0.79rem;
+  }
+}
+@media (max-width: 380px) {
+  .teeliV4 .intro .btn {
+    font-size: 0.84rem;
+  }
+  .teeliV4 .intro .btn .ico,
+  .teeliV4 .formats .ico {
+    display: none;
+  }
+  .teeliV4 .modes button {
+    padding-inline: 8px;
+    font-size: 0.76rem;
+  }
+  .teeliV4 .modes .ico {
+    width: 14px;
+  }
+  .teeliV4 .fork {
+    font-size: 0.75rem;
+    padding: 3px;
+  }
+  .teeliV4 .beat small:before {
+    font-size: 0.75rem;
+  }
+  .teeliV4 .formats button {
+    font-size: 0.85rem;
+  }
+  .teeliV4 .fields label {
+    font-size: 0.79rem;
+  }
+  .teeliV4 .movie-title span:last-child {
+    font-size: 11px;
+  }
+  .teeliV4 .movie-title {
+    padding: 13px 12px 25px;
+  }
+  .teeliV4 .movie-controls {
+    padding-inline: 10px;
+  }
+  .teeliV4 .legend {
+    display: grid;
+  }
+  .teeliV4 .fields select {
+    font-size: 0.9rem;
+  }
+}
+.teeliV4 #fix-shot {
+  gap: 8px;
+  margin-left: auto;
+  white-space: nowrap;
+  flex: none;
+}
+.teeliV4 .estimate .actions {
+  gap: 14px 19px;
+}
+.teeliV4 .estimate .more {
+  line-height: 1.3;
+}
+@media (max-width: 960px) {
+  .teeliV4 .director {
+    gap: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .teeliV4 #fix-shot {
+    margin: 12px 0 0;
+  }
+  .teeliV4 .storyboard .headrow button {
+    margin-top: 12px;
+  }
+}
+@media (min-width: 761px) and (max-width: 850px) {
+  .teeliV4 .hero-inner .intro .btn {
+    font-size: 0.85rem;
+    padding-inline: 10px;
+  }
+}
+
+/* Creator tools and AI comparisons */
+.teeliV4 .paths {
+  padding-block: clamp(40px, 4.4vw, 68px) clamp(55px, 5.6vw, 86px);
+}
+.teeliV4 .pathgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(15px, 1.7vw, 26px);
+}
+.teeliV4 .route {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  line-height: 1.5;
+  min-width: 0;
+  color: var(--navy);
+}
+.teeliV4 .route .thumb {
+  width: 100%;
+}
+.teeliV4 .route img {
+  width: 100%;
+  aspect-ratio: 1.53;
+  object-fit: cover;
+  transition: transform 0.38s ease;
+}
+.teeliV4 .route:hover img,
+.teeliV4 .route:focus-visible img {
+  transform: scale(1.045);
+}
+.teeliV4 .route strong {
+  margin-top: 16px;
+  font-size: clamp(18px, 1.52vw, 23px);
+  line-height: 1.2;
+  letter-spacing: -0.038em;
+}
+.teeliV4 .route span:not(.thumb) {
+  margin-block: 8px 15px;
+  color: var(--body);
+  font-size: 16px;
+  letter-spacing: -0.015em;
+}
+.teeliV4 .route b {
+  margin-top: auto;
+  color: var(--blue);
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.teeliV4 .route:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.teeliV4 .evidence {
+  background: #f2f6fe;
+  padding: clamp(44px, 5vw, 80px) 0;
+}
+.teeliV4 .evidence .headrow {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.teeliV4 .evidence .options {
+  margin: 0;
+  gap: 7px;
+}
+.teeliV4 .evidence .options button:not([aria-pressed='true']) {
+  background: white;
+}
+.teeliV4 #casecontent {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.teeliV4 #casecontent figure {
+  margin: 0;
+}
+.teeliV4 #casecontent img {
+  object-fit: cover;
+  aspect-ratio: 1.52;
+  width: 100%;
+  border-radius: 19px;
+}
+.teeliV4 #casecontent figcaption {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  margin-top: 12px;
+  color: var(--body);
+  line-height: 1.4;
+}
+.teeliV4 .findings h3 {
+  font-size: clamp(24px, 2.2vw, 36px);
+  line-height: 1.15;
+}
+.teeliV4 .findings dl {
+  margin: 18px 0;
+}
+.teeliV4 .findings dd,
+.teeliV4 .findings p {
+  color: var(--body);
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+.teeliV4 .findings dt {
+  font-weight: bold;
+  margin-top: 14px;
+}
+.teeliV4 .findings p {
+  font-size: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #d6dfed;
+}
+.teeliV4 .findings .actions {
+  margin-top: 22px;
+  gap: 20px;
+  font-size: 15px;
+}
+.teeliV4 #assets {
+  border-bottom: 1px solid var(--line);
+}
+.teeliV4 dialog:has(.lab) {
+  width: min(92vw, 675px);
+}
+.teeliV4 .lab .recipe {
+  max-height: min(32vh, 300px);
+  overflow: auto;
+  white-space: pre-wrap;
+  font: 400 15px/1.55 TeeliInter, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.teeliV4 .lab p {
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+.teeliV4 .lab label {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.35;
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+}
+.teeliV4 .lab input,
+.teeliV4 .lab select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  border: 1px solid #c9d5e6;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--navy);
+  padding: 0 10px;
+  font: 400 16px TeeliInter, Arial, sans-serif;
+}
+.teeliV4 .lab select:focus-visible,
+.teeliV4 .lab .recipe:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.teeliV4 .lab input[type='file'] {
+  height: auto;
+  padding: 0;
+  font-size: 14px;
+  background: transparent;
+  border: none;
+}
+.teeliV4 .lab input::file-selector-button {
+  background: white;
+  font: inherit;
+  color: var(--blue);
+  font-weight: bold;
+  border: 1px solid #cbd8ef;
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+.teeliV4 .labfields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0 14px;
+}
+.teeliV4 .labfields .full {
+  grid-column: 1/-1;
+}
+.teeliV4 .pickrow,
+.teeliV4 .glb,
+.teeliV4 .nextkit {
+  padding: 16px;
+  background: var(--ice);
+  border-radius: 14px;
+  margin-top: 20px;
+}
+.teeliV4 .pickrow {
+  display: grid;
+  grid-template-columns: 115px minmax(0, 1fr);
+  align-items: center;
+  gap: 17px;
+}
+.teeliV4 .pickrow img {
+  width: 100%;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 9px;
+}
+.teeliV4 .pickrow .more {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.teeliV4 .lab .actions {
+  gap: 9px;
+  margin-top: 18px;
+}
+.teeliV4 .lab .actions a.textlink {
+  margin: 0 0 0 6px;
+}
+.teeliV4 .lab .btn {
+  padding: 0 15px;
+  font-size: 15px;
+  min-height: 46px;
+}
+.teeliV4 .lab .rerun {
+  margin-top: 16px;
+}
+.teeliV4 .nextkit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: space-between;
+}
+.teeliV4 .nextkit p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+.teeliV4 .testrow {
+  display: grid;
+  grid-template-columns: 1fr 122px;
+  gap: 15px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.teeliV4 .testrow label {
+  gap: 3px;
+}
+.teeliV4 .testrow span {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--body);
+}
+@media (min-width: 981px) and (max-width: 1150px) {
+  .teeliV4 nav {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .teeliV4 .navact {
+    gap: 8px;
+  }
+  .teeliV4 .openapp {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 980px) {
+  .teeliV4 .pathgrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+  }
+  .teeliV4 #casecontent {
+    gap: 4%;
+    grid-template-columns: 41% 1fr;
+  }
+  .teeliV4 .route strong {
+    font-size: 20px;
+  }
+  .teeliV4 .evidence .options {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .teeliV4 #casecontent {
+    display: block;
+  }
+  .teeliV4 .findings {
+    margin-top: 22px;
+  }
+  .teeliV4 .evidence .options button {
+    font-size: 14px;
+    padding-inline: 12px;
+    min-height: 38px;
+  }
+  .teeliV4 .evidence .options {
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  .teeliV4 .evidence .headrow {
+    gap: 16px;
+  }
+  .teeliV4 .evidence .actions {
+    gap: 16px;
+  }
+  .teeliV4 .evidence figcaption {
+    font-size: 13px;
+  }
+  .teeliV4 .route strong {
+    font-size: 18px;
+    margin-top: 13px;
+  }
+  .teeliV4 .route span:not(.thumb) {
+    font-size: 15px;
+    margin: 6px 0 12px;
+  }
+  .teeliV4 .pathgrid {
+    gap: 25px 15px;
+  }
+  .teeliV4 .route b {
+    font-size: 14px;
+  }
+  .teeliV4 .route img {
+    aspect-ratio: 1.25;
+  }
+  .teeliV4 .paths {
+    padding-bottom: 42px;
+  }
+  .teeliV4 .lab {
+    padding: 24px 19px;
+  }
+  .teeliV4 .lab h2 {
+    font-size: 26px;
+  }
+  .teeliV4 .labfields {
+    gap: 12px;
+  }
+  .teeliV4 .lab .actions {
+    align-items: center;
+  }
+  .teeliV4 .lab .actions a.textlink {
+    margin: 6px 0;
+  }
+  .teeliV4 .lab .btn {
+    padding-inline: 12px;
+  }
+  .teeliV4 .nextkit {
+    align-items: start;
+    flex-direction: column;
+  }
+  .teeliV4 .lab label {
+    font-size: 14px;
+  }
+  .teeliV4 .labfields select {
+    padding-left: 6px;
+  }
+  .teeliV4 .pickrow {
+    grid-template-columns: 77px minmax(0, 1fr);
+    gap: 11px;
+    padding: 12px;
+  }
+  .teeliV4 .pickrow img {
+    height: 70px;
+  }
+  .teeliV4 .lab input::file-selector-button {
+    padding: 9px 8px;
+  }
+  .teeliV4 .testrow {
+    grid-template-columns: 1fr 105px;
+    gap: 10px;
+  }
+  .teeliV4 .testrow select {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 510px) {
+  .teeliV4 .labfields {
+    grid-template-columns: 1fr;
+  }
+  .teeliV4 .pickrow img {
+    object-fit: cover;
+  }
+  .teeliV4 .lab .recipe {
+    max-height: 29vh;
+  }
+  .teeliV4 .evidence .options {
+    gap: 5px;
+  }
+  .teeliV4 .evidence .options button {
+    padding-inline: 9px;
+  }
+  .teeliV4 .route .thumb img {
+    aspect-ratio: 1.35;
+  }
+  .teeliV4 .route strong {
+    font-size: 17px;
+  }
+  .teeliV4 .lab .actions .btn {
+    min-height: 44px;
+  }
+  .teeliV4 .lab .note {
+    font-size: 14px;
+  }
+  .teeliV4 .lab .actions a[download] {
+    flex: 1;
+  }
+}
+@media (max-width: 375px) {
+  .teeliV4 .pathgrid {
+    grid-template-columns: 1fr;
+  }
+  .teeliV4 .evidence .options button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teeliV4 .route img {
+    transition: none;
+  }
+  .teeliV4 .route:hover img {
+    transform: none;
+  }
+}
+
+/* Mobile menu and gestures */
+/* Teeli mobile navigation. Common styles also used by the integration example. */
+.teeliV4 .ts-symbol {
+  display: none;
+}
+html:has(.teeliV4 dialog.teeli-sheet[open]),
+body:has(.teeliV4 dialog.teeli-sheet[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.teeliV4 dialog.teeli-sheet:not([open]) {
+  display: none;
+}
+@media (max-width: 980px) {
+  .teeliV4 #header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .teeliV4 #header .topbar {
+    height: 64px;
+    box-sizing: border-box;
+    width: min(91%, 1320px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+  .teeliV4 #header .brand {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    align-items: center;
+  }
+  .teeliV4 #header .brand img,
+  .teeliV4 #header .brand picture {
+    display: block;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+  .teeliV4 #header .openapp {
+    display: none;
+  }
+  .teeliV4 #header .navact {
+    gap: 5px;
+  }
+  .teeliV4 #header .round {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    display: inline-flex;
+  }
+  .teeliV4 #header .round .ico {
+    width: 22px;
+    height: 22px;
+  }
+  .teeliV4 #header .mobile {
+    color: #174ee6;
+    border-radius: 14px;
+    background: #f0f5ff;
+  }
+  .teeliV4 #header .mobile:hover {
+    background: #e5eeff;
+  }
+}
+.teeliV4 dialog.teeli-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 580px);
+  max-width: none;
+  height: auto;
+  max-height: 88vh;
+  max-height: min(88dvh, calc(100dvh - env(safe-area-inset-top, 0px) - 12px));
+  padding: 0;
+  border: none;
+  border-radius: 26px 26px 0 0;
+  overflow: hidden;
+  background: #fff;
+  color: #0b162d;
+  box-shadow: 0 -12px 56px #0716301a;
+  font-family: inherit;
+  line-height: 1.35;
+  animation: ts-enter 0.32s cubic-bezier(0.2, 0.84, 0.28, 1) both;
+}
+.teeliV4 dialog.teeli-sheet::backdrop {
+  background: rgba(8, 22, 49, 0.38);
+  backdrop-filter: blur(4px);
+  animation: ts-fade 0.22s ease both;
+}
+.teeliV4 dialog.teeli-sheet.ts-leaving {
+  animation: ts-exit 0.19s ease-in both;
+}
+.teeliV4 dialog.teeli-sheet.ts-leaving::backdrop {
+  animation: ts-fade 0.19s ease reverse both;
+}
+.teeliV4 .teeli-sheet * {
+  box-sizing: border-box;
+}
+.teeliV4 .teeli-sheet .ts-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 18px 12px 24px;
+  flex: none;
+  border-bottom: 1px solid #e6ecf5;
+  font-size: 22px;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+}
+.teeliV4 .teeli-sheet .ts-head::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 40px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: #c9d3e1;
+}
+.teeliV4 .teeli-sheet .ts-close {
+  display: grid;
+  place-items: center;
+  color: #12233c;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f3f6fb;
+  border: 0;
+  cursor: pointer;
+}
+.teeliV4 .teeli-sheet .ts-close .ico {
+  width: 21px;
+  height: 21px;
+}
+.teeliV4 .teeli-sheet .ts-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px max(15px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px))
+    max(15px, env(safe-area-inset-left, 0px));
+}
+.teeliV4 .teeli-sheet nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  position: static;
+  width: auto;
+  background: #fff;
+}
+.teeliV4 .teeli-sheet nav > a,
+.teeliV4 .teeli-sheet .navtoggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 57px;
+  padding: 8px 10px;
+  gap: 15px;
+  text-align: left;
+  line-height: 1.3;
+  border-radius: 12px;
+}
+.teeliV4 .teeli-sheet .ts-symbol {
+  display: inline-flex;
+  color: #174ee6;
+}
+.teeliV4 .teeli-sheet .ts-symbol .ico {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+.teeliV4 .teeli-sheet .navtoggle > .ico {
+  margin-left: auto;
+  width: 17px;
+  height: 17px;
+  transition: transform 0.18s ease;
+}
+.teeliV4 .teeli-sheet .navtoggle[aria-expanded='true'],
+.teeliV4 .teeli-sheet nav > a:hover,
+.teeliV4 .teeli-sheet .navtoggle:hover {
+  background: #f1f6ff;
+  color: #174ee6;
+}
+.teeliV4 .teeli-sheet .drop {
+  position: static;
+  background: white;
+  min-width: 0;
+  box-shadow: none;
+  border: none;
+  padding: 3px 0 4px 35px;
+  margin: 0;
+}
+.teeliV4 .teeli-sheet .drop > * {
+  min-height: 46px;
+  padding: 9px 10px;
+  line-height: 1.3;
+  font-size: 15px;
+  white-space: normal;
+  gap: 10px;
+  color: #35465e;
+}
+.teeliV4 .teeli-sheet .drop .ico {
+  width: 18px;
+  height: 18px;
+}
+.teeliV4 .teeli-sheet :is(a, button):focus-visible {
+  outline: 3px solid #3569fa;
+  outline-offset: -3px;
+}
+@keyframes ts-enter {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes ts-exit {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes ts-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teeliV4 dialog.teeli-sheet[open],
+  .teeliV4 dialog.teeli-sheet[open]::backdrop {
+    animation: none;
+  }
+  .teeliV4 .teeli-sheet .navtoggle > .ico {
+    transition: none;
+  }
+}
+
+.teeliV4 h1,
+.teeliV4 h2,
+.teeliV4 h3 {
+  font-weight: 700;
+}
+.teeliV4 dialog {
+  margin: auto;
+  background: white;
+}
+.teeliV4 .topbar .sheet-app {
+  display: none;
+}
+.teeliV4 .mesh-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 24px;
+  padding: 20px 0;
+}
+.teeliV4 .mesh-content [data-check-card] {
+  background: #f3f7ff;
+  padding: 16px;
+  border: 2px dashed #a4bde9;
+}
+.teeliV4 .mesh-content [data-check-card] svg {
+  color: var(--blue);
+}
+.teeliV4 .mesh-content ul {
+  font-size: 14px;
+  margin: 12px 0;
+}
+.teeliV4 .mesh-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.teeliV4) {
+    scroll-behavior: auto;
+  }
+}
