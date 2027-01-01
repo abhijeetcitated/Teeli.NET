@@ -1,3 +1,4 @@
+import TeeliBrand from '@/components/TeeliBrand';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Image from 'next/image';
@@ -222,15 +223,7 @@ export default function FilmGuide({ post, nodes }: { post: BlogPost; nodes: Cont
     <div className="filmGuide">
       <header className="top">
         <div className="wrap bar">
-          <Link prefetch={false} className="logo" href="/" aria-label="TEELI home">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <rect width="32" height="32" rx="8" fill="#08624f" />
-              <path d="M6 8.5H26M16 9V25M9 14H23" stroke="#dcffab" strokeWidth="3.2" />
-            </svg>
-            <span>
-              TEELI<span>.</span>
-            </span>
-          </Link>
+          <TeeliBrand />
           <nav className="nav" aria-label="Blender guides">
             {[
               [hub, 'Blender AI'],

@@ -56,6 +56,9 @@ main:has(.filmGuide) {
     top: 0;
     z-index: 10;
   }
+  .bar picture img {
+    background: transparent;
+  }
   .bar {
     height: 74px;
     display: flex;
@@ -63,7 +66,6 @@ main:has(.filmGuide) {
     justify-content: space-between;
     gap: 30px;
   }
-  .logo,
   .nav,
   .btn,
   .line,
@@ -73,18 +75,6 @@ main:has(.filmGuide) {
   .shotsbar {
     display: flex;
     align-items: center;
-  }
-  .logo {
-    font: 700 25px/1 FilmSpace, sans-serif;
-    letter-spacing: -1.6px;
-    gap: 10px;
-  }
-  .logo svg {
-    width: 30px;
-    height: 30px;
-  }
-  .logo span span {
-    color: #097460;
   }
   .nav {
     font-size: 14px;
@@ -699,9 +689,6 @@ main:has(.filmGuide) {
     .bar {
       gap: 13px;
     }
-    .logo {
-      font-size: 22px;
-    }
     .hero {
       grid-template-columns: 1fr;
       padding: 34px 0 24px;
@@ -787,13 +774,6 @@ main:has(.filmGuide) {
       justify-content: space-between;
       gap: 8px;
       font-size: 14px;
-    }
-    .logo {
-      font-size: 23px;
-    }
-    .logo svg {
-      width: 25px;
-      height: 25px;
     }
     .ext {
       font-size: 13px;

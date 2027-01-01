@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import TeeliBrand from '@/components/TeeliBrand';
 import MobileMenu from '@/components/homepage/MobileMenu';
 import { APP_URL, secondaryButton } from '@/components/homepage/styles';
 import { floatingNavItems } from '@/lib/site-nav';
@@ -9,9 +10,7 @@ export default function FloatingNavbarOptimized() {
   return (
     <header data-site-header="" className="fixed inset-x-0 top-0 z-50 h-16 border-b border-zinc-200 bg-white text-zinc-900">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" prefetch={false} className="text-lg font-extrabold tracking-tight text-zinc-900">
-          TEELI<span className="font-normal text-zinc-600">.NET</span>
-        </Link>
+        <TeeliBrand />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {floatingNavItems.map((item) => (
             <Link
