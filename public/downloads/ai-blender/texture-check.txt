@@ -1,0 +1,7 @@
+TEELI | Blender 5.3.1 | 31 December 2026 | Three fresh background sessions
+1. Cube, Base Color linked to an external copy of intake-seam.png. Decoded size 1152 x 704.
+2. Moved the PNG and reopened the scene. Link intact, file missing, decoded size 0 x 0.
+   Find Missing Files in the new folder, then reload. Decoded size 1152 x 704.
+3. Packed and saved in a separate folder. Reopened with both PNG paths unavailable.
+   Only packed.blend in the delivery folder. Decoded size 1152 x 704. Base Color link intact.
+   All 4372 embedded bytes matched the test PNG. Single image only, no render or video test.
