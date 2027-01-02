@@ -72,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: '2026-12-31' },
+    { url: baseUrl + '/portfolio', lastModified: '2027-01-02' },
     {
       url: baseUrl + '/kits/blender-camera',
       lastModified: '2026-12-31',

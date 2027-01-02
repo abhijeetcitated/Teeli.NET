@@ -1,0 +1,165 @@
+@font-face {
+  font-family: PortfolioInter;
+  src: url(/landing/v4/400.woff) format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: PortfolioInter;
+  src: url(/landing/v4/700.woff) format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+.page {
+  --ink: #0b192d;
+  --blue: #164bd9;
+  --body: #37475e;
+  --line: #d4dce7;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5.7vw, 84px);
+  font: 400 17px/1.6 PortfolioInter, Arial, sans-serif;
+  letter-spacing: -.018em;
+  color: var(--ink);
+}
+.page * {min-width: 0}
+.page :is(a,button,input):focus-visible {outline: 3px solid #e26712; outline-offset: 5px}
+.page button, .page input {cursor:pointer}
+.page :is(h1, h2, h3) {letter-spacing:-.056em; font-weight:700; text-wrap:balance; line-height:1.07}
+.page em {font-family: Georgia,'Times New Roman',serif; font-weight:400; color:var(--blue)}
+.page h2 {font-size:clamp(44px,5.2vw,78px)}
+.page h3 {font-size:clamp(24px,2.2vw,32px); letter-spacing:-.042em; line-height:1.17}
+.page a {display:inline-flex; align-items:center; gap:.36em; font-weight:700; text-decoration:none}
+.page a:hover {color:var(--blue); text-decoration:underline; text-underline-offset:.25em}
+.header,.header nav,.filmCaption,.sectionHead,.deviceCaption,.lenses,.counts,.legend,.estimate label,.footer div:last-child div {display:flex; align-items:center; justify-content:space-between; gap:20px}
+.header {padding:24px 0; border-bottom:1px solid var(--line)}
+.header .signature {font-size:clamp(18px,1.55vw,23px); letter-spacing:-.045em; gap:12px}
+.header nav {font-size:15px; gap:clamp(24px,3vw,44px)}
+.header .download {border:1px solid #9caabe; border-radius:60px; padding:10px 18px; gap:10px}
+.header .download:hover {color:white; text-decoration:none; background:var(--ink); border-color:var(--ink)}
+.hero,.row,.revision,.pair,.footer {display:grid; align-items:center; grid-template-columns: 1fr 1fr; gap:6%}
+.hero {grid-template-columns: 40fr 60fr; gap:4%; padding:clamp(62px,6.6vw,102px) 0 clamp(70px,8vw,120px)}
+.kicker,.filmCaption>span,.lenses>span,.result {font:700 13px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.055em}
+.kicker {color:var(--blue)}
+.kicker span {margin:0 5px; color:#7787a8}
+.hero h1 {font-size:clamp(62px,6.78vw,98px); line-height:.99; letter-spacing:-.062em; margin:24px 0}
+.hero em {display:block; letter-spacing:-.058em; font-size:1.07em}
+.intro {font-size:clamp(17px,1.34vw,20px); max-width:38ch; color:var(--body); line-height:1.52}
+.jump,.link,.deviceCaption a,.row a,.footer a {font-size:16px; color:var(--blue); line-height:1.6}
+.hero .jump {margin-top:26px; gap:10px}
+.jump span {font-size:21px}
+.reel,.frame {position:relative; aspect-ratio:16/9; background:var(--ink); border-radius:16px; overflow:hidden}
+.reel video,.frame img {width:100%; height:100%; object-fit:contain}
+.play {position:absolute; inset:0; display:flex; align-items:flex-end; padding:4%}
+.play span,.reel .fallback {background:white; color:var(--ink); font-size:15px; font-weight:700; display:inline-flex; align-items:center; gap:9px; padding:12px 20px; border-radius:60px; box-shadow:0 2px 16px #06173630}
+.play:hover span {background:#eaf1ff; color:var(--blue)}
+.reel .play:focus-visible {outline-offset:-5px}
+.reel .fallback {position:absolute; bottom:14px; left:14px}
+.filmCaption {padding-top:16px; font-size:15px; gap:8px}
+.filmCaption>span,.lenses>span {font-size:12px; font-weight:400; color:var(--body)}
+.section,.footer {padding:clamp(36px,4vw,64px) 0 clamp(72px,7vw,110px); border-top:1px solid var(--line)}
+.sectionHead {margin-bottom:clamp(28px,3vw,52px); font-size:15px; color:var(--body)}
+.lead {max-width:63ch; font-size:clamp(18px,1.52vw,22px); line-height:1.5; margin:22px 0 0; color:var(--body)}
+.devices,.pair,.revision {margin-top:clamp(30px,3.6vw,54px)}
+.devices {display:flex; align-items:center; padding:4% 5%; gap:5%; background:linear-gradient(115deg,#eaf0f9,#dce7fa); border-radius:18px}
+.devices img {width:72%; border-radius:10px; box-shadow:0 12px 28px #172b501c,0 0 0 1px #1f448821}
+.devices img+img {width:23%; border-radius:16px}
+.deviceCaption {align-items:baseline; padding:24px 0 4px; color:var(--body); font-size:16px}
+.deviceCaption p {max-width:72ch}
+.deviceCaption a {flex-shrink:0}
+.row {grid-template-columns:40fr 53fr; gap:7%; margin-top:clamp(44px,5vw,80px); padding-top:clamp(44px,5vw,80px); border-top:1px solid var(--line)}
+.row p,.revision p,.pair article p,.footer div:nth-child(2)>p {color:var(--body); margin-top:16px; max-width:57ch}
+.row a,.pair .link,.revision .link {margin-top:20px}
+.board .still {width:100%; border-radius:12px; aspect-ratio:832/466; background:#eaf0f9}
+.thumbs {display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:14px 2px}
+.thumbs img,.thumbs button {width:100%; border-radius:6px}
+.thumbs button[aria-pressed=true] {outline:2px solid var(--blue); outline-offset:3px}
+.thumbs button:focus-visible {box-shadow:0 0 0 7px #ffb849}
+.thumbs button:hover img {filter:brightness(1.1)}
+.board figcaption {font-size:15px; min-height:3.2em; color:var(--body)}
+.board b {color:var(--ink); margin-right:8px}
+.estimate {padding:clamp(24px,3vw,48px); background:#eff4ff; border-radius:16px}
+.estimate label {font-weight:700}
+.estimate b {font-size:22px; color:var(--blue)}
+.estimate input {width:100%; height:36px; accent-color:var(--blue); display:block; margin:4px auto 20px}
+.estimate output {display:block; font-size:clamp(30px,3.3vw,46px); line-height:1.25; font-weight:700; letter-spacing:-.05em; font-variant-numeric:tabular-nums}
+.meter,.timeline {height:10px; border-radius:4px; margin:18px 0 12px; background:#96b3fd; overflow:hidden}
+.meter div {background:var(--blue); height:100%}
+.legend,.counts {font-size:14px; gap:8px}
+.legend span:first-child,.counts strong+strong {color:var(--blue)}
+.tools {font-size:15px; color:var(--body); margin-top:clamp(28px,3.5vw,56px); max-width:86ch}
+.revision {grid-template-columns:55fr 39fr}
+.frame img {position:absolute; inset:0}
+.frame img[aria-hidden=true] {opacity:0}
+.lenses {margin-top:16px; flex-wrap:wrap; gap:12px}
+.lenses div {display:inline-flex; padding:4px; background:#edf2fa; border-radius:30px}
+.lenses button {font-size:14px; font-weight:700; border-radius:24px; padding:10px 16px}
+.lenses button[aria-pressed=true] {background:var(--ink); color:white}
+.lenses button[aria-pressed=false]:hover {color:var(--blue)}
+.timeline {display:flex; gap:3px; background:none; margin:25px 0 8px}
+.timeline i {flex:1; background:var(--ink)}
+.timeline i:last-of-type {background:var(--blue)}
+.pair {align-items:start; gap:clamp(48px,5vw,80px) 4%}
+.pair article>img {width:100%; aspect-ratio:1.59; object-fit:cover; object-position:top; border-radius:12px; outline:1px solid #11274518; outline-offset:-1px; margin-bottom:26px; background:#edf2fa}
+.pair article .result {font-size:12px; line-height:1.75; color:var(--blue)}
+.footer {align-items:start; padding-bottom:80px}
+.footer h2 {font-size:clamp(36px,3.55vw,54px); margin-top:24px}
+.footer div:last-child div {justify-content:flex-start; flex-wrap:wrap; gap:12px 28px; margin-top:24px}
+.footer div:nth-child(2)>p:first-child {margin-top:0}
+@media (max-width:1000px) {
+  .page {padding:0 4.6%; font-size:16px}
+  .hero h1 {font-size:6.85vw}
+  .hero {grid-template-columns:42fr 54fr}
+  .revision {grid-template-columns:50fr 44fr}
+  .lenses>span {display:none}
+  .header nav {gap:20px; font-size:14px}
+  .header .signature {gap:8px}
+  .header .signature svg {width:32px}
+  .kicker {font-size:12px}
+  .row {grid-template-columns:44fr 50fr; gap:6%}
+}
+@media (max-width:760px) {
+  .page {padding:0 5.4%}
+  .header {position:relative; display:block; padding:14px 0 0}
+  .header a {min-height:42px}
+  .header .signature {font-size:clamp(14px,4vw,18px); gap:7px}
+  .header .signature svg {width:27px}
+  .header nav {font-size:13px; gap:8px; margin-top:4px}
+  .header .download {position:absolute; right:0; top:14px; font-size:13px; padding:9px 12px; gap:6px}
+  .hero,.row,.revision,.pair,.footer {grid-template-columns:1fr; gap:30px}
+  .hero {padding:36px 0 48px}
+  .hero h1 {font-size:clamp(40px,12.7vw,76px); line-height:1.03; margin:18px 0}
+  .hero h1 br {display:none}
+  .hero h1 em {display:inline; letter-spacing:-.05em}
+  .hero h1 {max-width:7.1em}
+  .hero .jump {display:none}
+  .filmCaption {font-size:14px; padding-top:12px}
+  .filmCaption>span {font-size:11px}
+  .play span {padding:10px 16px; font-size:14px}
+  .reel,.frame {border-radius:12px}
+  .section,.footer {padding:36px 0 60px}
+  .sectionHead {display:block; margin-bottom:24px; font-size:14px}
+  .sectionHead p+p {margin-top:6px}
+  .page h2 {font-size:clamp(36px,7vw,50px); letter-spacing:-.05em}
+  .lead {margin-top:16px; font-size:18px}
+  .devices {padding:5%}
+  .devices img {border-radius:4px}
+  .devices img+img {border-radius:5px}
+  .deviceCaption {display:block; padding-top:18px}
+  .deviceCaption a {margin-top:14px}
+  .pair {gap:44px}
+  .pair article>img {margin-bottom:20px}
+  .row {padding-top:36px; margin-top:36px}
+  .legend {font-size:13px}
+  .board figcaption {min-height:0}
+  .footer {padding-bottom:60px}
+}
+@media (max-width:400px) {
+  .header .signature svg {width:21px}
+  .header .download {padding:9px; font-size:12px}
+  .header .download svg {display:none}
+  .lenses button {font-size:13px; padding:10px 12px}
+  .estimate {padding:20px}
+  .legend {font-size:12px}
+}
