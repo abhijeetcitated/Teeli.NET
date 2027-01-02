@@ -1,6 +1,6 @@
 .lab {
   --border: #e1e2e5;
-  --accent: #b23409;
+  --accent: #174ee6;
   --ink: #18181b;
   --pad: clamp(12px, 2.4vw, 22px);
   position: relative;
@@ -17,7 +17,7 @@
 .target { position: absolute; inset: 0 auto auto 0; }
 .lab :is(button, select) { cursor: pointer; }
 .lab :is(button, a, pre, input, select):focus-visible {
-  outline: 3px solid #f57736;
+  outline: 3px solid #4d87ff;
   outline-offset: 2px;
 }
 .viewer {
@@ -47,7 +47,7 @@
 .finder select { max-width: 44%; font-size: .875rem; font-weight: 600; }
 .count { font-size: .875rem; margin-left: auto; color: #ced0d6; }
 .search { flex: 1; color: #c4c6d0; }
-.search:focus-within { border-color: #ffa46c; }
+.search:focus-within { border-color: #99baff; }
 .search svg { flex-shrink: 0; }
 .search input { min-width: 0; width: 100%; height: 40px; color: white; }
 .search input::placeholder { color: #c4c6d0; }
@@ -107,9 +107,9 @@
 }
 .rail a:hover { background: #303138; }
 .rail a[aria-current] {
-  background: #3a302d;
-  box-shadow: inset 0 0 0 2px #ff9b5c;
-  color: #ffbf90;
+  background: #27354e;
+  box-shadow: inset 0 0 0 2px #94baff;
+  color: #aeceff;
 }
 .thumb {
   position: relative;
@@ -143,7 +143,7 @@
   text-align: center;
   font-size: .9rem;
 }
-.empty button { color: #ffb181; text-decoration: underline; min-height: 40px; }
+.empty button { color: #9cc3ff; text-decoration: underline; min-height: 40px; }
 .caption { padding: var(--pad); }
 .toolbar { justify-content: space-between; }
 .caption h2 {
@@ -189,7 +189,7 @@
   text-underline-offset: .2em;
 }
 .settings a, .downloads a { text-decoration: underline; }
-.settings a:hover, .downloads a:hover, .expand:hover { color: #792101; text-decoration: underline; }
+.settings a:hover, .downloads a:hover, .expand:hover { color: #103bb8; text-decoration: underline; }
 .skill {
   padding: var(--pad);
   padding-bottom: 6px;
@@ -226,7 +226,7 @@
   font-weight: 650;
   justify-content: center;
 }
-.copy:hover { background: #922703; }
+.copy:hover { background: #103bb8; }
 .status:not(:empty) { margin-top: 10px; color: #276045; font-size: .9rem; }
 .path { margin-block: .85rem .55rem; color: #4d4f59; font-size: .875rem; }
 .path code { color: var(--ink); font-size: .825rem; }

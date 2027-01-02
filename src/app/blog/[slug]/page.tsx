@@ -9,7 +9,9 @@ import { parseMarkdownToAST } from '@/lib/markdown-parser';
 import { generateArticleSchema, generateBreadcrumbSchema, imageMimeType } from '@/lib/seo-schema';
 import Breadcrumb from '@/components/blog/Breadcrumb';
 import FilmGuide, { filmRoutes } from '@/components/blog/FilmGuide';
-import PostBody from '@/components/blog/PostBody';
+import { ArticleTools, ReaderRail } from '@/components/blog/ArticleTools';
+import { presentation, topics } from '@/components/blog/journal';
+import PostBody, { plainText } from '@/components/blog/PostBody';
 import { kabirFilm, kabirSlug } from '@/lib/kabir';
 import KabirStudy from '@/components/blog/KabirStudy';
 import K1Panel from '@/components/blog/K1Panel';
@@ -24,7 +26,7 @@ import RelatedPosts from './RelatedPosts';
 
 const ConnectionCheck = dynamic(() => import('@/components/blog/ConnectionCheck'));
 const CameraLab = dynamic(() => import('@/components/blog/CameraLab'));
-const CharacterLab = dynamic(() => import('@/components/blog/CameraLab').then(mod => mod.CharacterLab));
+const CharacterLab = dynamic(() => import('@/components/blog/CameraLab').then((mod) => mod.CharacterLab));
 const cameraPost = 'blender-camera-skill-preset';
 
 // Fully server-rendered post page. The blog layout provides the page's single <main>; this renders inside it.
@@ -100,7 +102,7 @@ function postSchemas(post: NonNullable<ReturnType<typeof getBlogPostBySlug>>) {
   if (post.slug === 'gpt-ada-blender') {
     article.citation = Array.from(
       (post.content ?? '').matchAll(/\]\((https:\/\/(?:[\w-]+\.)*openai\.com\/[^)]+)\)/g),
-      match => match[1],
+      (match) => match[1]
     );
   }
   const film = post.projectFiles?.portraitFilm;
@@ -136,7 +138,7 @@ function postSchemas(post: NonNullable<ReturnType<typeof getBlogPostBySlug>>) {
   }
   if (post.slug === cameraPost) {
     const moves: { id: string; title: string }[] = JSON.parse(
-      readFileSync(join(process.cwd(), 'src/components/blog/camera-moves.json'), 'utf8'),
+      readFileSync(join(process.cwd(), 'src/components/blog/camera-moves.json'), 'utf8')
     );
     const guides = {
       '@context': 'https://schema.org',
@@ -145,7 +147,10 @@ function postSchemas(post: NonNullable<ReturnType<typeof getBlogPostBySlug>>) {
       name: 'Blender camera movement video guides',
       numberOfItems: moves.length,
       itemListElement: moves.map(({ id, title }, index) => ({
-        '@type': 'ListItem', position: index + 1, name: title, url: canonicalUrl + '/watch/' + id,
+        '@type': 'ListItem',
+        position: index + 1,
+        name: title,
+        url: canonicalUrl + '/watch/' + id,
       })),
     };
     return [article, guides, generateBreadcrumbSchema(post)];
@@ -167,21 +172,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <>
         <FilmGuide post={post} nodes={nodes} />
         {postSchemas(post).map((schema, i) => (
-          <script key={i} type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+          />
         ))}
       </>
     );
   }
   const lab = slug === cameraPost;
   const kabir = slug === kabirSlug;
-  const introEnd = lab ? nodes.findIndex(node => node.type === 'toc-marker') : -1;
-  const characterEnd = lab ? nodes.findIndex(node => node.type === 'h2' && node.id === 'how-we-made-the-camera-examples') : -1;
+  const introEnd = lab ? nodes.findIndex((node) => node.type === 'toc-marker') : -1;
+  const characterEnd = lab
+    ? nodes.findIndex((node) => node.type === 'h2' && node.id === 'how-we-made-the-camera-examples')
+    : -1;
   if (lab && (introEnd <= 0 || characterEnd <= introEnd)) {
     throw new Error('Check the camera gallery and character section positions in the article.');
   }
-  const panelIndex = slug === 'gpt-ada-blender' ? nodes.findIndex(node => node.type === 'toc-marker') : -1;
-  const readBrief = (round: 1 | 2) => readFileSync(join(process.cwd(), 'public', 'downloads', 'k1', `Round-${round}-prompt.txt`), 'utf8').trim();
+  const panelIndex = slug === 'gpt-ada-blender' ? nodes.findIndex((node) => node.type === 'toc-marker') : -1;
+  const readBrief = (round: 1 | 2) =>
+    readFileSync(join(process.cwd(), 'public', 'downloads', 'k1', `Round-${round}-prompt.txt`), 'utf8').trim();
   const project = post.projectFiles;
   const film = project?.portraitFilm;
   const study = project?.comparison;
@@ -189,85 +200,83 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const [nextPost, ...furtherReading] = (lesson?.slugs ?? [])
     .map(getBlogPostBySlug)
     .filter((item): item is NonNullable<typeof item> => Boolean(item && item.slug !== slug));
-  const relatedPosts = nextPost ? furtherReading : getRelatedBlogPosts(slug, 3);
+  const linkedLesson = !project && lesson && nextPost?.slug === lesson.slugs[0] ? nextPost : undefined;
+  // Some posts already have three recommendations in addition to their next lesson.
+  // Keep that fourth destination in the lesson callout. Each existing link appears once.
+  const lessonCard = linkedLesson && furtherReading.length < 3 ? linkedLesson : undefined;
+  const relatedPosts = lessonCard
+    ? [lessonCard, ...furtherReading]
+    : nextPost
+    ? furtherReading
+    : getRelatedBlogPosts(slug, 3);
+  const lessonHash =
+    slug === 'blender-camera-movement-product' && linkedLesson?.slug === kabirSlug
+      ? '#earlier-camera-test-with-claude-opus-55-and-gpt-63-astra'
+      : '';
   const published = isoDate(post.date);
+  const view = presentation(post);
+  const headings = nodes.flatMap((n) => (n.type === 'h2' ? [{ id: n.id, text: plainText(n.text) }] : []));
+  if (lab) headings.unshift({ id: 'camera-lab', text: 'Camera moves' });
+  if (kabir) headings.unshift({ id: 'motion', text: 'Watch the test' });
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
-      <article lang={post.language} className={lab || kabir ? 'max-w-5xl' : 'max-w-3xl'}>
+    <div className="journalReader">
+      <article lang={post.language} className={lab || kabir ? 'journalWide' : undefined}>
         {film ? <link rel="preload" as="image" href={film.poster} fetchPriority="high" /> : null}
-        <Breadcrumb
-          prefetch={lab || kabir || film || study || panelIndex >= 0 ? false : undefined}
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Blog', href: '/blog' },
-            { label: lab ? 'Camera animation' : kabir ? 'Claude vs Astra in Blender' : post.title },
-          ]}
-        />
+        <ArticleTools slug={slug} title={post.title} showGuides={view.guides}>
+          <Breadcrumb
+            prefetch={lab || kabir || film || study || panelIndex >= 0 ? false : undefined}
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Blog', href: '/blog' },
+              { label: lab ? 'Camera animation' : kabir ? 'Claude vs Astra in Blender' : post.title },
+            ]}
+          />
+        </ArticleTools>
 
-        <header className={lab || kabir ? 'mt-4' : 'mt-6'}>
-          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-4xl">
-            {post.title}
-          </h1>
-          <p className="mt-4 text-sm text-zinc-600">
-            {post.language === 'de-DE' ? 'Von' : 'By'} <span className="font-semibold text-zinc-700">{post.author}</span>
-            {' · '}
-            <time dateTime={published}>{post.language === 'de-DE' && published ? new Date(published).toLocaleDateString('de-DE', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }) : post.date}</time>
-            {(project || lab || kabir) && post.dateModified ? (
-              <> · Updated <time dateTime={post.dateModified}>{new Date(post.dateModified).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })}</time></>
-            ) : null}
-            {post.readTime ? <span className={lab || kabir ? 'hidden sm:inline' : undefined}> · {post.readTime}</span> : null}
-          </p>
-        </header>
-
-        {post.printExample && (
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-orange-200 bg-orange-50 px-4 py-4">
-            <Link href="/tools/3d-printing-cost-calculator" className={primaryButton}>
-              Open the cost calculator
-            </Link>
-            <p className="text-sm text-zinc-800">
-              Choose <strong>Load example</strong> → {post.printExample === 'batch' ? '8-piece order' : 'Vortex wheel'}.
+        <header className="readerTitle">
+          <div>
+            <div className="readLabel">
+              {topics[view.topic]} · {view.format}
+            </div>
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-4xl">
+              {post.title}
+            </h1>
+            {post.excerpt && <div className="readerExcerpt">{post.excerpt}</div>}
+            <p className="mt-4 text-sm text-zinc-600">
+              {post.language === 'de-DE' ? 'Von' : 'By'}{' '}
+              <span className="font-semibold text-zinc-700">{post.author}</span>
+              {' · '}
+              <time dateTime={published}>
+                {post.language === 'de-DE' && published
+                  ? new Date(published).toLocaleDateString('de-DE', {
+                      timeZone: 'UTC',
+                      month: 'long',
+                      day: 'numeric',
+                      year: 'numeric',
+                    })
+                  : post.date}
+              </time>
+              {(project || lab || kabir) && post.dateModified ? (
+                <>
+                  {' '}
+                  · Updated{' '}
+                  <time dateTime={post.dateModified}>
+                    {new Date(post.dateModified).toLocaleDateString('en-US', {
+                      timeZone: 'UTC',
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                    })}
+                  </time>
+                </>
+              ) : null}
+              {post.readTime ? (
+                <span className={lab || kabir ? 'hidden sm:inline' : undefined}> · {post.readTime}</span>
+              ) : null}
             </p>
           </div>
-        )}
-        {project && study && post.image ? (
-          <FloorPlanStudy
-            project={{ ...project, comparison: study }}
-            render={post.image}
-            renderAlt={post.imageAlt || post.title}
-          />
-        ) : project && film ? (
-          <section id="project-files" aria-labelledby="project-name" className="mt-6 grid scroll-mt-24 grid-cols-[1fr_38%] items-center gap-4 rounded-2xl bg-orange-50 p-4 sm:grid-cols-[1fr_214px] sm:gap-x-7 sm:p-6">
-            <div>
-              <p id="project-name" className="text-lg font-bold leading-tight tracking-tight text-zinc-900 sm:text-xl">{project.name}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-zinc-800 sm:text-base">{project.description}</p>
-            </div>
-            <PortraitFilm film={film} />
-            <div className="col-span-2 sm:col-span-1">
-              <div className="flex flex-wrap gap-3 text-center">
-                {project.files.map((file) => (
-                  <a key={file.href} href={file.href} download className={primaryButton}>{file.label}</a>
-                ))}
-              </div>
-              {project.practiceNote && <p className="mt-4 text-sm leading-relaxed text-zinc-700">{project.practiceNote}</p>}
-            </div>
-          </section>
-        ) : project ? (
-          <section id="project-files" aria-labelledby="project-name" className="mt-6 scroll-mt-24 rounded-xl border border-orange-200 bg-orange-50 p-4 sm:p-5">
-            <p id="project-name" className="font-semibold text-zinc-900">{project.name}</p>
-            <p className="mt-1 text-sm leading-relaxed text-zinc-700">{project.description}</p>
-            <div className="mt-4 flex flex-col gap-3 text-center sm:flex-row">
-              {project.files.map((file, index) => (
-                <a key={file.href} href={file.href} download className={index === 0 ? primaryButton : secondaryButton}>
-                  {file.label}
-                </a>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {slug === 'blender-mcp-connection-errors' ? <ConnectionCheck /> : post.image && !lab && !kabir && !study && panelIndex === -1 ? (
-          <div className="mt-8">
+          {post.image && !study && (
             <ResponsiveImage
               src={post.image}
               alt={post.imageAlt || post.title}
@@ -275,54 +284,171 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               height={heroHeight(post.image)}
               priority={!film}
             />
+          )}
+        </header>
+
+        <div className="journalLayout">
+          <ReaderRail
+            slug={slug}
+            headings={headings}
+            title={post.language === 'de-DE' ? 'In diesem Artikel' : undefined}
+          />
+          <div className="readerBody">
+            {post.printExample && (
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-orange-200 bg-orange-50 px-4 py-4">
+                <Link href="/tools/3d-printing-cost-calculator" className={primaryButton}>
+                  Open the cost calculator
+                </Link>
+                <p className="text-sm text-zinc-800">
+                  Choose <strong>Load example</strong> →{' '}
+                  {post.printExample === 'batch' ? '8-piece order' : 'Vortex wheel'}.
+                </p>
+              </div>
+            )}
+            {project && study && post.image ? (
+              <FloorPlanStudy
+                project={{ ...project, comparison: study }}
+                render={post.image}
+                renderAlt={post.imageAlt || post.title}
+              />
+            ) : project && film ? (
+              <section
+                id="project-files"
+                aria-labelledby="project-name"
+                className="mt-6 grid scroll-mt-24 grid-cols-[1fr_38%] items-center gap-4 rounded-2xl bg-orange-50 p-4 sm:grid-cols-[1fr_214px] sm:gap-x-7 sm:p-6"
+              >
+                <div>
+                  <p
+                    id="project-name"
+                    className="text-lg font-bold leading-tight tracking-tight text-zinc-900 sm:text-xl"
+                  >
+                    {project.name}
+                  </p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-zinc-800 sm:text-base">
+                    {project.description}
+                  </p>
+                </div>
+                <PortraitFilm film={film} />
+                <div className="col-span-2 sm:col-span-1">
+                  <div className="flex flex-wrap gap-3 text-center">
+                    {project.files.map((file) => (
+                      <a key={file.href} href={file.href} download className={primaryButton}>
+                        {file.label}
+                      </a>
+                    ))}
+                  </div>
+                  {project.practiceNote && (
+                    <p className="mt-4 text-sm leading-relaxed text-zinc-700">{project.practiceNote}</p>
+                  )}
+                </div>
+              </section>
+            ) : project ? (
+              <section
+                id="project-files"
+                aria-labelledby="project-name"
+                className="mt-6 scroll-mt-24 rounded-xl border border-orange-200 bg-orange-50 p-4 sm:p-5"
+              >
+                <p id="project-name" className="font-semibold text-zinc-900">
+                  {project.name}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-700">{project.description}</p>
+                <div className="mt-4 flex flex-col gap-3 text-center sm:flex-row">
+                  {project.files.map((file, index) => (
+                    <a
+                      key={file.href}
+                      href={file.href}
+                      download
+                      className={index === 0 ? primaryButton : secondaryButton}
+                    >
+                      {file.label}
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {slug === 'blender-mcp-connection-errors' && <ConnectionCheck />}
+
+            {panelIndex >= 0 ? (
+              <>
+                <PostBody nodes={nodes.slice(0, panelIndex)} />
+                <K1Panel prompts={[readBrief(1), readBrief(2)]} />
+              </>
+            ) : null}
+            {kabir ? (
+              <KabirStudy nodes={nodes} />
+            ) : lab ? (
+              <>
+                <PostBody nodes={nodes.slice(0, introEnd)} />
+                <CameraLab />
+                <nav aria-label="Camera tutorial sections" className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                  <a className={textLink} href="#how-to-animate-a-camera-in-blender">
+                    Camera basics
+                  </a>
+                  <a className={textLink} href="#ai-camera-movement-prompts-for-codex-and-claude-code">
+                    Use the skills
+                  </a>
+                  <a className={textLink} href="#character-lab">
+                    Character skill
+                  </a>
+                  <a className={textLink} href="#product-framing">
+                    Product framing
+                  </a>
+                </nav>
+                <div className="max-w-3xl">
+                  <PostBody nodes={nodes.slice(introEnd + 1, characterEnd)} deferSections />
+                </div>
+                <CharacterLab />
+                <div className="max-w-3xl">
+                  <PostBody nodes={nodes.slice(characterEnd)} deferSections />
+                  <a className={textLink} href="#camera-lab">
+                    Back to the camera moves ↑
+                  </a>
+                </div>
+              </>
+            ) : (
+              <PostBody
+                tocTitle={post.language === 'de-DE' ? 'In diesem Artikel' : undefined}
+                nodes={(panelIndex >= 0 ? nodes.slice(panelIndex) : nodes).filter((n) => n.type !== 'toc-marker')}
+                deferSections={!!film || !!study || panelIndex >= 0}
+              />
+            )}
+
+            <PostFAQ faq={post.faq} />
+
+            {project ? (
+              <a href="#project-files" className={textLink}>
+                {study ? 'Compare the plans and download the files ↑' : 'Back to the project downloads ↑'}
+              </a>
+            ) : lesson && linkedLesson ? (
+              <section
+                className="mt-12 rounded-xl border border-zinc-200 bg-zinc-50 p-6"
+                aria-labelledby="next-lesson"
+              >
+                <h2 id="next-lesson" className="text-2xl font-bold tracking-tight text-zinc-900">
+                  {lesson.question}
+                </h2>
+                <p className="my-4 leading-relaxed text-zinc-700">{lesson.tip}</p>
+                {!lessonCard && (
+                  <Link prefetch={false} href={'/blog/' + linkedLesson.slug + lessonHash} className={textLink}>
+                    {lesson.anchor} →
+                  </Link>
+                )}
+              </section>
+            ) : (
+              <CTASection />
+            )}
           </div>
-        ) : null}
-
-        {panelIndex >= 0 ? (
-          <>
-            <PostBody nodes={nodes.slice(0, panelIndex)} />
-            <K1Panel prompts={[readBrief(1), readBrief(2)]} />
-          </>
-        ) : null}
-        {kabir ? <KabirStudy nodes={nodes} /> : lab ? (
-          <>
-            <PostBody nodes={nodes.slice(0, introEnd)} />
-            <CameraLab />
-            <nav aria-label="Camera tutorial sections" className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-              <a className={textLink} href="#how-to-animate-a-camera-in-blender">Camera basics</a>
-              <a className={textLink} href="#ai-camera-movement-prompts-for-codex-and-claude-code">Use the skills</a>
-              <a className={textLink} href="#character-lab">Character skill</a>
-              <a className={textLink} href="#product-framing">Product framing</a>
-            </nav>
-            <div className="max-w-3xl">
-              <PostBody nodes={nodes.slice(introEnd + 1, characterEnd)} deferSections />
-            </div>
-            <CharacterLab />
-            <div className="max-w-3xl">
-              <PostBody nodes={nodes.slice(characterEnd)} deferSections />
-              <a className={textLink} href="#camera-lab">Back to the camera moves ↑</a>
-            </div>
-          </>
-        ) : (
-          <PostBody tocTitle={post.language === 'de-DE' ? 'In diesem Artikel' : undefined} nodes={panelIndex >= 0 ? nodes.slice(panelIndex) : nodes} deferSections={!!film || !!study || panelIndex >= 0} />
-        )}
-
-        <PostFAQ faq={post.faq} />
-
-        {project ? (
-          <a href="#project-files" className={textLink}>{study ? 'Compare the plans and download the files ↑' : 'Back to the project downloads ↑'}</a>
-        ) : (
-          lesson && nextPost && nextPost.slug === lesson.slugs[0] ? (
-            <section className="mt-12 rounded-xl border border-zinc-200 bg-zinc-50 p-6" aria-labelledby="next-lesson">
-              <h2 id="next-lesson" className="text-2xl font-bold tracking-tight text-zinc-900">{lesson.question}</h2>
-              <p className="my-4 leading-relaxed text-zinc-700">{lesson.tip}</p>
-              <Link href={'/blog/' + nextPost.slug + (slug === 'blender-camera-movement-product' && nextPost.slug === kabirSlug ? '#earlier-camera-test-with-claude-opus-55-and-gpt-63-astra' : '')} className={textLink}>{lesson.anchor} →</Link>
-            </section>
-          ) : <CTASection />
-        )}
+        </div>
       </article>
 
-      <RelatedPosts heading={post.language === 'de-DE' ? 'Weitere Artikel auf Englisch' : undefined} posts={relatedPosts} />
+      <RelatedPosts
+        heading={post.language === 'de-DE' ? 'Weitere Artikel auf Englisch' : undefined}
+        posts={relatedPosts}
+        lesson={
+          lessonCard && lesson ? { slug: lessonCard.slug, anchor: lesson.anchor, hash: lessonHash } : undefined
+        }
+      />
 
       {postSchemas(post).map((schema, i) => (
         <script

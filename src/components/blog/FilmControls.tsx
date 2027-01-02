@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { trackEvent } from '@/lib/analytics-ga4';
 
 const frames = [
@@ -73,54 +73,6 @@ export function FilmStills() {
         </span>
       </figcaption>
     </figure>
-  );
-}
-
-export function Contents({ headings }: { headings: { id: string; text: string }[] }) {
-  const [active, mark] = useState(headings[0]?.id);
-  const rail = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 851px)');
-    function sync() {
-      if (rail.current) rail.current.open = media.matches;
-    }
-    const sections = headings.map((h) => document.getElementById(h.id)).filter((s): s is HTMLElement => !!s);
-    function scroll() {
-      let id = sections[0]?.id;
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top > 140) break;
-        id = section.id;
-      }
-      if (id) mark(id);
-    }
-    sync();
-    scroll();
-    media.addEventListener('change', sync);
-    window.addEventListener('scroll', scroll, { passive: true });
-    return () => {
-      media.removeEventListener('change', sync);
-      window.removeEventListener('scroll', scroll);
-    };
-  }, [headings]);
-  return (
-    <details className="rail" ref={rail} open>
-      <summary>On this page</summary>
-      <nav aria-label="On this page">
-        {headings.map((h) => (
-          <a
-            key={h.id}
-            className={active === h.id ? 'on' : undefined}
-            aria-current={active === h.id ? 'location' : undefined}
-            href={'#' + h.id}
-            onClick={() => {
-              if (rail.current && window.innerWidth <= 850) rail.current.open = false;
-            }}
-          >
-            {h.text}
-          </a>
-        ))}
-      </nav>
-    </details>
   );
 }
 
@@ -210,7 +162,9 @@ export function FairCut() {
           preload="none"
           controls
           playsInline
-          aria-label={middle ? 'College fair with all three shots' : 'Silent cut from the fair straight to Aarushi'}
+          aria-label={
+            middle ? 'College fair with all three shots' : 'Silent cut from the fair straight to Aarushi'
+          }
           poster={'/blog/100-points/' + cut + '.webp'}
           src={'/blog/100-points/' + cut + '.mp4'}
           onPlay={() => {
@@ -249,8 +203,7 @@ export function FairCut() {
         )}
       </div>
       <p className="fine">
-        Production check frames. S28 runs from 2266 to 2325. Both pictures at 75 mm belong to that single
-        shot.
+        Production check frames. S28 runs from 2266 to 2325. Both pictures at 75 mm belong to that single shot.
       </p>
     </div>
   );
@@ -291,11 +244,17 @@ const shotNotes: Record<string, string> = {
 export function ShotFinder({ rows }: { rows: Shot[] }) {
   const [term, query] = useState('');
   const [move, filter] = useState('');
+  const [part, setPart] = useState('');
   const [size, frame] = useState('');
   const [page, jump] = useState(0);
-  const needle = term.trim().toLowerCase();
-  const matches = rows.filter(([id, , , , type, lens, framing, travel]) => {
+  const needle = term
+    .trim()
+    .toLowerCase()
+    .replace(/^frame\s*(?=\d)/, '');
+  const matches = rows.filter(([id, reel, start, end, type, lens, framing, travel]) => {
+    if (part && String(reel) !== part) return false;
     if ((move && type !== move) || (size && size !== framing)) return false;
+    if (/^\d+$/.test(needle)) return Number(needle) >= start && Number(needle) <= end;
     // A stem such as S44 includes its lettered shots, without also matching S440.
     if (/^s\d+$/.test(needle)) return id.toLowerCase().replace(/[a-z]$/, '') === needle;
     if (/^s\d+[a-z]$/.test(needle)) return id.toLowerCase() === needle;
@@ -309,13 +268,30 @@ export function ShotFinder({ rows }: { rows: Shot[] }) {
           Search shots
           <input
             type="search"
-            placeholder="S44, 75 mm, tilt…"
+            placeholder="S44, 3354, 75 mm, tilt…"
             value={term}
             onChange={(e) => {
               query(e.target.value);
               jump(0);
             }}
           />
+        </label>
+        <label>
+          Part
+          <select
+            value={part}
+            onChange={(e) => {
+              setPart(e.target.value);
+              jump(0);
+            }}
+          >
+            <option value="">All parts</option>
+            {Array.from(new Set(rows.map((r) => r[1]))).map((value) => (
+              <option key={value} value={value}>
+                Part {value}
+              </option>
+            ))}
+          </select>
         </label>
         <label>
           Move
@@ -358,6 +334,7 @@ export function ShotFinder({ rows }: { rows: Shot[] }) {
             query('');
             filter('');
             frame('');
+            setPart('');
             jump(0);
           }}
         >
@@ -365,7 +342,9 @@ export function ShotFinder({ rows }: { rows: Shot[] }) {
         </button>
       </div>
       <div className="fine" role="status">
-        {matches.length
+        {matches.length === 1
+          ? '1 shot'
+          : matches.length
           ? page + 1 + '–' + end + ' of ' + matches.length + ' shots'
           : 'No shots match. Clear a filter or reset the list.'}
       </div>
@@ -398,12 +377,7 @@ export function ShotFinder({ rows }: { rows: Shot[] }) {
         <button type="button" className="line" disabled={!page} onClick={() => jump(page - 6)}>
           ← Previous
         </button>
-        <button
-          type="button"
-          className="line"
-          disabled={end >= matches.length}
-          onClick={() => jump(page + 6)}
-        >
+        <button type="button" className="line" disabled={end >= matches.length} onClick={() => jump(page + 6)}>
           Next six →
         </button>
       </div>

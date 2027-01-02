@@ -1,4 +1,5 @@
-import TeeliBrand from '@/components/TeeliBrand';
+import { ArticleTools, ReaderRail } from './ArticleTools';
+import { topics, presentation } from './journal';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Image from 'next/image';
@@ -9,7 +10,7 @@ import PostBody from './PostBody';
 import PostFAQ from './PostFAQ';
 import SoundDesk from './SoundDesk';
 import RingBreakdown from './RingBreakdown';
-import { Brief, Contents, FairCut, FilmStills, ShotFinder, type Shot } from './FilmControls';
+import { Brief, FairCut, FilmStills, ShotFinder, type Shot } from './FilmControls';
 import './film-guide.css';
 
 const hub = '/blog/ai-for-blender';
@@ -122,6 +123,7 @@ export default function FilmGuide({ post, nodes }: { post: BlogPost; nodes: Cont
     id: node.id,
     text: isFilm ? labels[node.id] : node.text,
   }));
+  if (isHub) headings.unshift({ id: 'choose-workflow', text: 'Choose your next step' });
   if (isFilm) {
     headings.splice(1, 0, { id: 'three-rings', text: 'Frame by frame' });
     headings.splice(headings.findIndex((h) => h.id === 'how-we-logged-the-camera-moves') + 1, 0, {
@@ -133,7 +135,9 @@ export default function FilmGuide({ post, nodes }: { post: BlogPost; nodes: Cont
     ? JSON.parse(readFileSync(join(process.cwd(), 'public/blog/100-points/camera-index.json'), 'utf8'))
     : [];
   const artwork = isHub ? '03-gym' : 'motion';
-  const kicker = isSound ? '100 Points   /   Sound edit' : isHub
+  const kicker = isSound
+    ? '100 Points   /   Sound edit'
+    : isHub
     ? 'Blender AI   /   Start here'
     : isFilm
     ? 'Production notes   /   100 Points'
@@ -167,7 +171,13 @@ export default function FilmGuide({ post, nodes }: { post: BlogPost; nodes: Cont
       <section key={node.id} id={node.id}>
         <div className="index">
           {String(i + 1).padStart(2, '0')} &nbsp; / &nbsp;{' '}
-          {isFilm ? labels[node.id] || 'Turntable practice' : isSound ? 'Sound edit' : isHub ? 'Choosing a workflow' : 'Agent check'}
+          {isFilm
+            ? labels[node.id] || 'Turntable practice'
+            : isSound
+            ? 'Sound edit'
+            : isHub
+            ? 'Choosing a workflow'
+            : 'Agent check'}
         </div>
         {exercise ? <h3>{node.text}</h3> : <h2>{node.text}</h2>}
         {isFilm && node.id === 'when-does-the-ring-leave-his-hand' ? (
@@ -199,8 +209,7 @@ export default function FilmGuide({ post, nodes }: { post: BlogPost; nodes: Cont
               height={765}
             />
             <figcaption>
-              Production still from the gym. Cover the faces and compare what each pair of shoulders tells
-              you.
+              Production still from the gym. Cover the faces and compare what each pair of shoulders tells you.
             </figcaption>
           </figure>
         )}
@@ -209,11 +218,13 @@ export default function FilmGuide({ post, nodes }: { post: BlogPost; nodes: Cont
             <h3>Search the 446 camera records</h3>
             <Panels nodes={body.slice(1)} />
             <p className="fine">
-              From 14 parts of 100 Points. Times use minutes:seconds:frames at 24 fps. Search S44 for both
-              sides of the throw or S26, S27 and S28 for the opening of the fair. The index lists camera cues only.
+              From 14 parts of 100 Points. Times use minutes:seconds:frames at 24 fps. Search S44 for both sides of
+              the throw or S26, S27 and S28 for the opening of the fair. The index lists camera cues only.
             </p>
             <ShotFinder rows={cameraData} />
-            <Link prefetch={false} className="line" href="/tools/blender-shot-list">Plan your own shots →</Link>
+            <Link prefetch={false} className="line" href="/tools/blender-shot-list">
+              Plan your own shots →
+            </Link>
           </div>
         )}
       </section>
@@ -221,33 +232,37 @@ export default function FilmGuide({ post, nodes }: { post: BlogPost; nodes: Cont
   }
   return (
     <div className="filmGuide">
-      <header className="top">
-        <div className="wrap bar">
-          <TeeliBrand />
-          <nav className="nav" aria-label="Blender guides">
-            {[
-              [hub, 'Blender AI'],
-              [film, 'Film guide'],
-              [library, 'Shot library'],
-              [assistant, 'Studio'],
-            ].map(([url, label]) => (
-              <a key={url} href={url} aria-current={route === url ? 'page' : undefined}>
-                {label}
-                {url === assistant && <span className="alpha">ALPHA</span>}
-              </a>
-            ))}
-          </nav>
-          <Link prefetch={false} className="ext" href="/blog">
-            All guides ↗
-          </Link>
-        </div>
-      </header>
       <article lang="en" className="wrap">
+        <ArticleTools slug={post.slug} title={post.title} showGuides>
+          <Link prefetch={false} href="/blog">
+            Field notes
+          </Link>
+          <span>/</span>
+          {topics[presentation(post).topic]}
+        </ArticleTools>
         <header className="hero">
           <div>
             <div className="kicker">{kicker}</div>
             <h1>{post.title.replace('18-minute', '18‑minute')}</h1>
             <p className="dek">{dek}</p>
+            <div className="journalByline">
+              {post.author} ·{' '}
+              {post.dateModified ? (
+                <>
+                  Updated{' '}
+                  <time dateTime={post.dateModified}>
+                    {new Date(post.dateModified).toLocaleDateString('en-GB', {
+                      timeZone: 'UTC',
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    })}
+                  </time>
+                </>
+              ) : (
+                post.date
+              )}
+            </div>
             <div className="actions">
               <a className="btn" href={target}>
                 {primary} <span>→</span>
@@ -287,15 +302,15 @@ export default function FilmGuide({ post, nodes }: { post: BlogPost; nodes: Cont
             </figure>
           )}
         </header>
-        {isHub && (
-          <section className="content" id="choose-workflow">
-            <h2>Choose your next step</h2>
-            <Cards indices={[0, 1, 2]} />
-          </section>
-        )}
-        <div className="layout">
-          <Contents headings={headings.filter((h) => h.text)} />
+        <div className="layout journalLayout">
+          <ReaderRail slug={post.slug} headings={headings.filter((h) => h.text)} />
           <div className="story">
+            {isHub && (
+              <section className="content" id="choose-workflow">
+                <h2>Choose your next step</h2>
+                <Cards indices={[0, 1, 2]} />
+              </section>
+            )}
             {!isFilm && !isHub && !isSound && <PostBody nodes={intro.slice(1, -1)} />}
             {sections.map(({ node }, i) => section(node, i))}
             <PostFAQ faq={post.faq} />
@@ -311,7 +326,7 @@ export default function FilmGuide({ post, nodes }: { post: BlogPost; nodes: Cont
           </div>
         </div>
         <section className="related">
-          <div className="over">Keep exploring</div>
+          <div className="readLabel">Continue reading</div>
           <h2>What do you want to try next?</h2>
           <Cards indices={isFilm ? [4, 3, 0] : [1, 4, 3]} />
         </section>

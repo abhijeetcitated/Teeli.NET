@@ -84,7 +84,7 @@ export function renderInline(text: string): ReactNode {
 }
 
 // Plain-text version of a heading (for the table of contents).
-function plainText(text: string): string {
+export function plainText(text: string): string {
   return text
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\*\*|`/g, '')
@@ -349,7 +349,7 @@ export default function PostBody({ nodes, deferSections = false, tocTitle = 'On 
 
   // Leave the introduction and contents immediately visible. Keep every section in the HTML.
   return (
-    <div className="mt-8">
+    <div className="mt-8 articleCopy">
       {sections[0]}
       {sections.slice(1).map((section, i) => (
         <section key={i} style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 1000px' }}>

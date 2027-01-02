@@ -234,6 +234,9 @@ body:has(.teeliV4 dialog[open]) {
   justify-content: space-between;
   gap: 24px;
 }
+.teeliV4 #header .brand img {
+  aspect-ratio: 5 / 1;
+}
 .teeliV4 .brand {
   width: 158px;
   display: inline-block;
